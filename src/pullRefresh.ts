@@ -4,10 +4,14 @@ export function installPullRefresh(
   reducedMotion: MediaQueryList,
   enabled: () => boolean,
 ) {
-  const label = indicator.querySelector("span")!;
   const threshold = 90;
   let start: Touch | undefined;
   let loading = false;
+
+  function label(text: string) {
+    if (text) indicator.setAttribute("aria-label", text);
+    else indicator.removeAttribute("aria-label");
+  }
 
   function reset() {
     start = undefined;
@@ -16,7 +20,7 @@ export function installPullRefresh(
     delete indicator.dataset.state;
     indicator.style.removeProperty("--pull");
     indicator.style.removeProperty("--turn");
-    label.textContent = "";
+    label("");
   }
 
   function move(event: TouchEvent) {
@@ -36,7 +40,7 @@ export function installPullRefresh(
     const state = dy >= threshold ? "ready" : "pulling";
     if (indicator.dataset.state !== state) {
       indicator.dataset.state = state;
-      label.textContent = state === "ready" ? "Release to refresh" : "Pull to refresh";
+      label(state === "ready" ? "Release to refresh" : "Pull to refresh");
     }
   }
 
@@ -69,7 +73,7 @@ export function installPullRefresh(
       panel.removeEventListener("touchmove", move);
       loading = true;
       indicator.dataset.state = "loading";
-      label.textContent = "Refreshing…";
+      label("Refreshing…");
       location.reload();
     },
     { passive: false },

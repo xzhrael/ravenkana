@@ -446,16 +446,14 @@ main {
   translate: -50% calc(var(--pull, 0px) - 72px);
   opacity: 0;
   pointer-events: none;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  white-space: nowrap;
-  padding: 10px 16px;
-  border-radius: 24px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
   color: #5135b1;
   background: var(--paper);
   box-shadow: 0 5px 18px rgba(var(--shade), 0.18);
-  font: 700 0.92rem var(--ui);
   transition:
     translate 0.28s var(--ease),
     opacity 0.18s;

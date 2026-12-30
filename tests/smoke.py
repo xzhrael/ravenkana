@@ -315,7 +315,7 @@ with sync_playwright() as p:
     def pull_state():
         return page.evaluate("""() => {
             const el = document.getElementById('pullRefresh'), r = el.getBoundingClientRect(), s = getComputedStyle(el);
-            return {state: el.dataset.state, label: el.innerText, top: r.top, left: r.left, width: r.width,
+            return {state: el.dataset.state, label: el.getAttribute('aria-label') || '', top: r.top, left: r.left, width: r.width,
                 opacity: +s.opacity, bg: s.backgroundColor, turn: el.style.getPropertyValue('--turn'),
                 scroll: document.getElementById('library').scrollTop,
                 animations: el.getAnimations({subtree: true}).length};
