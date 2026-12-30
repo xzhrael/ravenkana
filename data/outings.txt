@@ -1,0 +1,50 @@
+買い物|かいもの|berbelanja|市場|the market|野菜|vegetables
+靴探し|くつさがし|mencari sepatu|デパート|the department store|靴下|socks
+お土産選び|おみやげえらび|memilih oleh-oleh|駅ビル|the station building|お菓子|sweets
+セール|セール|mengunjungi obral|スーパー|the supermarket|洗剤|detergent
+パンの予約|パンのよやく|memesan roti|パン屋|the bakery|食パン|a loaf of bread
+家具選び|かぐえらび|memilih perabot|家具屋|the furniture store|いす|a chair
+誕生日のプレゼント選び|たんじょうびのプレゼントえらび|memilih hadiah ulang tahun|花屋|the florist|バラ|roses
+本探し|ほんさがし|mencari buku|古本屋|the secondhand bookshop|辞書|a dictionary
+夕飯の買い出し|ゆうはんのかいだし|membeli bahan makan malam|商店街|the shopping street|魚|fish
+冬服の買い物|ふゆふくのかいもの|membeli baju musim dingin|洋服屋|the clothing shop|コート|a coat
+バス旅行|バスりょこう|berwisata dengan bus|バス停|the bus stop|地図|a map
+京都旅行|きょうとりょこう|berwisata ke Kyoto|京都駅|Kyoto Station|切符|a ticket
+空港の見学|くうこうのけんがく|mengunjungi bandara|空港|the airport|案内図|a guide map
+船の旅|ふねのたび|bepergian dengan kapal|港|the port|乗船券|a boarding pass
+サイクリング|サイクリング|bersepeda|公園|the park|ヘルメット|a helmet
+駅の見学|えきのけんがく|mengunjungi stasiun|北口|the north exit|カメラ|a camera
+日帰り旅行|ひがえりりょこう|berwisata sehari|改札口|the ticket gate|お弁当|a packed lunch
+運転の練習|うんてんのれんしゅう|berlatih mengemudi|自動車学校|the driving school|免許証|a driver's license
+電車の撮影|でんしゃのさつえい|memotret kereta|橋|the bridge|三脚|a tripod
+ドライブ|ドライブ|jalan-jalan naik mobil|駐車場|the parking lot|車の鍵|car keys
+会議|かいぎ|menghadiri rapat|会議室|the meeting room|資料|documents
+面接|めんせつ|mengikuti wawancara|事務所|the office|履歴書|a resume
+研修|けんしゅう|mengikuti pelatihan|本社|head office|ノート|a notebook
+工場見学|こうじょうけんがく|mengunjungi pabrik|工場|the factory|安全靴|safety shoes
+出張|しゅっちょう|melakukan perjalanan dinas|大阪支店|the Osaka branch|名刺|business cards
+棚卸し|たなおろし|menghitung stok|倉庫|the warehouse|電卓|a calculator
+打ち合わせ|うちあわせ|menghadiri pertemuan kerja|応接室|the reception room|予定表|a schedule
+掃除|そうじ|bersih-bersih|食堂|the cafeteria|手袋|gloves
+発表|はっぴょう|melakukan presentasi|ホール|the hall|パソコン|a computer
+配達|はいたつ|mengantar barang|南支店|the south branch|荷物|a parcel
+健康診断|けんこうしんだん|menjalani pemeriksaan kesehatan|病院|the hospital|保険証|an insurance card
+体操教室|たいそうきょうしつ|ikut kelas senam|体育館|the gymnasium|タオル|a towel
+歯の検査|はのけんさ|memeriksakan gigi|歯医者|the dentist's office|診察券|a patient card
+ヨガ|ヨガ|berlatih yoga|スタジオ|the studio|マット|a mat
+水泳の練習|すいえいのれんしゅう|berlatih renang|プール|the pool|水着|a swimsuit
+健康相談|けんこうそうだん|berkonsultasi tentang kesehatan|保健室|the school nurse's office|手帳|a planner
+目の検査|めのけんさ|memeriksakan mata|眼科|the eye clinic|眼鏡|glasses
+散歩|さんぽ|berjalan santai|川の近く|near the river|帽子|a hat
+食事の相談|しょくじのそうだん|berkonsultasi tentang pola makan|クリニック|the clinic|食事の記録|a food diary
+マラソン大会|マラソンたいかい|mengikuti lomba maraton|運動場|the sports field|運動靴|running shoes
+ピクニック|ピクニック|pergi piknik|湖|the lake|シート|a picnic mat
+映画の試写会|えいがのししゃかい|menghadiri pemutaran perdana film|映画館|the cinema|招待状|an invitation
+勉強会|べんきょうかい|belajar bersama|図書館|the library|教科書|a textbook
+食事会|しょくじかい|makan bersama|レストラン|the restaurant|花束|a bouquet
+お花見|おはなみ|melihat bunga sakura|中央公園|Central Park|お茶|tea
+釣り|つり|memancing|海|the seaside|釣りざお|a fishing rod
+写真展|しゃしんてん|mengunjungi pameran foto|美術館|the art museum|入場券|an admission ticket
+料理教室|りょうりきょうしつ|mengikuti kelas memasak|公民館|the community center|エプロン|an apron
+誕生日会|たんじょうびかい|menghadiri pesta ulang tahun|友達の家|a friend's house|ケーキ|a cake
+コンサート|コンサート|menonton konser|音楽堂|the concert hall|チケット|a concert ticket

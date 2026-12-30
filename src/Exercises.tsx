@@ -1,0 +1,880 @@
+import { useEffect, useState } from "react";
+import { Brand, Icon, color, sources, type LibraryState, type Word, type Source } from "./App";
+import paths from "../data/routes.json";
+import {
+  choose,
+  eligible,
+  emptyResponse,
+  filters,
+  prepareAudio,
+  readLocal,
+  savedAudio,
+  store,
+  type Question,
+  type Round,
+  type Filter,
+  type History,
+  type ResponseState,
+} from "./bank";
+import { dueCards, enabled, toggleReview } from "./review";
+import "./exercises.css";
+
+const modes = {
+  menu: ["Renshuu", "練習", "Exercises"],
+  fukushuu: ["Fukushuu", "復習", "Scheduled review"],
+  bunpou: ["Bunpou", "文法", "Grammar"],
+  choukai: ["Choukai", "聴解", "Listening comprehension"],
+  dokkai: ["Dokkai", "読解", "Reading comprehension"],
+  sakubun: ["Sakubun", "作文", "Writing practice"],
+} as const;
+type Mode = keyof typeof modes;
+export function exerciseFromURL(url: URL): Mode | null {
+  const requested = url.searchParams.get("renshuu");
+  if (!requested) return null;
+  return Object.hasOwn(modes, requested) ? (requested as Mode) : "menu";
+}
+const topics = [
+  ["Kaimono", "M5 10h22l2 18H3zM11 14V8a5 5 0 0 1 10 0v6", "Shopping"],
+  [
+    "Koutsuu",
+    "M6 21V7q0-4 10-4t10 4v14q0 4-4 4H10q-4 0-4-4ZM6 15h20M6 8h20M16 8v7M10 20h2m8 0h2M11 25l-4 4m14-4 4 4",
+    "Transportation",
+  ],
+  [
+    "Shigoto",
+    "M5 9h22q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V11q0-2 2-2ZM11 9V5h10v4M3 15l11 3m4 0 11-3M14 16h4v5h-4z",
+    "Work",
+  ],
+  [
+    "Kenkou",
+    "M16 28C11 24 3 18 3 11a7 7 0 0 1 13-4 7 7 0 0 1 13 4c0 7-8 13-13 17ZM12 15h8m-4-4v8",
+    "Health",
+  ],
+  [
+    "Yakusoku",
+    "M7 6h18q3 0 3 3v16q0 3-3 3H7q-3 0-3-3V9q0-3 3-3ZM10 3v6m12-6v6M4 12h24M11 20l3 3 7-7",
+    "Making plans",
+  ],
+];
+topics.push([
+  "Mix situations",
+  "M3 8h5c7 0 9 16 16 16h5m-5-5 5 5-5 5M3 24h5c2 0 4-2 6-5m4-6c2-3 4-5 6-5h5m-5-5 5 5-5 5",
+  "All five topics",
+]);
+type Props = {
+  startReview: () => void;
+  state: LibraryState;
+  mode: Mode;
+  visit: (url: URL) => void;
+};
+
+function shuffled<T>(list: T[]) {
+  const copy = [...list];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+const exerciseIcons = {
+  fukushuu: "M4 12a12 12 0 1 1 0 8M4 5v7h7M16 9v7l5 3",
+  bunpou: "M4 6h24M4 14h4m5-3h-2v7h2m7-7h2v7h-2m5-4h3M4 24h16m3 0 2 2 4-5",
+  choukai:
+    "M4 21v-6a12 12 0 0 1 24 0v6M4 17h4a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a3 3 0 0 1-3-3zM28 17h-4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1a3 3 0 0 0 3-3z",
+  dokkai: "M16 9Q10 5 3 6v18q7-1 13 3 6-4 13-3V6q-7-1-13 3v18M7 12l5 1M7 17l5 1M20 13l5-1M20 18l5-1",
+  sakubun: "M5 23l2-7L20 3a2 2 0 0 1 3 0l3 3a2 2 0 0 1 0 3L13 22l-8 2zM17 6l6 6M7 16l6 6M4 29h24",
+} satisfies Record<Exclude<Mode, "menu">, string>;
+
+function Label({ item: [name, path, description], icon }: { item: readonly string[]; icon?: string }) {
+  return (
+    <>
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d={icon ?? path} />
+      </svg>
+      <strong>{name}</strong>
+      <small>{description}</small>
+    </>
+  );
+}
+
+function Cards({ state, mode, startReview, visit }: Props) {
+  const { source, deck, chapters } = state;
+  const all = chapters.flatMap((ch) => deck[ch].words);
+  const [active, setActive] = useState(enabled);
+  const [message, setMessage] = useState("");
+  function scheduled() {
+    return dueCards(source)
+      .map((n) => all[n - 1])
+      .filter(Boolean);
+  }
+  const [due, setDue] = useState<Word[]>([]);
+  useEffect(() => {
+    function sync() {
+      if (document.hidden) return;
+      try {
+        const on = enabled();
+        setActive(on);
+        setDue(on ? scheduled() : []);
+      } catch {
+        setMessage("Could not read your Fukushuu schedule. Check browser storage.");
+      }
+    }
+    sync();
+    window.addEventListener("pageshow", sync);
+    window.addEventListener("storage", sync);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      window.removeEventListener("pageshow", sync);
+      window.removeEventListener("storage", sync);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, [state]);
+  const next = due.slice(0, 10);
+  return (
+    <>
+      {message && <p role="alert">{message}</p>}
+
+      <div className="lesson planner">
+        <div className="review-sheet">
+          <label className="review-toggle">
+            <input
+              type="checkbox"
+              checked={active}
+              onChange={(e) => {
+                const on = e.target.checked;
+                try {
+                  toggleReview(on);
+                  setDue(on ? scheduled() : []);
+                  setActive(on);
+                  setMessage("");
+                } catch {
+                  setMessage("Allow browser storage to use Fukushuu.");
+                }
+              }}
+            />{" "}
+            Schedule reviews
+          </label>
+          <p>
+            {active
+              ? "New cards you answer in Practice are due tomorrow."
+              : "Turn this on to review cards from Practice across all collections. Your saved schedule stays here while paused."}
+          </p>
+          <details key={String(active)} open={!active}>
+            <summary>How reviews work</summary>
+            <ol aria-label="Days between reviews">
+              {[1, 3, 7, 14, 30].map((n) => (
+                <li key={n}>
+                  <b>{n}</b>
+                  {n === 1 ? "day" : "days"}
+                </li>
+              ))}
+            </ol>
+            <p>
+              <b>Got it</b> moves a due card to the next interval. <b>Again</b> brings it back tomorrow.
+            </p>
+          </details>
+        </div>
+        {active ? (
+          <>
+            <h2>Due today</h2>
+            <div className="review-decks">
+              {Object.entries(sources).map(([id, s], i) => (
+                <button
+                  key={id}
+                  className="tile"
+                  style={color(i * 5 + 1)}
+                  aria-pressed={id === source}
+                  onClick={() =>
+                    visit(
+                      new URL(
+                        `${paths[id as Source]}/${location.pathname.endsWith("/practice/") ? "practice" : "study"}/?renshuu=${mode}`,
+                        document.baseURI,
+                      ),
+                    )
+                  }
+                >
+                  {s.unit === "Set" ? `JFT · ${s.kind}` : s.short}
+                  <strong>{id === source ? due.length : dueCards(id).length}</strong>
+                  {id === source && <Icon path="M5 12l4 5L20 6" />}
+                </button>
+              ))}
+            </div>
+            {next.length ? (
+              <button className="btn main" onClick={() => startReview()}>
+                Review {next.length} {next.length === 1 ? "card" : "cards"}
+              </button>
+            ) : (
+              <p>
+                Nothing due here today. <a href={`${paths[source]}/practice/`}>Open Practice</a>
+              </p>
+            )}
+          </>
+        ) : null}
+      </div>
+    </>
+  );
+}
+
+function Player({ question }: { question: Question }) {
+  const [playing, play] = useState(false);
+  const [time, seek] = useState(0);
+  const [duration, measure] = useState(0);
+  const [failed, fail] = useState(false);
+  const slider = document.getElementById("volume") as HTMLInputElement;
+  const [level, volume] = useState(slider.valueAsNumber);
+  const [open, expand] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const toggle = document.getElementById("dialogueVolume")!;
+    function dismiss(event: Event) {
+      if (event.target instanceof Element && !event.target.closest("#dialogueVolume, #dialogueLevel"))
+        expand(false);
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        expand(false);
+        toggle.focus();
+      }
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
+  const media = () => document.getElementById("dialogue") as HTMLAudioElement;
+  const track = question.track!;
+  const [solo, setSolo] = useState<number | null>(null);
+  const boundary = duration ? Math.round((track.bars.length * track.split) / duration) : 32;
+  function playLine(index: number) {
+    const el = media();
+    if (playing && solo === index) {
+      el.pause();
+      return;
+    }
+    setSolo(index);
+    el.currentTime = index ? track.split : 0;
+    seek(el.currentTime);
+    el.play().catch(() => fail(true));
+  }
+  const clock = (n: number) => `0:${String(Math.floor(n)).padStart(2, "0")}`;
+  useEffect(() => {
+    const el = media();
+    el.volume = slider.valueAsNumber / 100;
+    return () => el.pause();
+  }, []);
+  return (
+    <div className="player">
+      <audio
+        hidden
+        id="dialogue"
+        preload="metadata"
+        src={question.audio}
+        onLoadedMetadata={(e) => measure(e.currentTarget.duration)}
+        onTimeUpdate={({ currentTarget: el }) => {
+          if (solo === 0 && el.currentTime >= track.split - 0.15) {
+            el.pause();
+            setSolo(null);
+            el.currentTime = track.split;
+          }
+          seek(el.currentTime);
+        }}
+        onEnded={() => setSolo(null)}
+        onPlay={() => play(true)}
+        onPause={() => play(false)}
+        onError={() => fail(true)}
+      />
+      <div className="voices">
+        {["A", "B"].map((name, index) => {
+          const bars = index ? track.bars.slice(boundary) : track.bars.slice(0, boundary);
+          const progress = index ? (time - track.split) / (duration - track.split) : time / track.split;
+          const active = playing && (solo ?? Number(time >= track.split)) === index;
+          const pause = active && solo === index;
+          return (
+            <button
+              key={name}
+              disabled={!duration || failed}
+              aria-label={`${pause ? "Pause" : "Play"} speaker ${name}`}
+              onClick={() => playLine(index)}
+            >
+              <b className={active ? "speaking" : ""}>{name}</b>
+              <span>
+                {bars.map((h, i) => (
+                  <i
+                    key={i}
+                    style={{
+                      height: `${10 + h * 0.9}%`,
+                      background:
+                        (solo === null || solo === index) && i / bars.length < progress
+                          ? "var(--sun)"
+                          : "#afa3dc",
+                    }}
+                  />
+                ))}
+              </span>
+              <Icon path={pause ? "M8 5v14M16 5v14" : "M6 4v16l13-8z"} />
+            </button>
+          );
+        })}
+      </div>
+      <div className="transport">
+        <button
+          className="btn play-dialogue"
+          aria-label={playing ? "Pause dialogue" : "Play dialogue"}
+          disabled={failed}
+          onClick={() => {
+            if (playing) return media().pause();
+            if (solo !== null) media().currentTime = 0;
+            setSolo(null);
+            media()
+              .play()
+              .catch(() => fail(true));
+          }}
+        >
+          <Icon path={playing ? "M8 5v14M16 5v14" : "M6 4v16l13-8z"} />
+        </button>
+        <input
+          type="range"
+          aria-label="Dialogue position"
+          max={duration}
+          step=".01"
+          value={time}
+          disabled={!duration}
+          onChange={(e) => {
+            setSolo(null);
+            media().currentTime = e.target.valueAsNumber;
+            seek(media().currentTime);
+          }}
+        />
+        <small>
+          {clock(time)} / {clock(duration)}
+        </small>
+        <button
+          className="ico"
+          aria-label="Dialogue volume"
+          id="dialogueVolume"
+          aria-controls={open ? "dialogueLevel" : undefined}
+          aria-expanded={open}
+          onClick={() => expand(!open)}
+        >
+          <Icon
+            path={
+              level
+                ? "M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 010 7M19 6a9 9 0 010 12"
+                : "M4 9v6h4l5 4V5L8 9zM17 10l5 5m-5 0 5-5"
+            }
+          />
+        </button>
+      </div>
+      {open && (
+        <label id="dialogueLevel">
+          Volume{" "}
+          <input
+            autoFocus
+            type="range"
+            value={level}
+            onChange={(e) => {
+              slider.value = e.target.value;
+              slider.dispatchEvent(new Event("input"));
+              volume(slider.valueAsNumber);
+              media().volume = slider.valueAsNumber / 100;
+            }}
+          />
+          {level}%
+        </label>
+      )}
+      {failed && <p role="alert">Audio unavailable. Reload the page to try again.</p>}
+    </div>
+  );
+}
+
+function Quiz({
+  item,
+  mode,
+  advance,
+  response,
+  change,
+}: {
+  item: Question;
+  mode: Mode;
+  advance: (correct: boolean) => void;
+  response: ResponseState;
+  change: (value: Partial<ResponseState>) => void;
+}) {
+  const grammar = mode === "bunpou",
+    audio = mode === "choukai",
+    writing = mode === "sakubun";
+  const [a, b, wrong, reason, translation, reading] = item.data;
+  const [passage, question, options, evidence] = item.data;
+  const [task, sample, checks] = item.data;
+  const [, , audioMeaning, listen, answers] = item.data;
+  const meaning = audio ? audioMeaning : translation;
+  const solution = grammar ? a.match(/\[(.+?)\]/)![1] : "";
+  const choices = writing
+    ? []
+    : grammar
+      ? [solution, ...wrong.split("/")]
+      : (audio ? answers : options).split("/");
+  const [order] = useState(() => shuffled(choices));
+  const { answer, draft } = response;
+  const setAnswer = (answer: string) => change({ answer });
+  const correct = writing || answer === choices[0];
+  const [before, after] = a.split(`[${solution}]`);
+  const transcript = (grammar || audio) && (
+    <div className="conversation">
+      {[
+        <>
+          {before}
+          {answer ? grammar ? <mark>{solution}</mark> : solution : "（　）"}
+          {after}
+        </>,
+        b,
+      ].map((line, i) => (
+        <div key={i}>
+          <b>{"AB"[i]}</b>
+          <div>
+            <p lang="ja">{line}</p>
+            {answer && (
+              <>
+                {reading.split("／ ")[i] !== (i ? b : before + solution + (after ?? "")) && (
+                  <small lang="ja">{reading.split("／ ")[i]}</small>
+                )}
+                <p lang="id">{meaning.split(" / ")[i]}</p>
+              </>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+  return (
+    <div className="lesson">
+      {writing ? (
+        <>
+          <label>
+            {task}
+            <textarea
+              value={draft}
+              readOnly={!!answer}
+              onChange={(e) => change({ draft: e.target.value })}
+              lang="ja"
+              placeholder="Write in Japanese…"
+              rows={4}
+            />
+          </label>
+          {!answer ? (
+            <button className="btn main" disabled={!draft.trim()} onClick={() => setAnswer("sample")}>
+              Compare with Reibun
+            </button>
+          ) : (
+            <>
+              <h2>Reibun · 例文</h2>
+              <p className="passage" lang="ja">
+                {sample}
+              </p>
+              <p>Did you include the following?</p>
+              {checks.split("/").map((check) => (
+                <label className="review-toggle" key={check}>
+                  <input
+                    type="checkbox"
+                    checked={response.checks.includes(check)}
+                    onChange={(e) =>
+                      change({
+                        checks: e.target.checked
+                          ? [...response.checks, check]
+                          : response.checks.filter((c) => c !== check),
+                      })
+                    }
+                  />
+                  {check}
+                </label>
+              ))}
+            </>
+          )}
+        </>
+      ) : (
+        <>
+          {audio ? (
+            <Player question={item} />
+          ) : grammar ? (
+            transcript
+          ) : (
+            <p className="passage" lang="ja">
+              {passage}
+            </p>
+          )}
+          <h2>{grammar ? "Complete the dialogue." : audio ? listen : question}</h2>
+          <div className="choices">
+            {order.map((option, i) => (
+              <button
+                key={option}
+                disabled={!!answer}
+                onClick={() => setAnswer(option)}
+                className={
+                  !answer ? "" : option === choices[0] ? "right" : option === answer ? "wrong" : ""
+                }
+              >
+                <b>{"ABC"[i]}</b>
+                <span lang={grammar ? "ja" : "en"}>{option}</span>
+                {answer && (option === choices[0] ? " ✓" : option === answer ? " ×" : "")}
+              </button>
+            ))}
+          </div>
+          {answer && (
+            <div role="status" className="explain">
+              <h2>{correct ? "Correct" : "Not quite"}</h2>
+              {audio && transcript}
+              {!audio && <p>{grammar ? reason : evidence}</p>}
+            </div>
+          )}
+        </>
+      )}
+      {answer && (
+        <button className="btn main" onClick={() => advance(correct)}>
+          Next
+        </button>
+      )}
+    </div>
+  );
+}
+
+function Situations({ mode }: Props) {
+  const [bank, setBank] = useState<Question[]>([]);
+  const [failed, setFailed] = useState(false);
+  const [offline, setOffline] = useState(!navigator.onLine);
+  const [cached, setCached] = useState<Set<string>>(new Set());
+  const [filter, setFilter] = useState(() => readLocal<Filter>("filter", "All"));
+  const [seen, setSeen] = useState(() => readLocal<History>(`${mode}.seen`, {}));
+  const [saved, setSaved] = useState(() => readLocal<Round | null>(`${mode}.round`, null));
+  const [round, setRound] = useState<Round | null>(null);
+  const [warning, setWarning] = useState("");
+  const topic = round?.topic ?? -1,
+    pos = round?.pos ?? 0,
+    list = round?.keys ?? [],
+    missed = round?.missed ?? [];
+  const audio = mode === "choukai";
+  const byKey = new Map(bank.map((q) => [q.key, q]));
+  const available = audio && offline ? cached : null;
+  const pool = (index: number) =>
+    bank.filter((q) => (index === 5 || q.topic === index) && eligible(q, filter));
+  const current = byKey.get(list[pos]);
+  const missingAudio = !!available && !!current && !available.has(current.key);
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`api/v1/exercises/${mode}.json`)
+      .then((r) => {
+        if (!r.ok) throw Error();
+        return r.json();
+      })
+      .then((items) => {
+        if (!cancelled) setBank(items);
+      })
+      .catch(() => {
+        if (!cancelled) setFailed(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [mode]);
+  useEffect(() => {
+    if (!audio || !bank.length) return;
+    function sync() {
+      setOffline(!navigator.onLine);
+      if (!navigator.onLine)
+        savedAudio(bank)
+          .then(setCached)
+          .catch(() => setCached(new Set()));
+    }
+    sync();
+    window.addEventListener("online", sync);
+    window.addEventListener("offline", sync);
+    return () => {
+      window.removeEventListener("online", sync);
+      window.removeEventListener("offline", sync);
+    };
+  }, [audio, bank]);
+  useEffect(() => {
+    if (!audio || offline || !current) return;
+    let cancelled = false;
+    const paths = [
+      ...list.slice(pos),
+      ...bank.filter((q) => q.topic === topic && eligible(q, round!.filter)).map((q) => q.key),
+    ];
+    prepareAudio(
+      paths.map((key) => byKey.get(key)!.audio!),
+      () => cancelled,
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [audio, offline, current, topic]);
+  function save(name: string, value: unknown) {
+    if (!store(name, value)) setWarning("Storage unavailable. Progress may be lost when you leave.");
+  }
+  useEffect(() => {
+    if (!current || missingAudio) return;
+    const history = { ...readLocal<History>(`${mode}.seen`, seen), [current.key]: Date.now() };
+    setSeen(history);
+    save(`${mode}.seen`, history);
+  }, [current, missingAudio, mode]);
+  function update(next: Round) {
+    setRound(next);
+    const pending = next.pos < next.keys.length ? next : null;
+    setSaved(pending);
+    save(`${mode}.round`, pending);
+  }
+  function begin(i: number) {
+    const selection = choose(pool(i), readLocal<History>(`${mode}.seen`, seen), available);
+    if (!selection.keys.length) return;
+    if (
+      saved &&
+      !confirm("Replace your unfinished round? Questions already shown will stay in your history.")
+    )
+      return;
+    if (
+      selection.repeat &&
+      !confirm("You’ve seen every question in this selection. Review the oldest ones first?")
+    )
+      return;
+    update({ ...emptyResponse, ...selection, topic: i, pos: 0, filter, missed: [], retry: false });
+  }
+  useEffect(() => {
+    document.getElementById("exercises")!.scrollTop = 0;
+    document.querySelector<HTMLElement>("#exercises .round span")?.focus();
+  }, [topic, pos]);
+  if (failed)
+    return (
+      <p role="alert">
+        Couldn’t load the questions.{" "}
+        <button className="btn" onClick={() => location.reload()}>
+          Retry
+        </button>
+      </p>
+    );
+  if (!round)
+    return (
+      <>
+        <div className="bank-tools">
+          <button
+            className="set-size"
+            aria-haspopup="dialog"
+            aria-label={`Question settings: ${filter}`}
+            onClick={() => document.querySelector<HTMLDialogElement>("#questionSettings")!.showModal()}
+          >
+            <Icon path="M3 7h5m4 0h9M3 17h9m4 0h5M8 4h4v6H8zM12 14h4v6h-4z" />
+            {filter}
+          </button>
+          <dialog id="questionSettings" aria-labelledby="bankTitle">
+            <form method="dialog">
+              <h2 id="bankTitle">Question settings</h2>
+              <fieldset>
+                <legend>Exam and level</legend>
+                {filters.map((f) => (
+                  <label key={f}>
+                    <input
+                      type="radio"
+                      name="filter"
+                      checked={filter === f}
+                      onChange={() => {
+                        setFilter(f);
+                        save("filter", f);
+                      }}
+                    />
+                    {f}
+                  </label>
+                ))}
+              </fieldset>
+              <p>Applies to all four exercises. Levels are estimates.</p>
+              <button className="btn main">Done</button>
+            </form>
+          </dialog>
+          {saved && saved.keys.every((k) => byKey.has(k)) && (
+            <button
+              className="btn"
+              disabled={!!available && !available.has(saved.keys[saved.pos])}
+              onClick={() => setRound(saved)}
+            >
+              Continue · {topics[saved.topic][0]} · {saved.filter} · {saved.pos + 1}/{saved.keys.length}
+            </button>
+          )}
+        </div>
+        {warning && <p role="alert">{warning}</p>}
+        {available && (
+          <p role="status">
+            Offline. Only saved dialogues can play. Connect to access the remaining questions.
+          </p>
+        )}
+        <p>
+          {mode === "sakubun"
+            ? "Extra practice: write 1–3 sentences in Japanese for each prompt."
+            : "Choose a situation. Each round has up to six questions."}
+        </p>
+        {!bank.length && <p role="status">Loading questions…</p>}
+        <div hidden={!bank.length} className="grid exercise-list">
+          {!!bank.length && topics.map((item, i) => {
+            const group = pool(i),
+              fresh = group.filter((q) => !seen[q.key]);
+            const playable = (fresh.length ? fresh : group).filter(
+              (q) => !available || available.has(q.key),
+            ).length;
+            return (
+              <button
+                className="tile"
+                data-mode="study"
+                style={color(i * 5 + 1)}
+                key={item[0]}
+                disabled={!playable}
+                onClick={() => begin(i)}
+              >
+                <Label item={item} />
+                <span className="new-count">
+                  {fresh.length ? `${fresh.length} new` : "All seen"}
+                  {available ? ` · ${playable} offline` : ""}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </>
+    );
+  if (pos === list.length)
+    return (
+      <div className="lesson">
+        <h2>{topics[topic][0]} · Round complete</h2>
+        {mode !== "sakubun" && (
+          <p>
+            {list.length - missed.length} / {list.length} correct
+          </p>
+        )}
+        {missed.length > 0 && (
+          <button
+            className="btn main"
+            onClick={() =>
+              update({ ...round, ...emptyResponse, keys: missed, missed: [], pos: 0, retry: true })
+            }
+          >
+            Retry {missed.length} missed
+          </button>
+        )}
+        <button className="btn" onClick={() => setRound(null)}>
+          Choose another situation
+        </button>
+      </div>
+    );
+  return (
+    <>
+      <div className="bar round">
+        <button className="ico" aria-label="Close" onClick={() => setRound(null)}>
+          <Icon path="M6 6l12 12M18 6L6 18" />
+        </button>
+        <div className="mid">
+          <div className="row">
+            <span tabIndex={-1}>
+              {modes[mode][0]} · {topics[topic][0]}
+            </span>
+            <span>
+              {pos + 1} / {list.length}
+            </span>
+          </div>
+          <span className="meter">
+            <i style={{ width: `${(100 * (pos + 1)) / list.length}%` }} />
+          </span>
+        </div>
+      </div>
+      {warning && <p role="alert">{warning}</p>}
+      {missingAudio ? (
+        <p role="status">
+          This dialogue isn’t saved yet. Reconnect to continue, or close this round and choose a saved
+          dialogue.
+        </p>
+      ) : (
+        current && (
+          <Quiz
+            key={list[pos]}
+            mode={mode}
+            item={current}
+            response={round}
+            change={(patch) => {
+              const next = { ...round, ...patch };
+              if (patch.answer && mode !== "sakubun") {
+                const correct =
+                  mode === "bunpou"
+                    ? current.data[0].match(/\[(.+?)\]/)![1]
+                    : current.data[audio ? 4 : 2].split("/")[0];
+                const results = readLocal<Record<string, boolean>>(`${mode}.results`, {});
+                save(`${mode}.results`, { ...results, [current.key]: correct === patch.answer });
+              }
+              setRound(next);
+              setSaved(next);
+              save(`${mode}.round`, next);
+            }}
+            advance={(ok) => {
+              update({
+                ...round,
+                ...emptyResponse,
+                missed: ok ? missed : [...missed, list[pos]],
+                pos: pos + 1,
+              });
+            }}
+          />
+        )
+      )}
+    </>
+  );
+}
+
+export function exercisesPage(
+  state: LibraryState,
+  startReview: () => void,
+  base: string,
+  mode: Mode,
+  visit: Props["visit"],
+) {
+  const [name, ja, description] = modes[mode];
+  const props = { state, startReview, mode, visit };
+  return (
+    <section className="view" id="exercises" key={`${state.source}:${mode}`}>
+      <div className="wrap exercise-wrap">
+        <header className="head">
+          <Brand compact />
+          <div className="collection">
+            <h1>{name}</h1>
+            <p>
+              <b lang="ja">{ja}</b> · {description}
+            </p>
+          </div>
+        </header>
+        {mode === "menu" ? (
+          <div className="grid exercise-list">
+            {(Object.keys(exerciseIcons) as (keyof typeof exerciseIcons)[]).map((key, i) => (
+              <a
+                className="tile"
+                data-mode="study"
+                style={color(i * 5 + 1)}
+                href={`${base}?renshuu=${key}`}
+                key={key}
+              >
+                <Label item={modes[key]} icon={exerciseIcons[key]} />
+              </a>
+            ))}
+          </div>
+        ) : mode === "fukushuu" ? (
+          <Cards {...props} />
+        ) : (
+          <Situations {...props} />
+        )}
+        {mode !== "menu" && (
+          <a className="btn exercise-back" href={`${base}?renshuu=menu`} aria-label="Back to Renshuu">
+            <Icon path="M15 5l-7 7 7 7" />
+            Back
+          </a>
+        )}
+        <footer>VOICEVOX:冥鳴ひまり{mode === "choukai" && " · VOICEVOX:雀松朱司"}</footer>
+      </div>
+    </section>
+  );
+}

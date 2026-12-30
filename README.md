@@ -39,6 +39,22 @@ In [Kanji Practice](https://xzhrael.github.io/ravenkana/kanji/jft-basic/practice
 
 Use the turtle for slower audio and the speaker in the top bar to adjust volume. Progress and preferences stay in the current browser profile on this site.
 
+In **Practice** settings, choose Japanese to Indonesian or the reverse for MNN I, MNN II and JFT Kotoba. Your browser remembers the direction for each collection.
+
+## [Renshuu](https://xzhrael.github.io/ravenkana/kotoba/mnn-1/study/?renshuu=menu)
+
+Turn on **Fukushuu** to schedule reviews from future Practice answers. Cards you miss return tomorrow. Review up to ten cards per round.
+
+Choose **All**, **JFT-Basic A2**, or **JLPT** (Mixed, N5, N4) above the situations. The four exercises share this setting. Each keeps one unfinished round and its own question history in this browser. Clearing site data clears that history. No account is required.
+
+Choose **Bunpou** (500 grammar questions), **Choukai** (300 dialogues), **Dokkai** (300 reading tasks) or **Sakubun** (200 writing prompts with model answers for self-assessment). Patterns recur across exercises. Exam and level labels are estimates.
+
+Pick one situation or **Mix situations** for up to six questions. Changing filters keeps your history. **Continue** resumes your round with its original filter. **Retry** repeats only the questions you missed.
+
+The PWA caches questions on installation. Audio loads automatically for the selected cards and listening situation while online. Offline availability depends on which recordings the browser has saved.
+
+To regenerate dialogue recordings after editing `scripts/listening.py` or its source material, run `python scripts/gen_dialogues.py` with VOICEVOX models `1.vvm` and `12.vvm` under `VOICEVOX_DIR/vvm/vvms` and ffmpeg on PATH. Rebuild afterward.
+
 ## Local setup
 
 Use Node.js 22.12+ and Python 3.12. From the repository root:
@@ -74,6 +90,7 @@ python -m playwright install chromium
 python scripts/build.py
 python -m unittest discover -s tests
 python tests/smoke.py
+python tests/exercises.py
 ```
 
 GitHub Actions scans the Git history and static export with Gitleaks, runs the tests, and publishes successful builds from `main`.
@@ -81,6 +98,8 @@ GitHub Actions scans the Git history and static export with Gitleaks, runs the t
 [Content and audio guide](docs/content.md) · [Glossary](GLOSSARY.md) (in Indonesian)
 
 ## Credits
+
+- Choukai speaker B: **VOICEVOX:雀松朱司** · [Voice library](https://voicevox.hiroshiba.jp/product/wakamatsu_akashi/)
 
 - **VOICEVOX:冥鳴ひまり** · [VOICEVOX terms](https://github.com/VOICEVOX/voicevox_vvm/blob/0.16.1/TERMS.txt) · [Voice library terms](https://meimeihimari.wixsite.com/himari/terms-of-use)
 - [Klee One](dist/fonts/KleeOne-OFL.txt) and [Zen Maru Gothic](dist/fonts/ZenMaruGothic-OFL.txt) · SIL Open Font License 1.1

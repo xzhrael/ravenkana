@@ -39,6 +39,22 @@ Di [Kanji Practice](https://xzhrael.github.io/ravenkana/kanji/jft-basic/practice
 
 Ketuk ikon kura-kura untuk mendengar pelafalan pelan. Atur volume lewat ikon pengeras suara di bagian atas. Progres dan pengaturan tersimpan di profil browser yang kamu gunakan untuk membuka situs ini.
 
+Di pengaturan **Practice**, pilih Jepang ke Indonesia atau sebaliknya untuk MNN I, MNN II, dan Kotoba JFT. Browser mengingat arah kartu tiap koleksi.
+
+## [Renshuu](https://xzhrael.github.io/ravenkana/kotoba/mnn-1/study/?renshuu=menu)
+
+Aktifkan **Fukushuu** agar jawaban Practice berikutnya masuk jadwal pengulangan. Kartu yang salah muncul lagi besok. Tinjau hingga sepuluh kartu per putaran.
+
+Pilih **All**, **JFT-Basic A2**, atau **JLPT** (Mixed, N5, N4) di atas daftar situasi. Keempat latihan memakai pilihan yang sama. Tiap latihan menyimpan satu putaran tertunda dan riwayat soal di browser ini. Menghapus data situs akan menghapus riwayat. Tidak perlu akun.
+
+Pilih **Bunpou** (500 soal tata bahasa), **Choukai** (300 dialog), **Dokkai** (300 bacaan), atau **Sakubun** (200 tugas menulis dengan contoh jawaban untuk penilaian mandiri). Materi menggunakan pola berulang. Jalur ujian dan level merupakan perkiraan.
+
+Pilih satu situasi atau **Mix situations** untuk mengerjakan hingga enam soal. Soal yang sudah muncul tetap tercatat saat kamu mengganti filter. **Continue** melanjutkan putaran terakhir dengan filter semula. **Retry** mengulang soal yang salah.
+
+PWA menyimpan soal saat pemasangan. Saat online, audio untuk kartu dan situasi Choukai yang dipilih dimuat otomatis. Ketersediaan offline bergantung pada rekaman yang sudah disimpan browser.
+
+Setelah mengubah `scripts/listening.py` atau materi sumbernya, jalankan `python scripts/gen_dialogues.py` dengan model VOICEVOX `1.vvm` dan `12.vvm` di `VOICEVOX_DIR/vvm/vvms` serta ffmpeg di PATH. Lalu build ulang.
+
 ## Menjalankan proyek
 
 Gunakan Node.js 22.12+ dan Python 3.12. Jalankan dari direktori utama:
@@ -74,6 +90,7 @@ python -m playwright install chromium
 python scripts/build.py
 python -m unittest discover -s tests
 python tests/smoke.py
+python tests/exercises.py
 ```
 
 GitHub Actions memindai riwayat Git dan hasil build dengan Gitleaks, menjalankan tes, lalu menerbitkan versi `main` yang lolos pemeriksaan.
@@ -81,6 +98,8 @@ GitHub Actions memindai riwayat Git dan hasil build dengan Gitleaks, menjalankan
 [Panduan materi dan audio](docs/content.md) · [Glosarium](GLOSSARY.md)
 
 ## Kredit
+
+- Pembicara B Choukai: **VOICEVOX:雀松朱司** · [Pustaka suara](https://voicevox.hiroshiba.jp/product/wakamatsu_akashi/)
 
 - **VOICEVOX:冥鳴ひまり** · [Ketentuan VOICEVOX](https://github.com/VOICEVOX/voicevox_vvm/blob/0.16.1/TERMS.txt) · [Ketentuan pustaka suara](https://meimeihimari.wixsite.com/himari/terms-of-use)
 - [Klee One](dist/fonts/KleeOne-OFL.txt) dan [Zen Maru Gothic](dist/fonts/ZenMaruGothic-OFL.txt) · SIL Open Font License 1.1

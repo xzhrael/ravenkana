@@ -423,7 +423,7 @@ main {
   padding: calc(38px + env(safe-area-inset-top)) clamp(16px, 4vw, 52px) 40px;
   scroll-padding-block: 20px;
 }
-#library {
+:is(#library, #exercises) {
   --g0: #ff6b8b;
   --g1: #ff9548;
   --g2: #22bfe8;
@@ -438,7 +438,7 @@ main {
   --dock: 94px;
   mask-image: linear-gradient(black calc(100% - 24px), transparent);
 }
-.shut #library {
+.shut :is(#library, #exercises) {
   padding-inline: max(clamp(16px, 4vw, 52px), 76px);
 }
 #pullRefresh {
@@ -960,7 +960,7 @@ main {
   color: var(--ground);
 }
 @media (max-width: 1099px), (pointer: coarse) and (max-width: 1400px) {
-  .shut #library {
+  .shut :is(#library, #exercises) {
     padding-inline: clamp(16px, 4vw, 52px);
   }
   .head {
@@ -1012,13 +1012,13 @@ main {
   .go {
     bottom: calc(88px + env(safe-area-inset-bottom));
   }
-  #library {
+  :is(#library, #exercises) {
     --dock: calc(76px + env(safe-area-inset-bottom));
   }
   #library.with-start {
     --dock: calc(156px + env(safe-area-inset-bottom));
   }
-  #library {
+  :is(#library, #exercises) {
     mask-image: linear-gradient(black calc(100% - 24px), transparent);
   }
 }
@@ -1035,7 +1035,7 @@ main {
   .mode {
     width: 100%;
   }
-  #library {
+  :is(#library, #exercises) {
     padding-top: calc(22px + env(safe-area-inset-top));
   }
   .tile {

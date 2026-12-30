@@ -1,20 +1,20 @@
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import "./style.css";
 
 export const sources = {
   mnn1: { title: "Minna no Nihongo I", short: "MNN I", kind: "Kotoba", unit: "Chapter" },
   mnn2: { title: "Minna no Nihongo II", short: "MNN II", kind: "Kotoba", unit: "Chapter" },
-  jft: { title: "JFT-Basic A2", short: "JFT", kind: "Kotoba", unit: "Set" },
+  jft: { title: "JFT-Basic A2", short: "Kotoba", kind: "Kotoba", unit: "Set" },
   kanji: { title: "JFT-Basic A2", short: "Kanji", kind: "Kanji", unit: "Set" },
 } as const;
 
-type Source = keyof typeof sources;
+export type Source = keyof typeof sources;
 type Mode = "study" | "practice";
 type Progress = Record<number, number>;
 export type Word = [kana: string, kanji: string, romaji: string, meaning: string];
-type LibraryState = {
+export type LibraryState = {
   source: Source;
   chapters: number[];
   deck: Record<number, { words: Word[] }>;
@@ -24,6 +24,8 @@ type LibraryState = {
   last: { ch: number; i: number } | null;
   compact: boolean;
   custom: boolean;
+  reverse: boolean;
+  setReverse: (reverse: boolean) => void;
   setSize: number;
   maxSize: number;
   resizeSets: (size: number) => void;
@@ -37,7 +39,7 @@ export function Icon({ path }: { path: string }) {
   );
 }
 
-function Brand({ compact = false }) {
+export function Brand({ compact = false }) {
   return (
     <div className={`wordmark${compact ? " compact-brand" : ""}`}>
       <img src="ravenkana.svg" width="38" height="38" alt="" />
@@ -78,19 +80,27 @@ function Tabs({ small = false }) {
   return (Object.keys(sources) as Source[]).map((id) => {
     const s = sources[id];
     return [
-      !small && (id === "mnn1" || id === "kanji") && (
-        <div key={s.kind} className="category">
-          {s.kind}
+      !small && (id === "mnn1" || id === "jft") && (
+        <div key={`category-${id}`} className="category">
+          {id === "mnn1" ? "Minna no Nihongo" : "JFT"}
         </div>
       ),
       <a key={id} className="tab" data-source={id} aria-label={`${s.kind}: ${s.title}`}>
         <CollectionIcon id={id} />
-        <span>{small ? s.short : s.title}</span>
+        <span>{small || s.unit === "Set" ? s.short : s.title}</span>
       </a>,
     ];
   });
 }
 
+function ExercisesLink() {
+  return (
+    <a className="tab exercises-link" aria-label="Renshuu" href="?renshuu=menu">
+      <Icon path="M4 5h8M4 10h5M4 15h3M10 20l1-5L20 6l3 3-9 9zM18 8l3 3" />
+      <span>Renshuu</span>
+    </a>
+  );
+}
 function Sidebar() {
   return (
     <>
@@ -110,6 +120,7 @@ function Sidebar() {
           </div>
           <nav className="tabs" aria-label="Collections">
             <Tabs />
+            <ExercisesLink />
           </nav>
           <footer>Voice: VOICEVOX:冥鳴ひまり</footer>
         </div>
@@ -127,7 +138,8 @@ function Sidebar() {
   );
 }
 
-const color = (c: number) => ({ "--c": `var(--g${Math.floor((c - 1) / 5) % 5})` }) as CSSProperties;
+export const color = (c: number) =>
+  ({ "--c": `var(--g${Math.floor((c - 1) / 5) % 5})` }) as CSSProperties;
 const check = <Icon path="M5 12.5l4.5 4.5L19 7.5" />;
 
 function SetSize({ state }: { state: LibraryState }) {
@@ -147,7 +159,15 @@ function SetSize({ state }: { state: LibraryState }) {
   );
 }
 
-function Grid({ state, mode }: { state: LibraryState; mode: Mode }) {
+export function Grid({
+  state,
+  mode,
+  onChoose,
+}: {
+  state: LibraryState;
+  mode: Mode;
+  onChoose?: (ch: number) => void;
+}) {
   const { chapters, deck, source, seen, picked, perfect, compact } = state;
   const { unit } = sources[source],
     size = compact ? 10 : 5,
@@ -163,7 +183,7 @@ function Grid({ state, mode }: { state: LibraryState; mode: Mode }) {
       <div className="group" key={first} style={color(first)}>
         <div className="group-h">
           <h2>{title}</h2>
-          {!practice && !g && unit === "Set" && <SetSize state={state} />}
+          {!practice && !onChoose && !g && unit === "Set" && <SetSize state={state} />}
           {practice && (
             <button className="mini" data-group={g} aria-label={`${action} ${title}`}>
               {action} group
@@ -187,6 +207,7 @@ function Grid({ state, mode }: { state: LibraryState; mode: Mode }) {
                 key={c}
                 style={color(c)}
                 data-ch={c}
+                onClick={onChoose ? () => onChoose(c) : undefined}
                 data-triple={c >= 100 || undefined}
                 data-mode={mode}
                 aria-pressed={practice ? picked.has(c) : undefined}
@@ -202,7 +223,7 @@ function Grid({ state, mode }: { state: LibraryState; mode: Mode }) {
                     </span>
                   )}
                 </span>
-                {!practice && (
+                {!practice && !onChoose && (
                   <span className="meter">
                     <i style={{ transform: `scaleX(${(seen[c] || 0) / count})` }} />
                   </span>
@@ -222,11 +243,9 @@ function Toolbar({ state }: { state?: LibraryState }) {
     <div className="tools">
       <div hidden={!kanji} className="range-label">
         <label htmlFor="numbers">Custom card range</label>
-        {kanji && state && <SetSize state={state} />}
       </div>
       <div className="selection">
-        {state?.source === "jft" && <SetSize state={state} />}
-        <p hidden={kanji || state?.source === "jft"}>
+        <p hidden={kanji}>
           {state && `Choose ${sources[state.source].unit.toLowerCase()}s to shuffle.`}
         </p>
         <input
@@ -237,6 +256,46 @@ function Toolbar({ state }: { state?: LibraryState }) {
           spellCheck={false}
           aria-describedby="rangeHint"
         />
+        {state && (
+          <>
+            <button
+              className="ico"
+              aria-label="Practice settings"
+              title="Practice settings"
+              aria-haspopup="dialog"
+              onClick={() => document.querySelector<HTMLDialogElement>("#practiceSettings")!.showModal()}
+            >
+              <Icon path="M10 2h4l.6 2.5 2.5 1.4 2.5-.7 2 3.5-1.9 1.8v3l1.9 1.8-2 3.5-2.5-.7-2.5 1.4L14 22h-4l-.6-2.5-2.5-1.4-2.5.7-2-3.5 1.9-1.8v-3L2.4 8.7l2-3.5 2.5.7 2.5-1.4zM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0" />
+            </button>
+            <dialog id="practiceSettings" aria-labelledby="settingsTitle">
+              <form method="dialog">
+                <h2 id="settingsTitle">Practice settings</h2>
+                {state.source !== "kanji" && (
+                  <fieldset>
+                    <legend>Card direction</legend>
+                    {["Japanese → Indonesian", "Indonesian → Japanese"].map((text, i) => (
+                      <label key={text}>
+                        <input
+                          type="radio"
+                          name="direction"
+                          checked={state.reverse === !!i}
+                          onChange={() => state.setReverse(!!i)}
+                        />
+                        {text}
+                      </label>
+                    ))}
+                  </fieldset>
+                )}
+                {state.maxSize > 0 && (
+                  <label>
+                    Set size <SetSize state={state} />
+                  </label>
+                )}
+                <button className="btn main">Done</button>
+              </form>
+            </dialog>
+          </>
+        )}
         <button
           className="ico"
           id="all"
@@ -392,11 +451,12 @@ const bottom = (
   <nav className="bot" aria-label="Main">
     <div className="tabs">
       <Tabs small />
+      <ExercisesLink />
     </div>
   </nav>
 );
 
-export function renderLibrary(state?: LibraryState) {
+export function renderLibrary(state?: LibraryState, exercises?: ReactNode) {
   flushSync(() =>
     root.render(
       <>
@@ -407,6 +467,7 @@ export function renderLibrary(state?: LibraryState) {
             <Icon path="M20 10a8 8 0 1 0-.8 6M20 4v6h-6" />
           </div>
           {session}
+          {exercises}
         </main>
         {bottom}
       </>,

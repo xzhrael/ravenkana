@@ -68,7 +68,9 @@ with sync_playwright() as p:
         page = browser.new_page(viewport={"width": width, "height": height})
         errors, audio = [], []
         page.on("pageerror", lambda e: errors.append(str(e)))
-        page.on("response", lambda r: "/audio/" in r.url and audio.append(r.status))
+        preloads = []
+        page.on("response", lambda r: "/audio/" in r.url and
+                (preloads if "x-ravenkana-preload" in r.request.headers else audio).append(r.status))
         page.goto(url)
         page.wait_for_selector("#studyGrid .tile")
         assert page.url.endswith("/kotoba/mnn-1/study/")
@@ -103,13 +105,14 @@ with sync_playwright() as p:
         assert page.locator("#card.flipped .back .arti").count() == 1
         assert page.locator("#card .back .body > *").count() == 1
         assert audio == [200] and not errors, (audio, errors)
+        assert preloads and all(status == 200 for status in preloads)
         print(width, "ok")
         page.close()
 
     page=browser.new_page(viewport={"width":768,"height":1024},reduced_motion="reduce",has_touch=True)
     errors, audio = [], []
     page.on("pageerror",lambda e:errors.append(str(e)))
-    page.on("response",lambda r:"/audio/" in r.url and audio.append((r.url.split("/audio/")[1].split("?")[0],r.status)))
+    page.on("response",lambda r:"/audio/" in r.url and "x-ravenkana-preload" not in r.request.headers and audio.append((r.url.split("/audio/")[1].split("?")[0],r.status)))
     page.goto(url)
     page.wait_for_selector("#studyGrid .tile")
     check_mode_switch(page, reduced=True)
@@ -262,7 +265,9 @@ with sync_playwright() as p:
     page.click("[data-end=back]")
     assert page.locator('#practiceGrid [data-ch="31"] .perfect').is_visible()
     assert page.locator("#practicePanel select option").count()==60
+    page.click('[aria-label="Practice settings"]')
     page.select_option("#practicePanel select","60")
+    page.keyboard.press("Escape")
     assert page.locator("#practiceGrid .tile").count()==11
     assert page.locator("#practiceGrid .perfect:visible").count()==0
     page.click("[data-go=study]")
@@ -277,13 +282,17 @@ with sync_playwright() as p:
     assert "Set 4" in page.inner_text("#resume")
     page.click("[data-go=practice]")
     assert page.locator('#practiceGrid [data-ch="31"] .perfect').is_visible()
+    page.click('[aria-label="Practice settings"]')
     page.select_option("#practicePanel select","60")
+    page.click("dialog .main")
     switch("kanji")
     assert page.locator("#practicePanel select option").count()==30
     assert page.input_value("#practicePanel select")=="20"
     assert page.inner_text("label[for=numbers]")=="Custom card range"
     page.fill("#numbers","613-614, 752")
+    page.click('[aria-label="Practice settings"]')
     page.select_option("#practicePanel select","30")
+    page.click("dialog .main")
     page.reload()
     page.wait_for_selector("#practiceGrid .tile")
     assert page.input_value("#practicePanel select")=="30"

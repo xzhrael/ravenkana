@@ -13,6 +13,12 @@
 | Booklet | PDF sumber: "Minna no Nihongo I Daftar Kosakata" |
 | Study (hafalan) | Mode urut, satu bab |
 | Practice (latihan) | Mode acak, bisa banyak bab |
+| Renshuu (練習) | Latihan tambahan untuk mengulang kartu, memahami bahasa Jepang, dan menulis |
+| Fukushuu (復習) | Pengulangan terjadwal berdasarkan jawaban Practice |
+| Situasi | Konteks sehari-hari untuk satu atau beberapa soal, misalnya Kaimono (belanja) |
+| Putaran / Round | Satu hingga enam soal dalam Bunpou, Choukai, Dokkai, atau Sakubun |
+| Soal baru | Soal yang belum pernah ditampilkan di perangkat ini, termasuk melalui jalur lain atau Mix situations |
+| Retry | Putaran khusus untuk mengulang jawaban yang salah |
 | Got it / Again | Hafal / ulangi (muncul lagi beberapa kartu kemudian) |
 | よくできました | Cap "bagus sekali" di layar selesai |
 

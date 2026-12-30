@@ -1,13 +1,30 @@
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { Icon, type Word } from "./App";
+import { useState } from "react";
+import sentences from "../data/reibun.txt?raw";
+const examples = new Map(
+  sentences
+    .trim()
+    .split(/\r?\n/)
+    .map((row) => {
+      const [key, ...example] = row.split("|");
+      return [key, example] as const;
+    }),
+);
 
-type Props = { word: Word; study: boolean; kanjiOnly: boolean; label: string };
+type Props = { word: Word; study: boolean; kanjiOnly: boolean; label: string; prompt?: string };
 
-function Footer({ tag }: { tag: string }) {
+function Footer({ tag, toggle, opened }: { tag: string; toggle?: () => void; opened?: boolean }) {
   return (
     <div className="foot">
-      <span>{tag}</span>
+      {toggle ? (
+        <button className="reibun" aria-pressed={opened} onClick={toggle}>
+          {opened ? "Meaning" : "Reibun"}
+        </button>
+      ) : (
+        <span>{tag}</span>
+      )}
       <span className="says">
         <button className="ico say" aria-label="Play pronunciation">
           <Icon path="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 010 7M19 6a9 9 0 010 12" />
@@ -25,38 +42,70 @@ function Footer({ tag }: { tag: string }) {
   );
 }
 
-function Flashcard({ word: [kana, kanji, romaji, meaning], study, kanjiOnly, label }: Props) {
+function Flashcard({ word: [kana, kanji, romaji, meaning], study, kanjiOnly, label, prompt }: Props) {
   const main = kanji || kana;
+  const [opened, setOpened] = useState(false);
+  const example = study && kanji ? examples.get(kanji) : undefined;
   const size = main.length > 10 ? "s" : main.length > 5 ? "m" : "";
   const footer = <Footer tag={study ? "" : label} />;
+  const japanese = (
+    <>
+      <span className={`word ${size}`} lang="ja">
+        {main}
+      </span>
+      {kanji && (prompt || study || !kanjiOnly) && (
+        <span className="kana" lang="ja">
+          {kana}
+        </span>
+      )}
+      {prompt && (
+        <span className="romaji" lang="ja-Latn">
+          {romaji}
+        </span>
+      )}
+    </>
+  );
   return (
     <>
       <div className="flip">
         <div className="face front">
           <button className="body" aria-describedby="hint">
-            <span className={`word ${size}`} lang="ja">
-              {main}
-            </span>
-            {kanji && (study || !kanjiOnly) && (
-              <span className="kana" lang="ja">
-                {kana}
+            {prompt ? (
+              <span className={`arti ${prompt.length > 38 ? "s" : ""}`} lang="id">
+                {prompt}
               </span>
+            ) : (
+              japanese
             )}
           </button>
-          {footer}
+          {prompt ? <div className="foot">{label}</div> : footer}
         </div>
         <div className="face back" aria-hidden="true" inert>
           <button className="body" aria-describedby="hint">
-            <span className={`arti ${meaning.length > 38 ? "s" : ""}`} lang="id">
-              {meaning}
-            </span>
-            {study && (
-              <span className="romaji" lang="ja-Latn">
-                {romaji}
-              </span>
+            {prompt ? (
+              japanese
+            ) : opened && example ? (
+              <>
+                <span className="sentence" lang="ja">
+                  {example[0]}
+                </span>
+                <span lang="ja">{example[1]}</span>
+                <span lang="id">{example[2]}</span>
+              </>
+            ) : (
+              <>
+                <span className={`arti ${meaning.length > 38 ? "s" : ""}`} lang="id">
+                  {meaning}
+                </span>
+                {study && (
+                  <span className="romaji" lang="ja-Latn">
+                    {romaji}
+                  </span>
+                )}
+              </>
             )}
           </button>
-          {footer}
+          {example ? <Footer tag="" opened={opened} toggle={() => setOpened(!opened)} /> : footer}
         </div>
       </div>
       <span className="stamp r">{study ? "Back" : "Got it"}</span>

@@ -1,6 +1,9 @@
 import { renderLibrary, sources, type Word } from "./App";
 import { createCard } from "./Flashcard";
 import { installPullRefresh } from "./pullRefresh";
+import { record, dueCards, enabled } from "./review";
+import { exercisesPage, exerciseFromURL } from "./Exercises";
+import { prepareAudio } from "./bank";
 import legacy from "../data/kanji_legacy.json";
 import paths from "../data/routes.json";
 renderLibrary();
@@ -240,7 +243,7 @@ function slide(from: HTMLElement, to: HTMLElement, dir: number) {
 }
 function revealTiles() {
   if (calm) return;
-  const grid = $(mode + "Grid");
+  const grid = $(exercise ? "exercises" : mode + "Grid");
   for (const a of grid.getAnimations({ subtree: true })) if (a.id === "reveal") a.cancel();
   let tiles = [...grid.querySelectorAll(".tile")];
   if ($("library").scrollTop) tiles = tiles.filter((t) => t.getBoundingClientRect().bottom > 0);
@@ -267,6 +270,7 @@ function selectSource(id: Source, m: Mode) {
   const dir = source && mode === m && view === "library" ? Math.sign(slot - order.indexOf(source)) : 0;
   if (view === "session") closeSession();
   source = id;
+  reverse = id !== "kanji" && load(key("reverse"), false);
   info = sources[id];
   deck = library[id]!;
   chapters = Object.keys(deck).map(Number);
@@ -274,7 +278,7 @@ function selectSource(id: Source, m: Mode) {
   const defaultSize = id === "jft" ? 35 : id === "kanji" ? 10 : 20;
   const size = load<number>(key("setSize"), defaultSize);
   arrangeSets(Number.isInteger(size) && size >= 1 && size <= maxSize() ? size : defaultSize);
-  bottomNav.style.setProperty("--slot", String(slot));
+  bottomNav.style.setProperty("--slot", String(exercise ? order.length : slot));
   numbers.value = "";
   customCards = null;
   if (id === "kanji") {
@@ -291,7 +295,7 @@ function selectSource(id: Source, m: Mode) {
   }
   restoreProgress();
   setMode(m);
-  if (dir && !calm) {
+  if (dir && !calm && !exercise) {
     slideIn($("heading").parentElement!, dir);
     slideIn($(m + "Panel"), dir);
   }
@@ -326,14 +330,22 @@ function setMode(m: Mode, reset = true) {
     .forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.go === mode)));
   document.querySelectorAll<HTMLAnchorElement>("[data-source]").forEach((t) => {
     t.href = route(t.dataset.source as Source, mode);
-    if (t.dataset.source === source) t.setAttribute("aria-current", "page");
+    if (!exercise && t.dataset.source === source) t.setAttribute("aria-current", "page");
+    else t.removeAttribute("aria-current");
+  });
+  document.querySelectorAll<HTMLAnchorElement>(".exercises-link").forEach((t) => {
+    t.href = route(source, mode) + "?renshuu=menu";
+    if (exercise) t.setAttribute("aria-current", "page");
     else t.removeAttribute("aria-current");
   });
   markSidebar();
-  document.title = `${mode === "study" ? "Study" : "Practice"} · ${info.kind}: ${info.title} | Ravenkana`;
-  if (location.href !== route(source, mode)) history.pushState(null, "", route(source, mode));
+  document.title = `${exercise ? "Renshuu" : mode === "study" ? "Study" : "Practice"} · ${info.kind}: ${info.title} | Ravenkana`;
+  const target = route(source, mode) + (exercise ? `?renshuu=${exercise}` : "");
+  if (location.href !== target) history.pushState(null, "", target);
   if (reset) $("library").scrollTop = 0;
   show("library");
+  $("library").hidden = !!exercise;
+  $("go").hidden = !!exercise;
   refresh();
   revealTiles();
 }
@@ -341,7 +353,8 @@ function show(next: typeof view) {
   if (next === view) return;
   cancelPull();
   const session = next === "session";
-  slide($(view), $(next), session ? 1 : -1);
+  const panel = exercise ? "exercises" : "library";
+  slide($(session ? panel : "session"), $(session ? "session" : panel), session ? 1 : -1);
   view = next;
   app.classList.toggle("in-session", session);
   bottomNav.inert = session;
@@ -375,8 +388,9 @@ function updateStart() {
     $("goSub").textContent = `${count} ${count === 1 ? "card" : "cards"}`;
   }
 }
+let reverse = false;
 function refresh() {
-  renderLibrary({
+  const state = {
     source,
     chapters,
     deck,
@@ -386,10 +400,21 @@ function refresh() {
     last,
     compact: compact.matches,
     custom: !!customCards,
+    reverse,
+    setReverse(value: boolean) {
+      reverse = value;
+      save(key("reverse"), value);
+      refresh();
+    },
     setSize,
     maxSize: maxSize(),
     resizeSets,
-  });
+  };
+  renderLibrary(
+    state,
+    exercise ? exercisesPage(state, startReview, route(source, mode), exercise, visit) : null,
+  );
+  if (exercise) return;
   updateStart();
   if (!customCards) save(groupKey("picked"), [...picked]);
   if (source === "kanji") save(key("numbers"), customCards?.length ? numbers.value : "");
@@ -403,6 +428,28 @@ function shuffle(a: Card[]) {
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;
+}
+function reviewList() {
+  if (!enabled()) return [];
+  const all = chapters.flatMap(words);
+  return dueCards(source)
+    .map((n) => all[n - 1])
+    .filter(Boolean)
+    .slice(0, 10);
+}
+function startReview() {
+  const list = reviewList();
+  if (!list.length) return leave();
+  S = {
+    mode: "practice",
+    chs: [],
+    list,
+    done: 0,
+    total: list.length,
+    missed: new Set(),
+    eligible: new Set(),
+  };
+  open();
 }
 function startStudy(ch: number, i = 0) {
   S = { mode: "study", ch, list: words(ch), i };
@@ -423,6 +470,15 @@ function startPractice(chs: number[], review?: Card[] | null, custom?: Card[]) {
 let returnFocus: HTMLElement | null = null;
 function open() {
   navigation++;
+  const session = S;
+  const groups = new Set(
+    S.list.map(({ w }) => {
+      const { ch, i } = original.get(w)!;
+      const folder =
+        source === "mnn1" ? (i < library[source]![ch].booklet ? "" : "supplement/") : source + "/";
+      return `${folder}ch${String(ch).padStart(2, "0")}`;
+    }),
+  );
   showVolume(false);
   if (view !== "session") returnFocus = document.activeElement as HTMLElement | null;
   resetTurn();
@@ -439,8 +495,14 @@ function open() {
         : S.chs.length === 1
           ? label(S.chs[0])
           : `${S.chs.length} ${units()}`;
-  $("title").textContent = `${info.short} · ${selection}`;
+  $("title").textContent = `${info.short} · ${exercise ? "Fukushuu" : selection}`;
   show("session");
+  prepareAudio(
+    [...groups].flatMap((file) =>
+      [file, file.replace(/ch(\d+)$/, "sl$1")].map((f) => `audio/${f}.mp3?v=himari`),
+    ),
+    () => view !== "session" || S !== session || session.over === true,
+  );
   $("session").scrollTop = 0;
   paint();
   card.querySelector<HTMLElement>(".front .body")!.focus({ preventScroll: true });
@@ -470,7 +532,13 @@ function paint() {
   card.classList.add("instant");
   card.classList.remove("flipped");
   card.style.transform = "";
-  renderCard({ word: w, study: S.mode === "study", kanjiOnly: source === "kanji", label: label(ch) });
+  renderCard({
+    word: w,
+    study: S.mode === "study",
+    kanjiOnly: source === "kanji",
+    label: label(ch),
+    prompt: !exercise && S.mode === "practice" && reverse ? w[3] : undefined,
+  });
   fitCard();
   card.classList.remove("instant");
   if (focused) card.querySelector<HTMLElement>(".front .body")!.focus({ preventScroll: true });
@@ -640,6 +708,17 @@ function grade(ok: boolean) {
   swap(() => {
     if (S.mode !== "practice") return;
     const c = S.list.shift()!;
+    try {
+      record(source, original.get(c.w)!.number, ok);
+    } catch {
+      toast("Could not save your Fukushuu schedule.");
+    }
+    if (exercise) {
+      if (!ok) S.missed.add(c);
+      S.done++;
+      if (!S.list.length) return false;
+      return;
+    }
     if (ok) {
       S.done++;
       if (!S.list.length) return false;
@@ -667,13 +746,23 @@ function finish(S: Session) {
       ? `<button class="btn" data-end="practice">Practice ${label(S.ch)}</button><button class="btn" data-end="again">Study it again</button>`
       : `${S.missed.size ? `<button class="btn main" data-end="missed">Review ${S.missed.size} missed card${S.missed.size > 1 ? "s" : ""}</button>` : ""}<button class="btn ${S.missed.size ? "" : "main"}" data-end="again">Shuffle and restart</button><button class="btn" data-end="back">Choose other ${units()}</button>`
   }`;
+  if (exercise) {
+    d.querySelector("h1")!.textContent = "Fukushuu finished";
+    d.querySelectorAll("button").forEach((b) => b.remove());
+    if (reviewList().length)
+      d.insertAdjacentHTML(
+        "beforeend",
+        '<button class="btn main" data-end="continue">Continue</button>',
+      );
+    d.insertAdjacentHTML("beforeend", '<button class="btn" data-end="back">Back to Fukushuu</button>');
+  }
   $("session").append(d);
   if (study) {
     last = deck[S.ch + 1] ? { ch: S.ch + 1, i: 0 } : null;
     savePosition();
   } else {
-    for (const c of S.eligible) perfect[c] = deck[c].words.length;
-    save(groupKey("perfect"), perfect);
+    if (!exercise) for (const c of S.eligible) perfect[c] = deck[c].words.length;
+    if (!exercise) save(groupKey("perfect"), perfect);
   }
   d.querySelector("button")!.focus({ preventScroll: true });
   [...d.children].forEach((e, i) =>
@@ -784,15 +873,16 @@ function hush() {
   } catch {}
   playing = null;
 }
-async function speak(btn: HTMLElement) {
-  if (S.busy || S.over) return;
+async function speak(btn: HTMLElement, word?: Word) {
+  if (!word && (S.busy || S.over)) return;
   if (!slider.valueAsNumber) {
+    if (word) return toast("Audio is muted. Adjust the volume in Study.");
     showVolume(true);
     return;
   }
   hush();
   const request = audioRequest,
-    { ch, i: index } = original.get(current().w)!,
+    { ch, i: index } = original.get(word ?? current().w)!,
     slow = !!btn.dataset.slow;
   const group = library[source]![ch],
     [start, length] = (slow ? group.slow : group.normal)[index];
@@ -858,7 +948,8 @@ function toast(msg: string) {
 /* drag and tap */
 let drag: { x: number; y: number; dx: number; moved: boolean; id: number } | null = null;
 card.addEventListener("pointerdown", (e) => {
-  if (e.button || drag || !(e.target instanceof Element) || e.target.closest(".say") || S.busy) return;
+  if (e.button || drag || !(e.target instanceof Element) || e.target.closest(".say,.reibun") || S.busy)
+    return;
   card.setPointerCapture(e.pointerId);
   drag = { x: e.clientX, y: e.clientY, dx: 0, moved: false, id: e.pointerId };
 });
@@ -914,7 +1005,7 @@ function closeSession() {
   resetTurn();
 }
 function leave() {
-  const m = S.mode;
+  const m = exercise ? mode : S.mode;
   closeSession();
   setMode(m, m !== mode);
   if (returnFocus?.offsetWidth) returnFocus.focus({ preventScroll: true });
@@ -923,6 +1014,15 @@ function leave() {
 document.addEventListener("click", (e) => {
   if (!(e.target instanceof Element)) return;
   const link = e.target.closest<HTMLElement>("[data-source]");
+  const destination = e.target.closest<HTMLAnchorElement>(".exercises-link, #exercises a");
+  if (destination) {
+    if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && destination.origin === location.origin) {
+      e.preventDefault();
+      visit(new URL(destination.href));
+    }
+    return;
+  }
+  if (e.target.closest("#exercises")) return;
   if (link && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
     e.preventDefault();
     navigate(link.dataset.source as Source, view === "session" ? S.mode : (mode ?? "study"));
@@ -975,7 +1075,8 @@ document.addEventListener("click", (e) => {
     };
     actions[d.act]?.();
   } else if (d.end) {
-    if (d.end === "next" && S.mode === "study") startStudy(S.ch + 1);
+    if (d.end === "continue" && exercise) startReview();
+    else if (d.end === "next" && S.mode === "study") startStudy(S.ch + 1);
     else if (d.end === "again")
       S.mode === "study" ? startStudy(S.ch) : startPractice(S.chs, null, S.custom);
     else if (d.end === "practice" && S.mode === "study") startPractice([S.ch]);
@@ -1034,8 +1135,9 @@ const root = document.baseURI;
 document.querySelector("base")!.href = root;
 const route = (id: Source, m: Mode) => new URL(`${paths[id]}/${m}/`, root).href;
 let navigation = 0;
+let exercise: ReturnType<typeof exerciseFromURL> = null;
 
-async function navigate(id: Source, m: Mode, replace = false) {
+async function navigate(id: Source, m: Mode, replace = false, nextExercise: typeof exercise = null) {
   const request = ++navigation;
   $("loadError").hidden = true;
   if (!library[id]) {
@@ -1047,32 +1149,46 @@ async function navigate(id: Source, m: Mode, replace = false) {
       library[id] = data;
     } catch {
       if (request !== navigation) return;
-      if (view === "session") return toast("Couldn’t load that collection. Try again.");
+      if (view === "session" || exercise) return toast("Couldn’t load that collection. Try again.");
       if (!deck) $("heading").textContent = "Ravenkana";
       $("loadError").hidden = false;
-      $("retry").onclick = () => navigate(id, m, replace);
+      $("retry").onclick = () => navigate(id, m, replace, nextExercise);
       return;
     }
   }
-  if (replace) history.replaceState(null, "", route(id, m));
+  if (exercise && view === "session") {
+    closeSession();
+    show("library");
+  }
+  if (exercise) hush();
+  exercise = nextExercise;
+  if (replace) history.replaceState(null, "", route(id, m) + (exercise ? `?renshuu=${exercise}` : ""));
   $("library").removeAttribute("aria-busy");
   selectSource(id, m);
   app.classList.add("ready");
 }
 
-function restoreRoute() {
-  const path = location.href
+function visit(url: URL, replace = false) {
+  const path = url.href
     .slice(root.length)
     .split(/[?#]/)[0]
     .replace(/index\.html$/, "");
-  const parts = location.hash ? location.hash.slice(1).split("/") : path.split("/").filter(Boolean);
+  const parts = url.hash ? url.hash.slice(1).split("/") : path.split("/").filter(Boolean);
   const m = parts.pop() === "practice" ? "practice" : "study";
   const prefix = parts.join("/");
   const id = (Object.keys(paths) as Source[]).find((key) => paths[key] === prefix || key === prefix);
-  navigate(id || "mnn1", m, true);
+  navigate(id || "mnn1", m, replace, exerciseFromURL(url));
+}
+function restoreRoute() {
+  visit(new URL(location.href), true);
 }
 
 addEventListener("popstate", restoreRoute);
+if ("serviceWorker" in navigator && document.querySelector('link[rel="manifest"]')) {
+  navigator.serviceWorker.register(new URL("sw.js", root)).catch((error) => {
+    console.warn("Offline access unavailable", error);
+  });
+}
 if (location.hostname === "127.0.0.1" && navigator.webdriver) {
   const probes = {
     gain: () => gain,

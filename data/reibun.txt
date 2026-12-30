@@ -1,0 +1,100 @@
+魚|魚を焼きます。|さかなをやきます。|Saya memanggang ikan.
+肉|肉を切ります。|にくをきります。|Saya memotong daging.
+卵|卵を二つ使います。|たまごをふたつつかいます。|Saya menggunakan dua butir telur.
+水|水をください。|みずをください。|Tolong beri saya air.
+食べます|朝ご飯を食べます。|あさごはんをたべます。|Saya sarapan.
+大きい|大きい犬がいます。|おおきいいぬがいます。|Ada anjing besar.
+小さい|小さい箱を開けます。|ちいさいはこをあけます。|Saya membuka kotak kecil.
+新しい|新しい靴がほしいです。|あたらしいくつがほしいです。|Saya ingin sepatu baru.
+古い|これは古い写真です。|これはふるいしゃしんです。|Ini foto lama.
+月曜日|月曜日に学校へ行きます。|げつようびにがっこうへいきます。|Saya pergi ke sekolah pada hari Senin.
+火曜日|火曜日は休みです。|かようびはやすみです。|Hari Selasa libur.
+水曜日|水曜日に泳ぎます。|すいようびにおよぎます。|Saya berenang hari Rabu.
+木曜日|木曜日に会いましょう。|もくようびにあいましょう。|Mari bertemu hari Kamis.
+金曜日|金曜日に試験があります。|きんようびにしけんがあります。|Ada ujian hari Jumat.
+土曜日|土曜日に映画を見ます。|どようびにえいがをみます。|Saya menonton film hari Sabtu.
+日曜日|日曜日は家にいます。|にちようびはいえにいます。|Hari Minggu saya di rumah.
+言います|日本語で何と言いますか。|にほんごでなんといいますか。|Apa sebutannya dalam bahasa Jepang?
+話します|友達と話します。|ともだちとはなします。|Saya berbicara dengan teman.
+読みます|新聞を読みます。|しんぶんをよみます。|Saya membaca koran.
+見ます|夜、テレビを見ます。|よる、テレビをみます。|Saya menonton TV pada malam hari.
+聞きます|ラジオを聞きます。|ラジオをききます。|Saya mendengarkan radio.
+書きます|ここに名前を書きます。|ここになまえをかきます。|Saya menulis nama di sini.
+一|一から数えます。|いちからかぞえます。|Saya menghitung dari satu.
+二|二時に出ます。|にじにでます。|Saya berangkat pukul dua.
+三|猫が三匹います。|ねこがさんびきいます。|Ada tiga ekor kucing.
+四|四人で旅行します。|よにんでりょこうします。|Kami berempat bepergian.
+五|五分待ちます。|ごふんまちます。|Saya menunggu lima menit.
+六|六時に起きます。|ろくじにおきます。|Saya bangun pukul enam.
+七|七枚コピーします。|ななまいコピーします。|Saya memfotokopi tujuh lembar.
+八|八時に始まります。|はちじにはじまります。|Mulai pukul delapan.
+九|九時に寝ます。|くじにねます。|Saya tidur pukul sembilan.
+十|十まで数えてください。|じゅうまでかぞえてください。|Tolong hitung sampai sepuluh.
+～年|二年日本に住みました。|にねんにほんにすみました。|Saya tinggal di Jepang selama dua tahun.
+～月|四月に入学します。|しがつににゅうがくします。|Saya mulai sekolah pada bulan April.
+～日|今日は十五日です。|きょうはじゅうごにちです。|Hari ini tanggal lima belas.
+北|北から風が吹きます。|きたからかぜがふきます。|Angin bertiup dari utara.
+南|南に海があります。|みなみにうみがあります。|Ada laut di selatan.
+西|太陽は西に沈みます。|たいようはにしにしずみます。|Matahari terbenam di barat.
+東|東の空が明るいです。|ひがしのそらがあかるいです。|Langit di sebelah timur terang.
+～口|駅の北口で待ちます。|えきのきたぐちでまちます。|Saya menunggu di pintu utara stasiun.
+西口|西口に銀行があります。|にしぐちにぎんこうがあります。|Ada bank di pintu barat.
+東口|東口を出てください。|ひがしぐちをでてください。|Silakan keluar lewat pintu timur.
+南口|南口はどこですか。|みなみぐちはどこですか。|Di mana pintu selatan?
+北口|北口で会いましょう。|きたぐちであいましょう。|Mari bertemu di pintu utara.
+買います|切符を買います。|きっぷをかいます。|Saya membeli tiket.
+買い物|母と買い物に行きます。|ははとかいものにいきます。|Saya pergi berbelanja dengan ibu.
+お金|お金を払います。|おかねをはらいます。|Saya membayar.
+～円|全部で三百円です。|ぜんぶでさんびゃくえんです。|Totalnya 300 yen.
+百|百まで言えます。|ひゃくまでいえます。|Saya bisa menyebut angka sampai seratus.
+千|この町には千人住んでいます。|このまちにはせんにんすんでいます。|Seribu orang tinggal di kota ini.
+万|一万人が来ました。|いちまんにんがきました。|Sepuluh ribu orang datang.
+百円|このペンは百円です。|このペンはひゃくえんです。|Pulpen ini harganya 100 yen.
+千円|千円あります。|せんえんあります。|Saya punya 1.000 yen.
+一万円|一万円を下ろします。|いちまんえんをおろします。|Saya menarik 10.000 yen.
+行きます|自転車で駅へ行きます。|じてんしゃでえきへいきます。|Saya bersepeda ke stasiun.
+来ます|明日、友達が来ます。|あした、ともだちがきます。|Besok teman saya datang.
+会います|駅で先生に会います。|えきでせんせいにあいます。|Saya bertemu guru di stasiun.
+休みます|少し休みます。|すこしやすみます。|Saya beristirahat sebentar.
+日本|日本で働きたいです。|にほんではたらきたいです。|Saya ingin bekerja di Jepang.
+東京|東京に住んでいます。|とうきょうにすんでいます。|Saya tinggal di Tokyo.
+私|私は学生です。|わたしはがくせいです。|Saya pelajar.
+父|父は会社員です。|ちちはかいしゃいんです。|Ayah saya karyawan perusahaan.
+母|母に電話します。|ははにでんわします。|Saya menelepon ibu.
+子供|子供が公園で遊んでいます。|こどもがこうえんであそんでいます。|Anak-anak sedang bermain di taman.
+男|男の子が走っています。|おとこのこがはしっています。|Anak laki-laki sedang berlari.
+女|女の子が歌っています。|おんなのこがうたっています。|Anak perempuan sedang bernyanyi.
+人|あの人は先生です。|あのひとはせんせいです。|Orang itu guru.
+お父さん|お父さんはお元気ですか。|おとうさんはおげんきですか。|Apakah ayahmu sehat?
+お母さん|お母さんはどちらですか。|おかあさんはどちらですか。|Yang mana ibumu?
+何人|家族は何人ですか。|かぞくはなんにんですか。|Ada berapa orang di keluargamu?
+国|国へ帰ります。|くにへかえります。|Saya pulang ke negara asal.
+外国|外国で暮らしたいです。|がいこくでくらしたいです。|Saya ingin tinggal di luar negeri.
+～語|何語を話しますか。|なにごをはなしますか。|Kamu berbicara bahasa apa?
+日本語|毎日日本語を勉強します。|まいにちにほんごをべんきょうします。|Saya belajar bahasa Jepang setiap hari.
+英語|英語でメールを書きます。|えいごでメールをかきます。|Saya menulis surel dalam bahasa Inggris.
+中国語|中国語が分かりますか。|ちゅうごくごがわかりますか。|Apakah kamu mengerti bahasa Mandarin?
+～人|私はインドネシア人です。|わたしはインドネシアじんです。|Saya orang Indonesia.
+日本人|日本人の友達がいます。|にほんじんのともだちがいます。|Saya punya teman orang Jepang.
+好き|料理が好きです。|りょうりがすきです。|Saya suka memasak.
+本|図書館で本を借ります。|としょかんでほんをかります。|Saya meminjam buku di perpustakaan.
+読書|趣味は読書です。|しゅみはどくしょです。|Hobi saya membaca.
+何|何を食べますか。|なにをたべますか。|Mau makan apa?
+春|春に桜が咲きます。|はるにさくらがさきます。|Sakura mekar pada musim semi.
+夏|夏は暑いです。|なつはあついです。|Musim panas terasa panas.
+冬|冬は雪が降ります。|ふゆはゆきがふります。|Salju turun pada musim dingin.
+秋|秋は涼しいです。|あきはすずしいです。|Musim gugur sejuk.
+今|今、何時ですか。|いま、なんじですか。|Sekarang pukul berapa?
+花|庭に花を植えます。|にわにはなをうえます。|Saya menanam bunga di halaman.
+海|海で泳ぎます。|うみでおよぎます。|Saya berenang di laut.
+山|山に登ります。|やまにのぼります。|Saya mendaki gunung.
+川|川の近くに住んでいます。|かわのちかくにすんでいます。|Saya tinggal di dekat sungai.
+今日|今日は忙しいです。|きょうはいそがしいです。|Hari ini saya sibuk.
+天気|いい天気ですね。|いいてんきですね。|Cuacanya bagus, ya.
+晴れ|明日は晴れです。|あしたははれです。|Besok cerah.
+雨|雨が降っています。|あめがふっています。|Hujan sedang turun.
+雪|雪が積もりました。|ゆきがつもりました。|Salju sudah menumpuk.
+雲|白い雲が見えます。|しろいくもがみえます。|Terlihat awan putih.
+風|今日は風が強いです。|きょうはかぜがつよいです。|Angin kencang hari ini.
+空|空が青いです。|そらがあおいです。|Langit berwarna biru.
+町|静かな町です。|しずかなまちです。|Ini kota yang tenang.

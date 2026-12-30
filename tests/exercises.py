@@ -1,0 +1,201 @@
+"""Run against the built site with `python tests/exercises.py`."""
+import functools
+import http.server
+import json
+from pathlib import Path
+import threading
+
+from playwright.sync_api import sync_playwright
+
+root = Path(__file__).resolve().parents[1]
+dist = root / "dist"
+for mode, count in [("bunpou",500),("dokkai",300),("sakubun",200),("choukai",300)]:
+    records = json.loads((dist / f"api/v1/exercises/{mode}.json").read_text(encoding="utf8"))
+    assert len(records) == len({q["key"] for q in records}) == count
+    for topic in range(5):
+        group = [q for q in records if q["topic"]==topic]
+        assert len(group)==count//5
+        assert sum(q["route"]!="jlpt" for q in group)==count*7//50
+        for level in ("N5","N4"):
+            assert sum(q["level"]==level and q["route"]!="jft" for q in group)==count*7//100
+        if mode=="choukai":
+            for q in group:
+                assert (dist/q["audio"].split("?")[0]).stat().st_size>1000
+                assert len(q["track"]["bars"])==64 and q["track"]["split"]>0
+for name, fields, count in [("dialogues", 7, 30), ("dialogue-readings", 1, 30), ("reading-writing", 7, 30), ("reibun", 4, 100)]:
+    rows = (root / "data" / f"{name}.txt").read_text(encoding="utf8").splitlines()
+    assert len(rows) == count and len(set(rows)) == count, name
+    for n, row in enumerate(rows, 1):
+        parts = row.split("|")
+        assert len(parts) == fields and all(parts), (name, n)
+        if name == "dialogues":
+            assert (dist / f"audio/choukai/{n}.mp3").stat().st_size > 1000
+            assert len(set(parts[-1].split("/"))) == 3
+            assert len(set(parts[2].split("/"))) == 2
+        if name == "reading-writing":
+            assert len(set(parts[2].split("/"))) == 3
+
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+handler = functools.partial(Quiet, directory=str(dist))
+server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+threading.Thread(target=server.serve_forever, daemon=True).start()
+base = f"http://127.0.0.1:{server.server_port}/kotoba/jft-basic/study/"
+
+with sync_playwright() as p:
+    browser = p.chromium.launch(args=["--no-proxy-server"])
+    page = browser.new_page(viewport={"width": 320, "height": 670}, reduced_motion="reduce")
+    page.set_default_timeout(5000)
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.goto(base)
+    page.click("#studyGrid .tile")
+    page.click("#card")
+    page.click(".reibun")
+    assert page.inner_text(".sentence") == "魚を焼きます。"
+    page.click(".reibun")
+    page.click("#close")
+    page.click(".bot .exercises-link")
+    page.wait_for_selector("#exercises")
+    assert page.locator(".exercise-list a").count() == 5
+    assert not page.locator(".exercise-back").count()
+    for width in (320, 360, 375, 768, 1200):
+        page.set_viewport_size({"width": width, "height": 750})
+        assert page.evaluate("""() => {
+            const panel = document.querySelector('#exercises');
+            const nav = document.querySelector('.bot').getBoundingClientRect();
+            return panel.scrollWidth <= panel.clientWidth && nav.left >= 0 && nav.right <= innerWidth;
+        }"""), width
+    page.click('[href$="renshuu=fukushuu"]')
+    page.click(".review-toggle input")
+    page.click(".side [data-source=jft]")
+    page.click('[data-go="practice"]')
+    page.click('[aria-label="Practice settings"]')
+    page.select_option("#practicePanel select", "1")
+    page.click("dialog .main")
+    page.click('#practiceGrid [data-ch="1"]')
+    page.click("#start")
+    page.click("[data-act=again]")
+    page.click("[data-act=got]")
+    key = "kotoba.fukushuu.jft"
+    schedule = page.evaluate("k => JSON.parse(localStorage.getItem(k))", key)
+    assert schedule["1"]["step"] == 0
+    page.evaluate("""k => {
+        const data = JSON.parse(localStorage.getItem(k));
+        data[1].due--;
+        localStorage.setItem(k, JSON.stringify(data));
+    }""", key)
+    page.goto(base + "?renshuu=fukushuu")
+    page.click(".lesson .main")
+    page.click("#card")
+    page.click("[data-act=got]")
+    assert page.evaluate("k => JSON.parse(localStorage.getItem(k))[1].step", key) == 1
+    page.click('[data-end=back]')
+    page.click('.side [data-source=jft]')
+    page.click('[data-go=practice]')
+    page.click('[aria-label="Practice settings"]')
+    page.click('dialog label:nth-of-type(2)')
+    page.keyboard.press("Escape")
+    page.reload()
+    page.wait_for_selector('#practiceGrid .tile')
+    assert page.locator('dialog input').last.is_checked()
+    page.click('#start')
+    assert page.inner_text('#card .front .arti') == 'ikan'
+    assert not page.locator('#card .front .say').count()
+    page.click('#card')
+    assert page.inner_text('#card .back .word') == '魚'
+    page.click('#card .back [data-slow]')
+    page.wait_for_selector('#card .say.on')
+    page.click('[data-act=again]')
+    page.click('[data-act=got]')
+    page.wait_for_selector('.done')
+    page.set_viewport_size({"width": 320, "height": 670})
+    for mode in ("bunpou", "choukai", "dokkai", "sakubun"):
+        page.goto(base + "?renshuu=" + mode)
+        page.wait_for_selector(".exercise-list button")
+        assert page.locator(".exercise-list button svg").count() == 6
+        assert page.locator(".exercise-back").is_visible()
+        page.click(".exercise-list button")
+        for i in range(6):
+            if mode == "sakubun":
+                page.fill("textarea", "パンをください。")
+                page.click(".lesson .main")
+                page.wait_for_selector(".review-toggle")
+            else:
+                if mode == "choukai":
+                    page.click('[aria-label="Play speaker A"]')
+                    page.click('[aria-label="Play speaker B"]')
+                    page.click('[aria-label="Pause speaker B"]')
+                    assert page.evaluate("document.querySelector('audio').currentTime") > 0
+                    page.click('[aria-label="Play dialogue"]')
+                    page.click('[aria-label="Pause dialogue"]')
+                    page.click('[aria-label="Dialogue volume"]')
+                    page.fill('.player label input','65')
+                    assert page.evaluate("document.querySelector('audio').volume") == .65
+                    page.keyboard.press("Escape")
+                    assert not page.locator("#dialogueLevel").count()
+                    assert not page.locator(".conversation").count()
+                page.click(".choices button")
+                page.wait_for_selector(".explain")
+                if mode in ("bunpou","choukai"):
+                    assert page.locator(".conversation").count()==1
+                    assert page.locator(".conversation [lang=id]").count()==2
+            assert page.evaluate("document.querySelector('#exercises').scrollWidth <= innerWidth")
+            page.click(".lesson .main")
+        assert "complete" in page.inner_text(".lesson h2")
+    page.goto(base+"?renshuu=bunpou")
+    page.click(".bank-tools .set-size")
+    page.click("#questionSettings label:last-child")
+    page.click("#questionSettings .main")
+    page.click(".exercise-list button:last-child")
+    first = page.inner_text(".conversation")
+    page.click(".choices button")
+    page.wait_for_selector(".explain")
+    page.click(".round button")
+    page.reload()
+    page.click(".bank-tools .btn:visible")
+    assert page.locator(".explain").is_visible()
+    page.click(".lesson .main")
+    assert first!=page.inner_text(".conversation")
+    page.goto(base+"?renshuu=sakubun")
+    assert "N4" in page.inner_text(".bank-tools .set-size")
+    page.click(".exercise-list button")
+    page.fill("textarea","また明日。")
+    page.reload()
+    page.click(".bank-tools .btn:visible")
+    assert page.input_value("textarea")=="また明日。"
+    page.goto(base+"?renshuu=dokkai")
+    group = json.loads((dist/"api/v1/exercises/dokkai.json").read_text(encoding="utf8"))
+    group = [q for q in group if q["topic"]==0 and q["route"]!="jft" and q["level"]=="N4"]
+    page.evaluate("""seen=>localStorage.setItem('kotoba.renshuu.dokkai.seen',JSON.stringify(seen))""",
+                  {q["key"]:i+1 for i,q in enumerate(group[:-2])})
+    page.reload()
+    assert page.inner_text(".new-count")=="2 new"
+    page.click(".exercise-list button")
+    for q in range(2):
+        assert page.inner_text(".passage") in [r["data"][0] for r in group[-2:]]
+        page.click(".choices button")
+        page.click(".lesson .main")
+    page.reload()
+    assert page.inner_text(".new-count")=="All seen"
+    page.once("dialog",lambda dialog:dialog.accept())
+    page.click(".exercise-list button")
+    assert page.inner_text(".passage")==group[0]["data"][0]
+    page.evaluate("localStorage.removeItem('kotoba.renshuu.filter')")
+    page.wait_for_function("!!navigator.serviceWorker.controller")
+    page.context.set_offline(True)
+    page.goto(base + "?renshuu=choukai")
+    page.click(".exercise-list button")
+    page.click('[aria-label="Play dialogue"]')
+    page.wait_for_function("document.querySelector('audio').currentTime > 0")
+    page.goto(f"http://127.0.0.1:{server.server_port}/")
+    page.wait_for_selector("#studyGrid .tile")
+    assert page.evaluate("document.querySelector('link[rel=manifest]').href.endsWith('/manifest.webmanifest')")
+    assert not errors, errors
+    browser.close()
+server.shutdown()
+print("Renshuu: five modes, practice direction, schedule, audio, Reibun and mobile layout ok")

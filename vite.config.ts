@@ -13,7 +13,11 @@ export default defineConfig({
       },
       configureServer(server) {
         server.middlewares.use((request, _response, next) => {
-          if (/^\/(api\/v1\/collections\/|audio\/|fonts\/|ravenkana\.svg$)/.test(request.url ?? "")) {
+          if (
+            /^\/(api\/v1\/(collections|exercises)\/|audio\/|fonts\/|ravenkana\.svg$)/.test(
+              request.url ?? "",
+            )
+          ) {
             request.url = `/dist${request.url}`;
           }
           next();
