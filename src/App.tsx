@@ -272,20 +272,20 @@ function Library({ state }: { state?: LibraryState }) {
                 Practice
               </button>
             </div>
+            <button className="btn" id="resume" hidden={!last}>
+              {last && state && (
+                <>
+                  <Icon path="M7 5a1 1 0 0 1 1.5-.86l11 7a1 1 0 0 1 0 1.72l-11 7A1 1 0 0 1 7 19Z" />
+                  Continue{" "}
+                  <span>
+                    {info?.unit} {last.ch} · {last.i + 1}/{state.deck[last.ch].words.length}
+                  </span>
+                </>
+              )}
+            </button>
           </header>
           <div className="panels">
             <div id="studyPanel">
-              <button className="btn" id="resume" hidden={!last}>
-                {last && state && (
-                  <>
-                    <Icon path="M7 5a1 1 0 0 1 1.5-.86l11 7a1 1 0 0 1 0 1.72l-11 7A1 1 0 0 1 7 19Z" />
-                    Continue{" "}
-                    <span>
-                      {info?.unit} {last.ch} · {last.i + 1}/{state.deck[last.ch].words.length}
-                    </span>
-                  </>
-                )}
-              </button>
               <div id="studyGrid">{state && <Grid state={state} mode="study" />}</div>
             </div>
             <div id="practicePanel" hidden>

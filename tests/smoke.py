@@ -106,6 +106,21 @@ with sync_playwright() as p:
     page.evaluate("localStorage.setItem('kotoba.volume','35')")
     page.evaluate("localStorage.setItem('kotoba.last',JSON.stringify({ch:1,i:21}))")
     page.reload()
+    page.wait_for_selector("#resume")
+    for width in (320,375,660,661,768,890,1024):
+        page.set_viewport_size({"width":width,"height":1024})
+        mode=page.locator(".mode").bounding_box()
+        resume=page.locator("#resume").bounding_box()
+        if width<=660:
+            assert resume["y"]>=mode["y"]+mode["height"]
+            assert resume["x"]==mode["x"] and resume["width"]==mode["width"]
+        else:
+            assert resume["x"]>=mode["x"]+mode["width"]
+            assert resume["y"]==mode["y"] and resume["height"]==mode["height"]
+    page.set_viewport_size({"width":768,"height":1024})
+    page.click("[data-go=practice]")
+    assert page.locator("#resume").is_hidden()
+    page.click("[data-go=study]")
     page.click("#resume")
     assert page.input_value("#volume")=="35"
     assert page.inner_text("#card .front .word")=="わたしたち"

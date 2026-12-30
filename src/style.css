@@ -443,13 +443,10 @@ main {
   margin: 0 auto;
 }
 .head {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-.head {
+  gap: 26px 16px;
   margin-bottom: 26px;
 }
 .head p {
@@ -540,10 +537,13 @@ main {
 .shut .head {
   padding-left: 48px;
 }
+.mode:has([data-go="practice"][aria-pressed="true"]) + #resume {
+  display: none;
+}
 #resume {
+  grid-column: 1/-1;
   font-size: 1rem;
   width: min(100%, 380px);
-  margin: 0 0 22px;
   border-radius: 16px;
   padding: 13px 16px;
   gap: 8px;
@@ -881,8 +881,8 @@ main {
   }
   .head {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 18px 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 16px;
   }
   .head .compact-brand {
     margin: 0;
@@ -909,6 +909,19 @@ main {
     justify-self: center;
     width: min(100%, 440px);
   }
+  #resume {
+    width: 100%;
+    min-height: 54px;
+  }
+  @media (min-width: 661px) {
+    .mode:has([data-go="study"][aria-pressed="true"]):has(+ #resume:not([hidden])) {
+      grid-column: 1;
+      width: 100%;
+    }
+    #resume {
+      grid-column: 2;
+    }
+  }
   .credit {
     display: block;
   }
@@ -925,9 +938,14 @@ main {
     mask-image: linear-gradient(black calc(100% - 24px), transparent);
   }
 }
+@media (max-width: 660px) {
+  .head {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 12px 10px;
+  }
+}
 @media (max-width: 760px) {
   .head {
-    gap: 18px;
     margin-bottom: 20px;
   }
   .mode {
