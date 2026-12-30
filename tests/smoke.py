@@ -464,13 +464,12 @@ with sync_playwright() as p:
     page.click("#close")
     page.wait_for_selector("#close", state="hidden")
     page.set_viewport_size({"width": 375, "height": 667})
-    page.wait_for_timeout(100)
     assert page.locator("#show").is_hidden()
-    assert page.evaluate("""() => {
-        const lib = document.getElementById('library');
-        return getComputedStyle(lib).paddingLeft === '16px' &&
-            Math.abs(document.querySelector('#library .wrap').getBoundingClientRect().left - 16) < 1;
-    }""")
+    assert page.evaluate("getComputedStyle(document.getElementById('library')).paddingLeft") == "16px"
+    page.wait_for_function(
+        "Math.abs(document.querySelector('#library .wrap').getBoundingClientRect().left - 16) < 1",
+        timeout=3000,
+    )
     assert not errors, errors
     print("closed sidebar layout ok")
     page.close()
