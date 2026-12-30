@@ -40,7 +40,7 @@ python tests/smoke.py
 
 Untuk memperbarui hanya beberapa bab atau set tambahan, tambahkan `--only=mnn2:38,jft:12` (contoh) pada ketiga perintah `--extra`. Daftar ini harus mencakup semua kelompok yang berubah. Jika jumlah kelompok berubah, rekam ulang seluruh koleksi.
 
-Clone `vvm` berukuran beberapa GB. Generator ini hanya perlu `vvm/vvms/0.vvm`. Di Windows x64 gunakan wheel Windows dan ekstrak runtime Windows ke `ort/` sehingga `ort/*/lib/voicevox_onnxruntime.dll` tersedia. Set `VOICEVOX_DIR` jika foldernya bukan `.voicevox`.
+Clone `vvm` berukuran beberapa GB. Generator ini hanya perlu `vvm/vvms/1.vvm` untuk VOICEVOX:冥鳴ひまり (ノーマル, ID 14). Di Windows x64 gunakan wheel Windows dan ekstrak runtime Windows ke `ort/` sehingga `ort/*/lib/voicevox_onnxruntime.dll` tersedia. Set `VOICEVOX_DIR` jika foldernya bukan `.voicevox`.
 
 ## Catatan
 - 35 entri booklet yang keliru sudah dikoreksi; teks aslinya tersimpan di `data/words.txt`.

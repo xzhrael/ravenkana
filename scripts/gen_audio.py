@@ -19,8 +19,8 @@ V=os.environ.get("VOICEVOX_DIR",".voicevox")
 from voicevox_core.blocking import Onnxruntime,OpenJtalk,Synthesizer,VoiceModelFile
 lib="voicevox_onnxruntime.dll" if os.name=="nt" else "libvoicevox_onnxruntime.so.*"
 syn=Synthesizer(Onnxruntime.load_once(filename=os.path.abspath(glob.glob(V+"/ort/*/lib/"+lib)[0])),OpenJtalk(V+"/dic/open_jtalk_dic_utf_8-1.11"))
-with VoiceModelFile.open(V+"/vvm/vvms/0.vvm") as m: syn.load_voice_model(m)
-ID=2
+with VoiceModelFile.open(V+"/vvm/vvms/1.vvm") as m: syn.load_voice_model(m)
+ID=14
 def clean(s):
     s=re.sub(r"［[^］]*(～|－|ー|を|な|しを)[^］]*］","",s) if "～" in s or "［な］" in s else s
     s=re.sub(r"［な］","",s)

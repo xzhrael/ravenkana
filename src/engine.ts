@@ -271,8 +271,9 @@ function selectSource(id: Source, m: Mode) {
   deck = library[id]!;
   chapters = Object.keys(deck).map(Number);
   if (id === "kanji") migrateKanji();
-  const size = load<number>(key("setSize"), 20);
-  arrangeSets(Number.isInteger(size) && size >= 1 && size <= maxSize() ? size : 20);
+  const defaultSize = id === "jft" ? 35 : id === "kanji" ? 10 : 20;
+  const size = load<number>(key("setSize"), defaultSize);
+  arrangeSets(Number.isInteger(size) && size >= 1 && size <= maxSize() ? size : defaultSize);
   bottomNav.style.setProperty("--slot", String(slot));
   numbers.value = "";
   customCards = null;
@@ -812,7 +813,7 @@ async function speak(btn: HTMLElement) {
       if (buffers.size >= 6) buffers.delete(buffers.keys().next().value!);
       buffers.set(
         file,
-        fetch(`audio/${file}.mp3`)
+        fetch(`audio/${file}.mp3?v=himari`)
           .then((r) => {
             if (!r.ok) throw Error(String(r.status));
             return r.arrayBuffer();
@@ -1039,7 +1040,7 @@ async function navigate(id: Source, m: Mode, replace = false) {
   $("loadError").hidden = true;
   if (!library[id]) {
     try {
-      const response = await fetch(new URL(`api/v1/collections/${id}.json`, root));
+      const response = await fetch(new URL(`api/v1/collections/${id}.json?v=himari`, root));
       if (!response.ok) throw Error(String(response.status));
       const data = await response.json();
       if (request !== navigation) return;

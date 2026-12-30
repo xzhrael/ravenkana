@@ -9,7 +9,7 @@
 | Romaji | Bunyi Jepang dalam huruf Latin (dibuat otomatis, long vowel ditulis ganda: `ou`, `uu`) |
 | Arti | Terjemahan Indonesia |
 | Bab / Chapter / 課 | MNN I: 1–25. MNN II: 26–50 |
-| Set | Kelompok kartu JFT, awalnya 20 kartu. Kotoba bisa diatur 1–60 dan Kanji 1–30. Nomor kartu tetap mengikuti urutan koleksi |
+| Set | Kelompok kartu JFT. Kotoba dimulai dengan 35 kartu (1–60) dan Kanji 10 kartu (1–30). Nomor kartu tetap mengikuti urutan koleksi |
 | Booklet | PDF sumber: "Minna no Nihongo I Daftar Kosakata" |
 | Study (hafalan) | Mode urut, satu bab |
 | Practice (latihan) | Mode acak, bisa banyak bab |

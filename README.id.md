@@ -24,8 +24,8 @@
 | --- | --- | ---: |
 | [Minna no Nihongo I](https://xzhrael.github.io/ravenkana/kotoba/mnn-1/study/) | Bab 1–25 | 1.101 |
 | [Minna no Nihongo II](https://xzhrael.github.io/ravenkana/kotoba/mnn-2/study/) | Bab 26–50 | 1.056 |
-| [Kotoba JFT-Basic A2](https://xzhrael.github.io/ravenkana/kotoba/jft-basic/study/) | 31 set | 613 |
-| [Kanji JFT-Basic A2](https://xzhrael.github.io/ravenkana/kanji/jft-basic/study/) | 38 set | 752 |
+| [Kotoba JFT-Basic A2](https://xzhrael.github.io/ravenkana/kotoba/jft-basic/study/) | 18 set | 613 |
+| [Kanji JFT-Basic A2](https://xzhrael.github.io/ravenkana/kanji/jft-basic/study/) | 76 set | 752 |
 
 **Study** mengikuti urutan buku atau set. Ketuk kartu atau tekan Spasi untuk membaliknya. Misalnya, bagian depan menampilkan 名前 dan なまえ, sedangkan bagian belakang menampilkan *nama* dan *namae*. Pilih **Continue** untuk kembali ke kartu terakhir.
 
@@ -33,7 +33,7 @@
 
 Di layar sentuh, tarik ke bawah di bagian atas halaman Study atau Practice untuk memuat ulang. Gestur ini nonaktif saat sesi kartu sedang terbuka.
 
-**Cards per set** mengatur jumlah kartu di kedua mode untuk Kotoba JFT (1–60) dan Kanji (1–30). Ukuran awalnya 20 kartu. **Continue** tetap membuka kartu terakhir. Pilihan set dan centang hijau tersimpan terpisah untuk setiap ukuran.
+**Cards per set** berlaku di kedua mode. Ukuran awal Kotoba JFT adalah 35 kartu (1–60) dan Kanji JFT 10 kartu (1–30). Browser menyimpan pilihanmu untuk tiap koleksi. **Continue** tetap membuka kartu terakhir. Pilihan set dan centang hijau tersimpan terpisah untuk setiap ukuran.
 
 Di [Kanji Practice](https://xzhrael.github.io/ravenkana/kanji/jft-basic/practice/), cara baca disembunyikan. Kamu bisa memilih set atau memasukkan nomor dan rentang kartu sendiri. Pisahkan dengan koma. Nomor yang masuk dalam beberapa rentang hanya dihitung sekali. Kartu 1–613 mengikuti urutan PDF *KANJI JFT*, kemudian dilanjutkan dengan 139 kartu tambahan.
 
@@ -82,5 +82,5 @@ GitHub Actions memindai riwayat Git dan hasil build dengan Gitleaks, menjalankan
 
 ## Kredit
 
-- **VOICEVOX:四国めたん** · [Ketentuan VOICEVOX](https://github.com/VOICEVOX/voicevox_vvm/blob/0.16.1/TERMS.txt) · [Ketentuan pustaka suara](https://zunko.jp/con_ongen_kiyaku.html)
+- **VOICEVOX:冥鳴ひまり** · [Ketentuan VOICEVOX](https://github.com/VOICEVOX/voicevox_vvm/blob/0.16.1/TERMS.txt) · [Ketentuan pustaka suara](https://meimeihimari.wixsite.com/himari/terms-of-use)
 - [Klee One](dist/fonts/KleeOne-OFL.txt) dan [Zen Maru Gothic](dist/fonts/ZenMaruGothic-OFL.txt) · SIL Open Font License 1.1

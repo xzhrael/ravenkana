@@ -22,7 +22,7 @@ Urutan rekam dari root (setup di `README.md`). Untuk empat berkas tambahan, tamb
 
 ## Keputusan pemilik (ubah hanya jika diminta)
 
-- UI bahasa Inggris, arti bahasa Indonesia. Kredit `VOICEVOX:四国めたん` wajib tetap terlihat. Sertakan aset penting secara lokal.
+- UI bahasa Inggris, arti bahasa Indonesia. Kredit `VOICEVOX:冥鳴ひまり` wajib tetap terlihat. Sertakan aset penting secara lokal.
 - Mode terang saja, palet lavender/ungu. Hindari gaya cyberpunk atau templat AI generik. Animasikan semua komponen dan hormati `prefers-reduced-motion` di CSS dan JS.
 - Desktop: sidebar bisa disembunyikan. HP/tablet: navigasi bawah mengambang dengan label hanya di tab aktif, tersembunyi selama sesi kartu.
 - Klik kartu untuk membalik, tanpa tombol “Show answer”. Depan: kanji dan kana jika tersedia. Sembunyikan cara baca hanya di Practice koleksi Kanji. Kedua sisi punya audio normal dan pelan (ikon kura-kura).

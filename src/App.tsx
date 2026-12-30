@@ -111,7 +111,7 @@ function Sidebar() {
           <nav className="tabs" aria-label="Collections">
             <Tabs />
           </nav>
-          <footer>Voice: VOICEVOX:四国めたん</footer>
+          <footer>Voice: VOICEVOX:冥鳴ひまり</footer>
         </div>
       </aside>
       <button
@@ -322,7 +322,7 @@ function Library({ state }: { state?: LibraryState }) {
               <div id="practiceGrid">{state && <Grid state={state} mode="practice" />}</div>
             </div>
           </div>
-          <footer className="credit">Voice: VOICEVOX:四国めたん</footer>
+          <footer className="credit">Voice: VOICEVOX:冥鳴ひまり</footer>
         </div>
       </section>
       <div className="go off" id="go" inert>

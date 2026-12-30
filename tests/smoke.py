@@ -109,7 +109,7 @@ with sync_playwright() as p:
     page=browser.new_page(viewport={"width":768,"height":1024},reduced_motion="reduce",has_touch=True)
     errors, audio = [], []
     page.on("pageerror",lambda e:errors.append(str(e)))
-    page.on("response",lambda r:"/audio/" in r.url and audio.append((r.url.split("/audio/")[1],r.status)))
+    page.on("response",lambda r:"/audio/" in r.url and audio.append((r.url.split("/audio/")[1].split("?")[0],r.status)))
     page.goto(url)
     page.wait_for_selector("#studyGrid .tile")
     check_mode_switch(page, reduced=True)
@@ -150,12 +150,15 @@ with sync_playwright() as p:
             (a.querySelector('span').offsetWidth > 0) === a.hasAttribute('aria-current'))""")
         assert page.locator(".bot [aria-current]").get_attribute("data-source")==source
 
-    for source,first,last,word in [("mnn2",26,50,"みます"),("jft",1,31,"魚"),("kanji",1,38,"魚")]:
+    for source,first,last,word in [("mnn2",26,50,"みます"),("jft",1,18,"魚"),("kanji",1,76,"魚")]:
         switch(source)
         assert page.locator("#resume").is_hidden()
         assert page.evaluate("[...document.querySelectorAll('#studyGrid .tile')].map(b=>+b.dataset.ch)")==list(range(first,last+1))
         page.click(f'#studyGrid [data-ch="{first}"]')
         assert page.inner_text("#card .word")==word
+        if source != "mnn2":
+            size = "35" if source == "jft" else "10"
+            assert page.inner_text("#count") == f"1 / {size}"
         assert page.locator("#card .front .kana").count()==int(source!="mnn2")
         if source=="kanji":
             assert page.inner_text("#card .front .kana")=="さかな"
@@ -168,6 +171,18 @@ with sync_playwright() as p:
         assert page.inner_text("#card .back .romaji")==page.evaluate("current().w[2]")
         assert page.inner_text("#card .back .arti")==page.evaluate("current().w[3]")
         page.click("#close")
+        if source != "mnn2":
+            assert page.input_value("#practicePanel select") == size
+            if source == "kanji":
+                page.click('#studyGrid [data-ch="62"]')
+                for _ in range(3):
+                    page.keyboard.press("ArrowRight")
+                assert page.inner_text("#count") == "4 / 10"
+                page.click("#card .front .say:not([data-slow])")
+                page.wait_for_selector("#card .say.on")
+                assert audio.pop() == ("kanji/ch32.mp3", 200)
+                page.click("#close")
+            page.select_option("#studyPanel select", "20")
     assert audio==[(f,200) for f in ["supplement/ch01.mp3","mnn2/sl26.mp3","jft/sl01.mp3","kanji/sl01.mp3"]],audio
 
     page.click("[data-go=practice]")
