@@ -1,6 +1,8 @@
 # Memperbarui materi Ravenkana
 
-Jalankan perintah dari direktori utama repo. Lihat [format kosakata](../GLOSSARY.md) dan [kredit](../README.md#kredit-dan-hak-pakai).
+Jalankan perintah dari direktori utama repo. Lihat [format kosakata](../GLOSSARY.md) dan [kredit](../README.id.md#kredit).
+
+Materi berasal dari booklet *Minna no Nihongo I Daftar Kosakata*, enam ekspor kartu MNN dan JFT, serta PDF *KANJI JFT* dari pemilik proyek. Hak atas materi tetap pada pemilik masing-masing. Periksa izin sebelum mendistribusikan ulang.
 
 ## Impor ulang
 
