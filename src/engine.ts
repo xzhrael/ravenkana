@@ -1,5 +1,6 @@
 import { renderLibrary, sources, type Word } from "./App";
 import { createCard } from "./Flashcard";
+import { installPullRefresh } from "./pullRefresh";
 import legacy from "../data/kanji_legacy.json";
 import paths from "../data/routes.json";
 renderLibrary();
@@ -102,6 +103,12 @@ function savePosition() {
   save(key("last"), { ch, i });
 }
 const numbers = $("numbers") as HTMLInputElement;
+const cancelPull = installPullRefresh(
+  $("library"),
+  $("pullRefresh"),
+  reducedMotion,
+  () => view === "library",
+);
 let customCards: Card[] | null = null;
 function migrateKanji() {
   if (load(key("migrated"), false)) return;
@@ -308,6 +315,7 @@ function restoreProgress() {
   }
 }
 function setMode(m: Mode, reset = true) {
+  cancelPull();
   navigation++;
   const dir = mode && mode !== m && view === "library" ? (m === "practice" ? 1 : -1) : 0;
   mode = m;
@@ -330,6 +338,7 @@ function setMode(m: Mode, reset = true) {
 }
 function show(next: typeof view) {
   if (next === view) return;
+  cancelPull();
   const session = next === "session";
   slide($(view), $(next), session ? 1 : -1);
   view = next;

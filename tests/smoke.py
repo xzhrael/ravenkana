@@ -51,6 +51,17 @@ def check_mode_switch(page, reduced=False):
         page.wait_for_selector("#practicePanel", state="hidden")
 
 
+def touch(cdp, kind, x=0, y=0):
+    points = [] if kind == "touchEnd" else [{"x": x, "y": y, "id": 1, "radiusX": 1, "radiusY": 1, "force": 1}]
+    cdp.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": points})
+
+
+def drag(cdp, x, y0, y1, steps=8):
+    touch(cdp, "touchStart", x, y0)
+    for i in range(1, steps + 1):
+        touch(cdp, "touchMove", x, y0 + (y1 - y0) * i / steps)
+
+
 with sync_playwright() as p:
     browser = p.chromium.launch(args=["--no-proxy-server"])
     for width, height in [(1440, 900), (375, 667)]:
@@ -284,5 +295,121 @@ with sync_playwright() as p:
     assert not errors,errors
     print("tablet, collections, audio and perfect scores ok")
     page.close()
+
+    # Custom pull-to-refresh on touch screens
+    ctx = browser.new_context(viewport={"width": 375, "height": 667}, has_touch=True)
+    page = ctx.new_page()
+    cdp = ctx.new_cdp_session(page)
+    errors, loads = [], []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("load", lambda: loads.append(1))
+    page.goto(url)
+    page.wait_for_selector("#studyGrid .tile")
+    page.evaluate("""localStorage.setItem('kotoba.volume','35');
+        localStorage.setItem('kotoba.last',JSON.stringify({ch:1,i:21}))""")
+    page.reload()
+    page.wait_for_selector("#resume")
+    baseline = len(loads)
+    stored = page.evaluate("JSON.stringify(Object.fromEntries(Object.entries(localStorage).sort()))")
+
+    def pull_state():
+        return page.evaluate("""() => {
+            const el = document.getElementById('pullRefresh'), r = el.getBoundingClientRect(), s = getComputedStyle(el);
+            return {state: el.dataset.state, label: el.innerText, top: r.top, left: r.left, width: r.width,
+                opacity: +s.opacity, bg: s.backgroundColor, turn: el.style.getPropertyValue('--turn'),
+                scroll: document.getElementById('library').scrollTop,
+                animations: el.getAnimations({subtree: true}).length};
+        }""")
+
+    # Horizontal and upward drags never arm the indicator.
+    touch(cdp, "touchStart", 100, 220)
+    for i in range(1, 5):
+        touch(cdp, "touchMove", 100 + i * 30, 220 + i * 2)
+    assert pull_state()["state"] is None
+    touch(cdp, "touchEnd")
+    drag(cdp, 187, 360, 200)
+    touch(cdp, "touchEnd")
+    page.wait_for_timeout(700)
+    assert pull_state()["state"] is None and len(loads) == baseline
+    assert page.evaluate("document.getElementById('library').scrollTop") > 0
+    page.evaluate("document.getElementById('library').scrollTop = 0")
+    page.wait_for_timeout(150)
+    assert pull_state()["scroll"] == 0
+
+    # A short pull tracks the finger and snaps back without reloading.
+    touch(cdp, "touchStart", 187, 180)
+    for y in (210, 240):
+        touch(cdp, "touchMove", 187, y)
+    page.wait_for_function("document.getElementById('pullRefresh').dataset.state === 'pulling'", timeout=2000)
+    page.wait_for_timeout(220)
+    a = pull_state()
+    assert a["label"] == "Pull to refresh" and a["opacity"] > 0.95 and a["scroll"] == 0, a
+    touch(cdp, "touchMove", 187, 260)
+    b = pull_state()
+    assert b["top"] > a["top"] + 2 and b["turn"] != a["turn"] and b["state"] == "pulling", (a, b)
+    touch(cdp, "touchEnd")
+    page.wait_for_timeout(400)
+    c = pull_state()
+    assert c["state"] is None and c["opacity"] == 0 and len(loads) == baseline, c
+
+    # Releasing past the threshold refreshes and keeps URL, settings and progress.
+    touch(cdp, "touchStart", 187, 180)
+    for y in range(200, 331, 15):
+        touch(cdp, "touchMove", 187, y)
+    page.wait_for_function("document.getElementById('pullRefresh').dataset.state === 'ready'", timeout=2000)
+    page.wait_for_timeout(220)
+    d = pull_state()
+    assert d["label"] == "Release to refresh" and d["opacity"] > 0.95 and d["top"] >= 10, d
+    assert abs(d["left"] + d["width"] / 2 - 187.5) < 1.5 and d["bg"] == "rgb(100, 67, 229)", d
+    with page.expect_event("load", timeout=5000):
+        touch(cdp, "touchEnd")
+    page.wait_for_selector("#studyGrid .tile")
+    assert len(loads) == baseline + 1 and page.url.endswith("/kotoba/mnn-1/study/")
+    assert page.evaluate("JSON.stringify(Object.fromEntries(Object.entries(localStorage).sort()))") == stored
+    assert page.locator("#resume").is_visible() and pull_state()["state"] is None
+
+    # Pulling while the library is scrolled down just scrolls normally.
+    page.evaluate("document.getElementById('library').scrollTop = 320")
+    page.wait_for_function("document.getElementById('library').scrollTop === 320")
+    drag(cdp, 187, 420, 480, steps=6)
+    e = pull_state()
+    assert e["state"] is None and 0 < e["scroll"] < 320, e
+    touch(cdp, "touchEnd")
+    page.wait_for_timeout(600)
+    e = pull_state()
+    assert e["state"] is None and len(loads) == baseline + 1, e
+    page.evaluate("document.getElementById('library').scrollTop = 0")
+    page.wait_for_timeout(150)
+    assert pull_state()["scroll"] == 0
+
+    # Sessions ignore the gesture; the flashcard flow stays intact.
+    page.click('#studyGrid [data-ch="1"]')
+    page.wait_for_selector("#close", state="visible")
+    drag(cdp, 24, 340, 520)
+    assert pull_state()["state"] is None
+    touch(cdp, "touchEnd")
+    page.wait_for_timeout(500)
+    assert pull_state()["state"] is None and len(loads) == baseline + 1
+    assert page.locator("#close").is_visible()
+    page.click("#close")
+    page.wait_for_selector("#close", state="hidden")
+
+    # Practice uses the same gesture, without animation when reduced motion is on.
+    page.click('[data-go="practice"]')
+    page.wait_for_selector("#practiceGrid .tile", state="visible")
+    page.emulate_media(reduced_motion="reduce")
+    drag(cdp, 187, 180, 280)
+    page.wait_for_function("document.getElementById('pullRefresh').dataset.state === 'ready'", timeout=2000)
+    f = pull_state()
+    assert f["top"] < 11 and f["animations"] == 0 and f["turn"] == "0deg", f
+    with page.expect_event("load", timeout=5000):
+        touch(cdp, "touchEnd")
+    page.wait_for_selector("#practiceGrid .tile", state="visible")
+    assert len(loads) == baseline + 2 and page.url.endswith("/kotoba/mnn-1/practice/")
+    assert page.evaluate("localStorage.getItem('kotoba.volume')") == "35"
+    assert not errors, errors
+    print("pull to refresh ok")
+    page.close()
+    ctx.close()
     browser.close()
 srv.shutdown()

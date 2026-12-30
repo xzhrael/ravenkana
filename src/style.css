@@ -438,6 +438,53 @@ main {
   --dock: 94px;
   mask-image: linear-gradient(black calc(100% - 24px), transparent);
 }
+#pullRefresh {
+  position: absolute;
+  z-index: 6;
+  top: calc(10px + env(safe-area-inset-top));
+  left: 50%;
+  translate: -50% calc(var(--pull, 0px) - 72px);
+  opacity: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  padding: 10px 16px;
+  border-radius: 24px;
+  color: #5135b1;
+  background: var(--paper);
+  box-shadow: 0 5px 18px rgba(var(--shade), 0.18);
+  font: 700 0.92rem var(--ui);
+  transition:
+    translate 0.28s var(--ease),
+    opacity 0.18s;
+}
+#pullRefresh[data-state] {
+  opacity: 1;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+#pullRefresh:is([data-state="ready"], [data-state="loading"]) {
+  color: white;
+  background: var(--sun);
+}
+#pullRefresh svg {
+  width: 20px;
+  height: 20px;
+  rotate: var(--turn, 0deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #pullRefresh[data-state="loading"] svg {
+    animation: refresh-spin 0.8s linear infinite;
+  }
+}
+@keyframes refresh-spin {
+  to {
+    rotate: 360deg;
+  }
+}
 .wrap {
   max-width: 1020px;
   margin: 0 auto;

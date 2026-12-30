@@ -403,6 +403,10 @@ export function renderLibrary(state?: LibraryState) {
         {sidebar}
         <main>
           <Library state={state} />
+          <div id="pullRefresh" role="status">
+            <Icon path="M20 10a8 8 0 1 0-.8 6M20 4v6h-6" />
+            <span />
+          </div>
           {session}
         </main>
         {bottom}

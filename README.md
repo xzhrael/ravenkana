@@ -31,6 +31,8 @@
 
 **Practice** shuffles your selection. Choose **Again** to repeat a card or **Got it** to move on. A green check marks a full chapter or set you answered correctly on the first try.
 
+On touch screens, pull down at the top of the Study or Practice library to refresh. The gesture is off during card sessions.
+
 **Cards per set** changes both modes for JFT Kotoba (1–60) and Kanji (1–30). Each collection starts at 20. Continue follows your last card, while set selections and green checks are saved separately for each size.
 
 In [Kanji Practice](https://xzhrael.github.io/ravenkana/kanji/jft-basic/practice/), readings are hidden. Choose sets or enter your own card numbers and ranges, separated by commas. Overlapping ranges count each card once. Cards 1–613 follow the *KANJI JFT* PDF, followed by 139 additional cards.
