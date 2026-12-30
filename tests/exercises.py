@@ -11,7 +11,7 @@ root = Path(__file__).resolve().parents[1]
 dist = root / "dist"
 for mode, count in [("bunpou",500),("dokkai",300),("sakubun",200),("choukai",300)]:
     records = json.loads((dist / f"api/v1/exercises/{mode}.json").read_text(encoding="utf8"))
-    assert len(records) == len({q["key"] for q in records}) == count
+    assert len(records) == len({q["code"] for q in records}) == count
     for topic in range(5):
         group = [q for q in records if q["topic"]==topic]
         assert len(group)==count//5
@@ -172,7 +172,7 @@ with sync_playwright() as p:
     group = json.loads((dist/"api/v1/exercises/dokkai.json").read_text(encoding="utf8"))
     group = [q for q in group if q["topic"]==0 and q["route"]!="jft" and q["level"]=="N4"]
     page.evaluate("""seen=>localStorage.setItem('kotoba.renshuu.dokkai.seen',JSON.stringify(seen))""",
-                  {q["key"]:i+1 for i,q in enumerate(group[:-2])})
+                  {q["code"]:i+1 for i,q in enumerate(group[:-2])})
     page.reload()
     assert page.inner_text(".new-count")=="2 new"
     page.click(".exercise-list button")

@@ -63,7 +63,7 @@ def build(data_only=False):
     preview = []
     for mode, records in compile_bank().items():
         for r in records:
-            r["key"] = hashlib.sha256(r["data"][0].encode()).hexdigest()[:16]
+            r["code"] = hashlib.sha256(r["data"][0].encode()).hexdigest()[:16]
             if mode == "choukai":
                 audio = DIST / f"audio/choukai/{r['id']+1}.mp3"
                 r["track"] = tracks[r["id"]]

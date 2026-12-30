@@ -1,7 +1,7 @@
 export type Filter = "All" | "JFT-Basic A2" | "JLPT · Mixed" | "JLPT · N5" | "JLPT · N4";
 export const filters: Filter[] = ["All", "JFT-Basic A2", "JLPT · Mixed", "JLPT · N5", "JLPT · N4"];
 export type Question = {
-  key: string;
+  code: string;
   id: number;
   topic: number;
   skill: string;
@@ -32,12 +32,12 @@ export function eligible(q: Question, filter: Filter) {
 }
 
 export function choose(pool: Question[], seen: History, available: Set<string> | null) {
-  const fresh = pool.filter((q) => !seen[q.key]);
+  const fresh = pool.filter((q) => !seen[q.code]);
   const repeat = fresh.length === 0;
-  const candidates = (repeat ? pool : fresh).filter((q) => !available || available.has(q.key));
+  const candidates = (repeat ? pool : fresh).filter((q) => !available || available.has(q.code));
   const chosen: Question[] = [];
   if (repeat) {
-    candidates.sort((a, b) => seen[a.key] - seen[b.key]);
+    candidates.sort((a, b) => seen[a.code] - seen[b.code]);
     chosen.push(...candidates.slice(0, 6));
   } else {
     while (chosen.length < 6 && candidates.length) {
@@ -62,7 +62,7 @@ export function choose(pool: Question[], seen: History, available: Set<string> |
       chosen.push(candidates.splice(best, 1)[0]);
     }
   }
-  return { keys: chosen.map((q) => q.key), repeat };
+  return { keys: chosen.map((q) => q.code), repeat };
 }
 
 export function readLocal<T>(name: string, fallback: T): T {
@@ -86,7 +86,7 @@ export async function savedAudio(bank: Question[]) {
   const cache = await voiceCache();
   const urls = new Set((await cache.keys()).map((r) => r.url));
   return new Set(
-    bank.filter((q) => q.audio && urls.has(new URL(q.audio, document.baseURI).href)).map((q) => q.key),
+    bank.filter((q) => q.audio && urls.has(new URL(q.audio, document.baseURI).href)).map((q) => q.code),
   );
 }
 

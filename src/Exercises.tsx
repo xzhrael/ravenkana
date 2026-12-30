@@ -557,12 +557,12 @@ function Situations({ mode }: Props) {
     list = round?.keys ?? [],
     missed = round?.missed ?? [];
   const audio = mode === "choukai";
-  const byKey = new Map(bank.map((q) => [q.key, q]));
+  const byKey = new Map(bank.map((q) => [q.code, q]));
   const available = audio && offline ? cached : null;
   const pool = (index: number) =>
     bank.filter((q) => (index === 5 || q.topic === index) && eligible(q, filter));
   const current = byKey.get(list[pos]);
-  const missingAudio = !!available && !!current && !available.has(current.key);
+  const missingAudio = !!available && !!current && !available.has(current.code);
   useEffect(() => {
     let cancelled = false;
     fetch(`api/v1/exercises/${mode}.json`)
@@ -602,7 +602,7 @@ function Situations({ mode }: Props) {
     let cancelled = false;
     const paths = [
       ...list.slice(pos),
-      ...bank.filter((q) => q.topic === topic && eligible(q, round!.filter)).map((q) => q.key),
+      ...bank.filter((q) => q.topic === topic && eligible(q, round!.filter)).map((q) => q.code),
     ];
     prepareAudio(
       paths.map((key) => byKey.get(key)!.audio!),
@@ -617,7 +617,7 @@ function Situations({ mode }: Props) {
   }
   useEffect(() => {
     if (!current || missingAudio) return;
-    const history = { ...readLocal<History>(`${mode}.seen`, seen), [current.key]: Date.now() };
+    const history = { ...readLocal<History>(`${mode}.seen`, seen), [current.code]: Date.now() };
     setSeen(history);
     save(`${mode}.seen`, history);
   }, [current, missingAudio, mode]);
@@ -715,29 +715,30 @@ function Situations({ mode }: Props) {
         </p>
         {!bank.length && <p role="status">Loading questions…</p>}
         <div hidden={!bank.length} className="grid exercise-list">
-          {!!bank.length && topics.map((item, i) => {
-            const group = pool(i),
-              fresh = group.filter((q) => !seen[q.key]);
-            const playable = (fresh.length ? fresh : group).filter(
-              (q) => !available || available.has(q.key),
-            ).length;
-            return (
-              <button
-                className="tile"
-                data-mode="study"
-                style={color(i * 5 + 1)}
-                key={item[0]}
-                disabled={!playable}
-                onClick={() => begin(i)}
-              >
-                <Label item={item} />
-                <span className="new-count">
-                  {fresh.length ? `${fresh.length} new` : "All seen"}
-                  {available ? ` · ${playable} offline` : ""}
-                </span>
-              </button>
-            );
-          })}
+          {!!bank.length &&
+            topics.map((item, i) => {
+              const group = pool(i),
+                fresh = group.filter((q) => !seen[q.code]);
+              const playable = (fresh.length ? fresh : group).filter(
+                (q) => !available || available.has(q.code),
+              ).length;
+              return (
+                <button
+                  className="tile"
+                  data-mode="study"
+                  style={color(i * 5 + 1)}
+                  key={item[0]}
+                  disabled={!playable}
+                  onClick={() => begin(i)}
+                >
+                  <Label item={item} />
+                  <span className="new-count">
+                    {fresh.length ? `${fresh.length} new` : "All seen"}
+                    {available ? ` · ${playable} offline` : ""}
+                  </span>
+                </button>
+              );
+            })}
         </div>
       </>
     );
@@ -806,7 +807,7 @@ function Situations({ mode }: Props) {
                     ? current.data[0].match(/\[(.+?)\]/)![1]
                     : current.data[audio ? 4 : 2].split("/")[0];
                 const results = readLocal<Record<string, boolean>>(`${mode}.results`, {});
-                save(`${mode}.results`, { ...results, [current.key]: correct === patch.answer });
+                save(`${mode}.results`, { ...results, [current.code]: correct === patch.answer });
               }
               setRound(next);
               setSaved(next);
