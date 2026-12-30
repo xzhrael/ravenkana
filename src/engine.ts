@@ -50,13 +50,57 @@ const save = (k: string, v: unknown) => {
     localStorage.setItem("kotoba." + k, JSON.stringify(v));
   } catch {}
 };
-let source: Source, deck: Deck, info: (typeof sources)[Source], chapters: number[], picked: Set<number>;
+let source: Source,
+  deck: Record<number, { words: Word[] }>,
+  info: (typeof sources)[Source],
+  chapters: number[],
+  picked: Set<number>;
 let seen: Record<number, number>, perfect: Record<number, number>, last: Position | null;
 let mode: Mode,
   view: "library" | "session" = "library",
   S: Session;
 const key = (k: string) =>
   source === "mnn1" ? k : source === "kanji" ? `kanji.pdf.${k}` : `${source}.${k}`;
+const maxSize = () => (source === "jft" ? 60 : source === "kanji" ? 30 : 0);
+let setSize = 20;
+const groupKey = (name: string) => key(setSize === 20 ? name : `size${setSize}.${name}`);
+const original = new WeakMap<Word, Position & { number: number }>();
+let studied = new Set<number>();
+
+function arrangeSets(size: number) {
+  const raw = library[source]!;
+  const all: Word[] = [];
+  for (const [ch, group] of Object.entries(raw)) {
+    group.words.forEach((word, i) => {
+      original.set(word, { ch: Number(ch), i, number: all.length + 1 });
+      all.push(word);
+    });
+  }
+  setSize = size;
+  // The original Kanji set 31 ends at PDF card 613, before the extra cards.
+  if (size === 20) deck = raw;
+  else {
+    deck = {};
+    for (let i = 0; i < all.length; i += size) deck[1 + i / size] = { words: all.slice(i, i + size) };
+  }
+  chapters = Object.keys(deck).map(Number);
+}
+
+function resizeSets(size: number) {
+  if (!Number.isInteger(size) || size < 1 || size > maxSize() || size === setSize) return;
+  save(key("setSize"), size);
+  arrangeSets(size);
+  if (source === "kanji") parseNumbers();
+  restoreProgress();
+  refresh();
+  revealTiles();
+}
+
+function savePosition() {
+  if (!last) return save(key("last"), null);
+  const { ch, i } = original.get(deck[last.ch].words[last.i])!;
+  save(key("last"), { ch, i });
+}
 const numbers = $("numbers") as HTMLInputElement;
 let customCards: Card[] | null = null;
 function migrateKanji() {
@@ -193,7 +237,7 @@ function revealTiles() {
   for (const a of grid.getAnimations({ subtree: true })) if (a.id === "reveal") a.cancel();
   let tiles = [...grid.querySelectorAll(".tile")];
   if ($("library").scrollTop) tiles = tiles.filter((t) => t.getBoundingClientRect().bottom > 0);
-  tiles.forEach((t, i) =>
+  tiles.slice(0, 40).forEach((t, i) =>
     anim(
       t,
       [
@@ -216,35 +260,51 @@ function selectSource(id: Source, m: Mode) {
   const dir = source && mode === m && view === "library" ? Math.sign(slot - order.indexOf(source)) : 0;
   if (view === "session") closeSession();
   source = id;
-  deck = library[id]!;
   info = sources[id];
+  deck = library[id]!;
   chapters = Object.keys(deck).map(Number);
+  if (id === "kanji") migrateKanji();
+  const size = load<number>(key("setSize"), 20);
+  arrangeSets(Number.isInteger(size) && size >= 1 && size <= maxSize() ? size : 20);
   bottomNav.style.setProperty("--slot", String(slot));
   numbers.value = "";
   customCards = null;
   if (id === "kanji") {
-    migrateKanji();
     numbers.value = load(key("numbers"), "");
     parseNumbers();
   }
-  const progress = load<typeof seen>(key("seen"), {}),
-    completed = load<typeof seen>(key("perfect"), {}),
-    selection = load<number[]>(key("picked"), []);
-  seen = {};
-  perfect = {};
-  for (const c of chapters) {
-    if (Number.isInteger(progress[c]) && progress[c] > 0)
-      seen[c] = Math.min(progress[c], deck[c].words.length);
-    if (completed[c] === deck[c].words.length) perfect[c] = completed[c];
+  const progress = load<typeof seen>(key("seen"), {});
+  const saved = maxSize() ? load<number[]>(key("studied"), []) : [];
+  studied = new Set(Array.isArray(saved) ? saved : []);
+  for (const [ch, group] of Object.entries(library[id]!)) {
+    const count = progress[Number(ch)];
+    if (Number.isInteger(count) && count > 0)
+      for (const word of group.words.slice(0, count)) studied.add(original.get(word)!.number);
   }
-  picked = new Set(Array.isArray(selection) ? selection.filter((n) => chapters.includes(n)) : []);
-  last = load<Position | null>(key("last"), null);
-  if (!last || !chapters.includes(last.ch) || !Number.isInteger(last.i) || !deck[last.ch].words[last.i])
-    last = null;
+  restoreProgress();
   setMode(m);
   if (dir && !calm) {
     slideIn($("heading").parentElement!, dir);
     slideIn($(m + "Panel"), dir);
+  }
+}
+function restoreProgress() {
+  const completed = load<typeof seen>(groupKey("perfect"), {});
+  const selection = load<number[]>(groupKey("picked"), []);
+  picked = new Set(
+    !customCards && Array.isArray(selection) ? selection.filter((n) => chapters.includes(n)) : [],
+  );
+  const pos = load<Position | null>(key("last"), null);
+  const resume = pos && library[source]![pos.ch]?.words[pos.i];
+  last = null;
+  seen = {};
+  perfect = {};
+  for (const ch of chapters) {
+    const { words } = deck[ch];
+    seen[ch] = words.filter((w) => studied.has(original.get(w)!.number)).length;
+    if (completed[ch] === words.length) perfect[ch] = completed[ch];
+    const i = resume ? words.indexOf(resume) : -1;
+    if (i >= 0) last = { ch, i };
   }
 }
 function setMode(m: Mode, reset = true) {
@@ -316,9 +376,12 @@ function refresh() {
     last,
     compact: compact.matches,
     custom: !!customCards,
+    setSize,
+    maxSize: maxSize(),
+    resizeSets,
   });
   updateStart();
-  save(key("picked"), [...picked]);
+  if (!customCards) save(groupKey("picked"), [...picked]);
   if (source === "kanji") save(key("numbers"), customCards?.length ? numbers.value : "");
 }
 
@@ -402,10 +465,19 @@ function paint() {
   card.classList.remove("instant");
   if (focused) card.querySelector<HTMLElement>(".front .body")!.focus({ preventScroll: true });
   if (S.mode === "study") {
-    seen[S.ch] = Math.max(seen[S.ch] || 0, S.i + 1);
-    save(key("seen"), seen);
+    if (maxSize()) {
+      const number = original.get(w)!.number;
+      if (!studied.has(number)) {
+        studied.add(number);
+        seen[S.ch]++;
+        save(key("studied"), [...studied]);
+      }
+    } else {
+      seen[S.ch] = Math.max(seen[S.ch] || 0, S.i + 1);
+      save(key("seen"), seen);
+    }
     last = { ch: S.ch, i: S.i };
-    save(key("last"), last);
+    savePosition();
     meter((S.i + 1) / S.list.length, `${S.i + 1} / ${S.list.length}`);
   } else meter(S.done / S.total, `${S.done} / ${S.total}`);
   controls();
@@ -588,10 +660,10 @@ function finish(S: Session) {
   $("session").append(d);
   if (study) {
     last = deck[S.ch + 1] ? { ch: S.ch + 1, i: 0 } : null;
-    save(key("last"), last);
+    savePosition();
   } else {
     for (const c of S.eligible) perfect[c] = deck[c].words.length;
-    save(key("perfect"), perfect);
+    save(groupKey("perfect"), perfect);
   }
   d.querySelector("button")!.focus({ preventScroll: true });
   [...d.children].forEach((e, i) =>
@@ -710,9 +782,9 @@ async function speak(btn: HTMLElement) {
   }
   hush();
   const request = audioRequest,
-    { ch, index } = current(),
+    { ch, i: index } = original.get(current().w)!,
     slow = !!btn.dataset.slow;
-  const group = deck[ch],
+  const group = library[source]![ch],
     [start, length] = (slow ? group.slow : group.normal)[index];
   const folder = source === "mnn1" ? (index < group.booklet ? "" : "supplement/") : source + "/";
   const file = folder + (slow ? "sl" : "ch") + String(ch).padStart(2, "0");

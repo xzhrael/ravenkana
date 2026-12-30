@@ -31,6 +31,8 @@
 
 **Practice** mengacak kartu pilihanmu. Pilih **Again** untuk mengulangi kartu atau **Got it** untuk melanjutkan. Centang hijau menandai bab atau set yang seluruh kartunya kamu jawab dengan benar pada percobaan pertama.
 
+**Cards per set** mengatur jumlah kartu di kedua mode untuk Kotoba JFT (1–60) dan Kanji (1–30). Ukuran awalnya 20 kartu. **Continue** tetap membuka kartu terakhir. Pilihan set dan centang hijau tersimpan terpisah untuk setiap ukuran.
+
 Di [Kanji Practice](https://xzhrael.github.io/ravenkana/kanji/jft-basic/practice/), cara baca disembunyikan. Kamu bisa memilih set atau memasukkan nomor dan rentang kartu sendiri. Pisahkan dengan koma. Nomor yang masuk dalam beberapa rentang hanya dihitung sekali. Kartu 1–613 mengikuti urutan PDF *KANJI JFT*, kemudian dilanjutkan dengan 139 kartu tambahan.
 
 Ketuk ikon kura-kura untuk mendengar pelafalan pelan. Atur volume lewat ikon pengeras suara di bagian atas. Progres dan pengaturan tersimpan di profil browser yang kamu gunakan untuk membuka situs ini.

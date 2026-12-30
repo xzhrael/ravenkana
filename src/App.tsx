@@ -24,6 +24,9 @@ type LibraryState = {
   last: { ch: number; i: number } | null;
   compact: boolean;
   custom: boolean;
+  setSize: number;
+  maxSize: number;
+  resizeSets: (size: number) => void;
 };
 
 export function Icon({ path }: { path: string }) {
@@ -127,6 +130,23 @@ function Sidebar() {
 const color = (c: number) => ({ "--c": `var(--g${Math.floor((c - 1) / 5) % 5})` }) as CSSProperties;
 const check = <Icon path="M5 12.5l4.5 4.5L19 7.5" />;
 
+function SetSize({ state }: { state: LibraryState }) {
+  return (
+    <select
+      className="set-size"
+      aria-label="Cards per set"
+      value={state.setSize}
+      onChange={(event) => state.resizeSets(Number(event.currentTarget.value))}
+    >
+      {Array.from({ length: state.maxSize }, (_, i) => (
+        <option key={i} value={i + 1}>
+          {i + 1} {i === 0 ? "card" : "cards"} per set
+        </option>
+      ))}
+    </select>
+  );
+}
+
 function Grid({ state, mode }: { state: LibraryState; mode: Mode }) {
   const { chapters, deck, source, seen, picked, perfect, compact } = state;
   const { unit } = sources[source],
@@ -143,6 +163,7 @@ function Grid({ state, mode }: { state: LibraryState; mode: Mode }) {
       <div className="group" key={first} style={color(first)}>
         <div className="group-h">
           <h2>{title}</h2>
+          {!practice && !g && unit === "Set" && <SetSize state={state} />}
           {practice && (
             <button className="mini" data-group={g} aria-label={`${action} ${title}`}>
               {action} group
@@ -153,7 +174,12 @@ function Grid({ state, mode }: { state: LibraryState; mode: Mode }) {
           {group.map((c) => {
             const count = deck[c].words.length,
               passed = perfect[c] === count;
-            const details = unit === "Set" ? `Cards ${offset + 1}–${offset + count}` : `${count} words`;
+            const details =
+              unit === "Set"
+                ? count === 1
+                  ? `Card ${offset + 1}`
+                  : `Cards ${offset + 1}–${offset + count}`
+                : `${count} words`;
             offset += count;
             return (
               <button
@@ -161,6 +187,7 @@ function Grid({ state, mode }: { state: LibraryState; mode: Mode }) {
                 key={c}
                 style={color(c)}
                 data-ch={c}
+                data-triple={c >= 100 || undefined}
                 data-mode={mode}
                 aria-pressed={practice ? picked.has(c) : undefined}
                 aria-label={`${unit} ${c}, ${details}${practice && passed ? ", 100% on the first try" : ""}`}
@@ -193,11 +220,13 @@ function Toolbar({ state }: { state?: LibraryState }) {
   const kanji = state?.source === "kanji";
   return (
     <div className="tools">
-      <label hidden={!kanji} htmlFor="numbers">
-        Card numbers
-      </label>
+      <div hidden={!kanji} className="range-label">
+        <label htmlFor="numbers">Custom card range</label>
+        {kanji && state && <SetSize state={state} />}
+      </div>
       <div className="selection">
-        <p hidden={kanji}>
+        {state?.source === "jft" && <SetSize state={state} />}
+        <p hidden={kanji || state?.source === "jft"}>
           {state && `Choose ${sources[state.source].unit.toLowerCase()}s to shuffle.`}
         </p>
         <input

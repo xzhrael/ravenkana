@@ -235,6 +235,52 @@ with sync_playwright() as p:
     assert page.locator(".done .perfect").is_visible()
     page.click("[data-end=back]")
     assert page.locator('#practiceGrid [data-ch="31"] .perfect').is_visible()
+    assert page.locator("#practicePanel select option").count()==60
+    page.select_option("#practicePanel select","60")
+    assert page.locator("#practiceGrid .tile").count()==11
+    assert page.locator("#practiceGrid .perfect:visible").count()==0
+    page.click("[data-go=study]")
+    assert page.input_value("#studyPanel select")=="60"
+    page.click('#studyGrid [data-ch="2"]')
+    assert page.inner_text("#count")=="1 / 60"
+    page.click('#card .front [data-slow]')
+    page.wait_for_selector('#card .say.on')
+    assert audio[-1]==("jft/sl04.mp3",200)
+    page.click("#close")
+    page.select_option("#studyPanel select","20")
+    assert "Set 4" in page.inner_text("#resume")
+    page.click("[data-go=practice]")
+    assert page.locator('#practiceGrid [data-ch="31"] .perfect').is_visible()
+    page.select_option("#practicePanel select","60")
+    switch("kanji")
+    assert page.locator("#practicePanel select option").count()==30
+    assert page.input_value("#practicePanel select")=="20"
+    assert page.inner_text("label[for=numbers]")=="Custom card range"
+    page.fill("#numbers","613-614, 752")
+    page.select_option("#practicePanel select","30")
+    page.reload()
+    page.wait_for_selector("#practiceGrid .tile")
+    assert page.input_value("#practicePanel select")=="30"
+    assert page.inner_text("#goSub")=="3 cards"
+    page.click("#start")
+    assert page.evaluate("S.list.map(c=>[c.ch,c.index]).sort()")==[[21,12],[21,13],[26,1]]
+    page.click("#close")
+    page.click("[data-go=study]")
+    page.click('#studyGrid [data-ch="26"]')
+    assert page.inner_text("#count")=="1 / 2"
+    page.click("#card .front [data-slow]")
+    page.wait_for_selector("#card .say.on")
+    assert audio[-1]==("kanji/sl38.mp3",200)
+    page.click("#close")
+    page.select_option("#studyPanel select","1")
+    assert page.locator("#studyGrid .tile").count()==752
+    assert "Set 751" in page.inner_text("#resume")
+    page.select_option("#studyPanel select","20")
+    assert "Set 38" in page.inner_text("#resume")
+    switch("jft")
+    assert page.input_value("#studyPanel select")=="60"
+    switch("mnn1")
+    assert page.locator(".set-size").count()==0
     assert not errors,errors
     print("tablet, collections, audio and perfect scores ok")
     page.close()
