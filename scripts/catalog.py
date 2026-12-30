@@ -7,12 +7,7 @@ from scripts.build_data import extra, read_booklet, read_groups
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 DIST = ROOT / "dist"
-ROUTES = {
-    "mnn1": "kotoba/mnn-1",
-    "mnn2": "kotoba/mnn-2",
-    "jft": "kotoba/jft-basic",
-    "kanji": "kanji/jft-basic",
-}
+ROUTES = json.loads((DATA / "routes.json").read_text(encoding="utf-8"))
 
 
 def collection(name, groups, first):

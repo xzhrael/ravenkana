@@ -150,6 +150,20 @@ with sync_playwright() as p:
     page.wait_for_selector("#studyGrid .tile")
     page.go_forward()
     page.wait_for_selector("#practiceGrid .tile")
+    for width in (320,375,768,1440):
+        page.set_viewport_size({"width":width,"height":800})
+        assert page.evaluate("""() => {
+          const rect = selector => document.querySelector(selector).getBoundingClientRect();
+          const row = ['#numbers','#all','#none'].map(rect);
+          const brand = rect('.compact-brand'), title = rect('.collection');
+          return row.every(r=>r.height>=44 && r.top===row[0].top && r.right<=innerWidth)
+            && (!brand.width || brand.right<=title.left)
+            && document.querySelector('#library').scrollWidth<=innerWidth;
+        }""")
+    page.set_viewport_size({"width":768,"height":1024})
+    assert page.get_attribute("#all","aria-label")=="Select all"
+    assert page.get_attribute("#none","aria-label")=="Clear selection"
+    assert page.input_value("#numbers")==""
     page.click("#all")
     page.wait_for_selector("#start")
     assert page.inner_text("#goSub")=="752 cards"

@@ -3,7 +3,7 @@
 ## Build dan tes
 
 - Dari root: `python scripts/build.py`, `python -m unittest discover -s tests`, lalu `python tests/smoke.py` (wajib lolos). Smoke test menjalankan server sendiri untuk `dist/` tanpa membangun ulang. Setup: `README.md`.
-- Edit UI di `src/template.html` dan navigasi di `src/navigation.js`. Build membuat ulang `data/words.json` (booklet saja), rute halaman dan JSON koleksi di `dist/`. `scripts/catalog.py` dipakai bersama oleh build dan API.
+- Jalankan `npm ci` sebelum build. Edit komponen React di `src/App.tsx` dan `src/Flashcard.tsx`, CSS di `src/style.css`, serta navigasi dan sesi di `src/engine.ts`. Build membuat ulang `data/words.json` (booklet saja), rute halaman dan JSON koleksi di `dist/`. `scripts/catalog.py` dipakai bersama oleh build dan API.
 - Jangan bersihkan `dist/`: build tidak membuat ulang `dist/audio/`. Pratinjau lewat `python -m http.server -d dist` agar audio bisa dimuat.
 
 ## Kosakata dan audio
