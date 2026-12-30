@@ -438,6 +438,9 @@ main {
   --dock: 94px;
   mask-image: linear-gradient(black calc(100% - 24px), transparent);
 }
+.shut #library {
+  padding-inline: max(clamp(16px, 4vw, 52px), 76px);
+}
 #pullRefresh {
   position: absolute;
   z-index: 6;
@@ -578,9 +581,6 @@ main {
 }
 .selection .ico:enabled:active {
   transform: scale(0.92);
-}
-.shut .head {
-  padding-left: 48px;
 }
 .mode:has([data-go="practice"][aria-pressed="true"]) + #resume {
   display: none;
@@ -960,8 +960,8 @@ main {
   color: var(--ground);
 }
 @media (max-width: 1099px), (pointer: coarse) and (max-width: 1400px) {
-  .shut .head {
-    padding-left: 0;
+  .shut #library {
+    padding-inline: clamp(16px, 4vw, 52px);
   }
   .head {
     display: grid;
@@ -1151,14 +1151,6 @@ main {
   z-index: -1;
   background: linear-gradient(var(--ground) calc(100% - 12px), transparent);
   pointer-events: none;
-}
-.shut .bar {
-  padding-left: 44px;
-}
-@media (max-width: 1099px), (pointer: coarse) and (max-width: 1400px) {
-  .shut .bar {
-    padding-left: 0;
-  }
 }
 .bar .mid {
   flex: 1;

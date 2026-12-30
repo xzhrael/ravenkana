@@ -329,9 +329,15 @@ with sync_playwright() as p:
     touch(cdp, "touchEnd")
     drag(cdp, 187, 360, 200)
     touch(cdp, "touchEnd")
-    page.wait_for_timeout(700)
+    last = -1
+    for _ in range(20):
+        page.wait_for_timeout(150)
+        current = page.evaluate("document.getElementById('library').scrollTop")
+        if current == last:
+            break
+        last = current
     assert pull_state()["state"] is None and len(loads) == baseline
-    assert page.evaluate("document.getElementById('library').scrollTop") > 0
+    assert last > 0
     page.evaluate("document.getElementById('library').scrollTop = 0")
     page.wait_for_timeout(150)
     assert pull_state()["scroll"] == 0
@@ -411,5 +417,62 @@ with sync_playwright() as p:
     print("pull to refresh ok")
     page.close()
     ctx.close()
+
+    # Desktop with the sidebar closed: headers align with content and stay clear of the menu button.
+    page = browser.new_page(viewport={"width": 1440, "height": 900})
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(url)
+    page.wait_for_selector("#studyGrid .tile")
+    page.click("#hide")
+    page.wait_for_function("document.getElementById('sidebar').getBoundingClientRect().width <= 1")
+    root = url.rsplit("/index.html", 1)[0]
+    page.goto(root + "/kanji/jft-basic/practice/")
+    page.wait_for_selector("#practiceGrid .tile")
+    for width in (1100, 1366, 1440):
+        page.set_viewport_size({"width": width, "height": 900})
+        page.wait_for_timeout(100)
+        g = page.evaluate("""() => {
+            const r = s => document.querySelector(s).getBoundingClientRect();
+            const wrap = r('#library .wrap'), head = r('#heading'), show = r('#show'), lib = document.getElementById('library');
+            const st = getComputedStyle(document.getElementById('show'));
+            return {wrap: wrap.left, head: head.left, showRight: show.right, showVis: st.visibility,
+                showDisplay: st.display, overflow: lib.scrollWidth > innerWidth};
+        }""")
+        assert abs(g["head"] - g["wrap"]) < 1 and g["showVis"] == "visible", (width, g)
+        assert g["showRight"] + 8 <= g["wrap"] and not g["overflow"], (width, g)
+    page.click('[data-go="study"]')
+    page.wait_for_selector("#studyGrid .tile", state="visible")
+    page.set_viewport_size({"width": 1100, "height": 900})
+    page.wait_for_timeout(100)
+    assert page.evaluate("""() => {
+        const h = document.getElementById('heading').getBoundingClientRect();
+        const w = document.querySelector('#library .wrap').getBoundingClientRect();
+        return Math.abs(h.left - w.left) < 1;
+    }""")
+    page.click('#studyGrid [data-ch="1"]')
+    page.wait_for_selector("#close", state="visible")
+    for width in (1100, 1440):
+        page.set_viewport_size({"width": width, "height": 900})
+        page.wait_for_timeout(180)
+        assert page.evaluate("""() => {
+            const bar = document.querySelector('.bar').getBoundingClientRect();
+            const close = document.getElementById('close').getBoundingClientRect();
+            const vol = document.getElementById('volumeToggle').getBoundingClientRect();
+            return Math.abs(close.left - bar.left) < 1 && Math.abs(bar.right - vol.right) < 1;
+        }""")
+    page.click("#close")
+    page.wait_for_selector("#close", state="hidden")
+    page.set_viewport_size({"width": 375, "height": 667})
+    page.wait_for_timeout(100)
+    assert page.locator("#show").is_hidden()
+    assert page.evaluate("""() => {
+        const lib = document.getElementById('library');
+        return getComputedStyle(lib).paddingLeft === '16px' &&
+            Math.abs(document.querySelector('#library .wrap').getBoundingClientRect().left - 16) < 1;
+    }""")
+    assert not errors, errors
+    print("closed sidebar layout ok")
+    page.close()
     browser.close()
 srv.shutdown()
