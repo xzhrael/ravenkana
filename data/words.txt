@@ -1,0 +1,870 @@
+# kana|kanji|arti|romaji(override)|booklet original (only when corrected)
+@1
+わたし|私|Saya
+あなた||Anda
+あのひと／あのかた|あの人／あの方|Orang itu / beliau|ano hito / ano kata
+～さん||Saudara, Bapak, Ibu (sapaan)
+～ちゃん||Akhiran untuk panggilan anak-anak
+～じん|～人|Orang (bangsa ...)||kanji: ～ひと
+せんせい|先生|Guru, dosen, pengajar
+きょうし|教師|Guru, dosen
+がくせい|学生|Pelajar
+かいしゃいん|会社員|Karyawan perusahaan
+しゃいん|社員|Karyawan perusahaan (dipakai bersama nama perusahaan)
+ぎんこういん|銀行員|Karyawan bank
+いしゃ|医者|Dokter
+けんきゅうしゃ|研究者|Peneliti
+だいがく|大学|Universitas
+びょういん|病院|Rumah sakit
+だれ（どなた）||Siapa
+～さい|～歳|... tahun (umur)
+なんさい（おいくつ）|何歳|Berapa umurnya
+はい||Ya
+いいえ||Tidak, bukan
+@2
+これ||Ini (benda dekat pembicara)
+それ||Itu (benda dekat dengan lawan bicara)
+あれ||Itu (benda jauh dari pembicara dan lawan bicara)
+この～||Ini (dekat pembicara, diikuti kata benda)
+その～||Itu (dekat lawan bicara, diikuti kata benda)
+あの～||Itu (jauh dari keduanya, diikuti kata benda)
+ほん|本|Buku
+じしょ|辞書|Kamus
+ざっし|雑誌|Majalah
+しんぶん|新聞|Koran
+ノート||Buku tulis, buku catatan
+てちょう|手帳|Buku agenda
+めいし|名刺|Kartu nama
+カード||Kartu
+えんぴつ|鉛筆|Pensil
+ボールペン||Pulpen
+シャープペンシル||Pensil isi ulang
+かぎ||Kunci
+とけい|時計|Jam, arloji
+かさ|傘|Payung
+かばん||Tas
+テレビ||TV
+ラジオ||Radio
+カメラ||Kamera
+コンピューター||Komputer
+くるま|車|Mobil
+つくえ|机|Meja
+いす||Kursi
+チョコレート||Cokelat
+コーヒー||Kopi
+おみやげ|お土産|Oleh-oleh
+えいご|英語|Bahasa Inggris
+にほんご|日本語|Bahasa Jepang
+～ご|～語|Bahasa ...
+なん|何|Apa
+そう||Begitu
+@3
+ここ||Sini
+そこ||Situ
+あそこ||Sana
+どこ||Di mana
+こちら||Sini (bentuk sopan dari ここ)
+そちら||Situ (bentuk sopan dari そこ)||bentuk sopan dari そちら
+あちら||Sana (bentuk sopan dari あそこ)||bentuk sopan dari あちら
+どちら||Di mana (bentuk sopan dari どこ)||bentuk sopan dari どちら
+きょうしつ|教室|Ruang kelas
+しょくどう|食堂|Ruang makan, kantin
+じむしょ|事務所|Kantor
+かいぎしつ|会議室|Ruang rapat
+うけつけ|受付|Resepsionis
+ロビー||Lobi
+へや|部屋|Kamar
+トイレ（おてあらい）|お手洗い|Toilet
+かいだん|階段|Tangga
+エレベーター||Lift
+エスカレーター||Eskalator
+じどうはんばいき|自動販売機|Mesin penjual otomatis
+でんわ|電話|Telepon
+くに|国|Negara
+かいしゃ|会社|Perusahaan
+うち|家|Rumah
+くつ|靴|Sepatu
+ネクタイ||Dasi
+うりば|売り場|Tempat jualan
+ちか|地下|Bawah tanah
+@4
+おきます|起きます|Bangun
+ねます|寝ます|Tidur
+はたらきます|働きます|Bekerja
+やすみます|休みます|Libur
+べんきょうします|勉強します|Belajar
+おわります|終わります|Selesai
+デパート||Department store
+ぎんこう|銀行|Bank
+ゆうびんきょく|郵便局|Kantor pos
+としょかん|図書館|Perpustakaan
+びじゅつかん|美術館|Gedung kesenian
+いま|今|Sekarang
+～じ|～時|Jam ...||kanji: 一時
+～ふん|～分|... menit||kanji: 一分
+はん|半|Setengah
+なんじ|何時|Jam berapa
+なんぷん|何分|Berapa menit
+ごぜん|午前|a.m. (sebelum tengah hari)
+ごご|午後|p.m. (setelah tengah hari)
+あさ|朝|Pagi
+ひる|昼|Siang
+ばん（よる）|晩（夜）|Malam
+おととい|一昨日|Kemarin lusa
+きのう|昨日|Kemarin
+きょう|今日|Hari ini
+あした|明日|Besok
+あさって|明後日|Besok lusa
+けさ|今朝|Tadi pagi
+こんばん|今晩|Malam ini
+やすみ|休み|Istirahat
+ひるやすみ|昼休み|Istirahat siang
+しけん|試験|Ujian
+かいぎ|会議|Rapat
+えいが|映画|Film
+まいあさ|毎朝|Setiap pagi
+まいばん|毎晩|Setiap malam
+まいにち|毎日|Setiap hari
+なんようび|何曜日|Hari apa
+～から||Dari ...
+～まで||Sampai ...
+@5
+いきます|行きます|Pergi
+きます|来ます|Datang
+かえります|帰ります|Pulang
+がっこう|学校|Sekolah
+スーパー||Pasar swalayan
+えき|駅|Stasiun
+ひこうき|飛行機|Pesawat
+ふね|船|Kapal laut
+でんしゃ|電車|Kereta listrik
+ちかてつ|地下鉄|Kereta bawah tanah
+しんかんせん|新幹線|Kereta super cepat
+バス||Bis
+タクシー||Taksi
+じてんしゃ|自転車|Sepeda
+あるいて|歩いて|Jalan kaki
+ひと|人|Orang
+ともだち|友達|Teman
+かれ|彼|Dia (laki-laki)
+かのじょ|彼女|Dia (perempuan)
+かぞく|家族|Keluarga
+ひとりで|一人で|Sendiri
+せんしゅう|先週|Minggu kemarin
+こんしゅう|今週|Minggu ini
+らいしゅう|来週|Minggu depan
+せんげつ|先月|Bulan kemarin
+こんげつ|今月|Bulan ini
+らいげつ|来月|Bulan depan
+きょねん|去年|Tahun kemarin
+ことし|今年|Tahun ini
+らいねん|来年|Tahun depan
+なんねん|何年|Tahun berapa
+なんがつ|何月|Bulan berapa
+なんようび|何曜日|Hari apa
+なんにち|何日|Tanggal berapa
+いつ||Kapan
+たんじょうび|誕生日|Ulang tahun
+そうですね||Ya, begitulah|sou desu ne
+どうもありがとうございました||Terima kasih|doumo arigatou gozaimashita
+どういたしまして||Sama-sama|dou itashimashite
+つぎの|次の|Selanjutnya|tsugi no
+きゅうこう|急行|Ekspres
+@6
+たべます|食べます|Makan
+のみます|飲みます|Minum
+すいます|吸います|Mengisap (rokok)
+みます|見ます|Melihat
+ききます|聞きます|Mendengar
+よみます|読みます|Membaca
+かきます|書きます|Menulis
+かいます|買います|Membeli
+とります|撮ります|Mengambil (foto)
+あいます|会います|Bertemu
+ごはん||Nasi
+パン||Roti
+たまご|卵|Telur
+にく|肉|Daging
+さかな|魚|Ikan
+やさい|野菜|Sayur
+くだもの|果物|Buah-buahan
+みず|水|Air
+おちゃ|お茶|Teh||The
+こうちゃ|紅茶|Teh hitam||The hijau
+ぎゅうにゅう|牛乳|Susu sapi
+ジュース||Jus
+ビール||Bir
+おさけ|お酒|Minuman keras Jepang
+たばこ||Rokok
+てがみ|手紙|Surat
+レポート||Laporan
+しゃしん|写真|Foto
+ビデオ||Video
+みせ|店|Toko
+にわ|庭|Halaman
+しゅくだい|宿題|Pekerjaan rumah
+テニス||Tenis
+サッカー||Sepak bola
+おはなみ|お花見|Melihat bunga sakura
+なに|何|Apa
+いっしょに|一緒に|Bersama-sama
+ちょっと||Sebentar
+いつも||Selalu
+わかりました|分かりました|Mengerti
+ときどき|時々|Kadang-kadang
+@7
+きります|切ります|Memotong
+おくります|送ります|Mengirim
+あげます||Memberikan
+もらいます||Menerima, mendapatkan
+かします|貸します|Meminjamkan
+かります|借ります|Meminjam
+おしえます|教えます|Mengajar, memberitahu
+ならいます|習います|Belajar
+かけます［でんわを～］|［電話を～］|Menelepon|kakemasu [denwa o ~]
+て|手|Tangan
+はし||Sumpit
+スプーン||Sendok
+ナイフ||Pisau
+フォーク||Garpu||フオーク
+はさみ||Gunting
+パソコン||Laptop, komputer
+ケータイ||Ponsel
+メール||Email
+ねんがじょう|年賀状|Kartu tahun baru
+パンチ||Pelubang kertas
+ホッチキス||Stapler
+セロテープ||Selotip
+けしゴム|消しゴム|Penghapus karet
+かみ|紙|Kertas
+はな|花|Bunga
+シャツ||Kemeja
+プレゼント||Hadiah
+にもつ|荷物|Barang
+おかね|お金|Uang
+きっぷ|切符|Karcis
+クリスマス||Natal
+ちち|父|Bapak, ayah (sendiri)
+はは|母|Ibu (sendiri)
+おとうさん|お父さん|Bapak orang lain; juga untuk memanggil ayah sendiri
+おかあさん|お母さん|Ibu orang lain; juga untuk memanggil ibu sendiri
+もう||Sudah
+まだ||Belum
+これから||Mulai dari sekarang
+～すてきですね||Bagus ya, indah ya|~ suteki desu ne
+@8
+ハンサム［な］||Tampan, gagah, ganteng
+きれい［な］||Cantik, bersih
+しずか［な］|静か［な］|Sunyi, tenang
+にぎやか［な］||Ramai
+ゆうめい［な］|有名［な］|Terkenal
+しんせつ［な］|親切［な］|Baik hati
+げんき［な］|元気［な］|Sehat
+ひま［な］|暇［な］|Senggang
+べんり［な］|便利［な］|Praktis
+すてき［な］||Bagus
+おおきい|大きい|Besar
+ちいさい|小さい|Kecil
+あたらしい|新しい|Baru
+ふるい|古い|Lama, usang
+いい（よい）||Baik, bagus
+わるい|悪い|Buruk, jelek
+あつい|暑い、熱い|Panas
+さむい|寒い|Dingin (suhu cuaca)
+つめたい|冷たい|Dingin (suhu benda, contoh es)
+むずかしい|難しい|Sulit, susah
+やさしい|易しい|Mudah, gampang
+たかい|高い|Mahal, tinggi
+やすい|安い|Murah
+ひくい|低い|Rendah
+おもしろい||Menarik
+おいしい||Enak
+いそがしい|忙しい|Sibuk
+たのしい|楽しい|Senang
+しろい|白い|Putih
+くろい|黒い|Hitam
+あかい|赤い|Merah
+あおい|青い|Biru
+さくら|桜|Bunga sakura
+やま|山|Gunung
+まち|町|Kota
+たべもの|食べ物|Makanan
+ところ|所|Tempat
+りょう|寮|Asrama
+せいかつ|生活|Kehidupan
+どう||Bagaimana
+どんな||Yang bagaimana
+とても||Sangat
+あまり||Kurang begitu
+@9
+わかります||Mengerti, paham
+あります||Ada, mempunyai
+すき［な］|好き［な］|Suka, gemar
+きらい［な］|嫌い［な］|Benci, tidak suka
+じょうず［な］|上手［な］|Pintar, pandai
+へた［な］|下手［な］|Tidak pandai
+のみもの|飲み物|Minuman
+りょうり|料理|Masakan
+スポーツ||Olahraga
+やきゅう||Baseball
+ダンス||Dansa, menari
+りょこう|旅行|Tamasya, wisata
+おんがく|音楽|Musik
+うた|歌|Lagu
+クラシック||Klasik
+ジャズ||Jazz
+コンサート||Konser
+カラオケ||Karaoke
+かぶき|歌舞伎|Drama tradisional Jepang
+え|絵|Gambar
+じ|字|Huruf
+こまかいおかね|こまかいお金|Uang receh
+じかん|時間|Waktu
+ようじ|用事|Urusan
+やくそく|約束|Janji
+アルバイト||Kerja paruh waktu
+ごしゅじん|ご主人|Suami (orang lain)
+おっと／しゅじん|夫／主人|Suami (sendiri)
+おくさん|奥さん|Istri (orang lain)
+つま／かない|妻／家内|Istri (sendiri)
+こども|子供|Anak
+よく||Dengan baik
+だいたい||Kira-kira
+すこし|少し|Sedikit
+ぜんぜん|全然|Sama sekali (tidak)
+はやく|早く|Cepat
+ざんねんです|残念です|Sayang sekali
+だめですか||Tidak bisa ya?
+またこんどおねがいします||Maaf, lain kali saja|mata kondo onegaishimasu
+どうして||Kenapa
+@10
+あります||Ada (benda mati)
+います||Ada (benda hidup)
+いろいろ［な］||Berbagai macam
+おとこのひと|男の人|Orang laki-laki
+おんなのひと|女の人|Orang perempuan
+おとこのこ|男の子|Anak laki-laki
+おんなのこ|女の子|Anak perempuan
+いぬ|犬|Anjing
+ねこ|猫|Kucing
+パンダ||Panda
+ぞう|象|Gajah||Kebun binatang
+き|木|Pohon
+もの|物|Barang
+でんち|電池|Baterai
+はこ|箱|Kotak
+スイッチ||Sakelar (switch)
+れいぞうこ|冷蔵庫|Kulkas
+テーブル||Meja
+ベッド||Tempat tidur
+たな|棚|Lemari, rak
+ドア||Pintu
+まど|窓|Jendela
+ポスト||Kotak pos
+ビル||Bangunan
+コンビニ||Toko 24 jam
+こうえん|公園|Taman
+きっさてん|喫茶店|Kedai kopi
+のりば|乗り場|Tempat naik, halte
+けん|県|Provinsi (prefektur)
+うえ|上|Atas
+した|下|Bawah
+まえ|前|Depan
+うしろ|後ろ|Belakang
+みぎ|右|Kanan
+ひだり|左|Kiri
+なか|中|Dalam
+そと|外|Luar
+となり|隣|Sebelah
+ちかく|近く|Dekat
+あいだ|間|Antara
+いちばんした|一番下|Paling bawah|ichiban shita
+@11
+います［こどもが～］|います［子供が～］|Ada (mempunyai anak)|imasu [kodomo ga ~]
+います［にほんに～］|います［日本に～］|Ada (berada di Jepang)|imasu [nihon ni ~]
+かかります||Memerlukan waktu
+やすみます|休みます|Libur, istirahat
+ひとつ|１つ|Satu (untuk menghitung barang)
+ふたつ|２つ|Dua
+みっつ|３つ|Tiga||みつ
+よっつ|４つ|Empat||よつ
+いつつ|５つ|Lima
+むっつ|６つ|Enam
+ななつ|７つ|Tujuh
+やっつ|８つ|Delapan
+ここのつ|９つ|Sembilan
+とお|１０|Sepuluh
+いくつ||Berapa
+ひとり|１人|Seorang
+ふたり|２人|Berdua
+～にん|～人|... orang
+～だい|～台|... unit
+～まい|～枚|... lembar
+～かい|～回|... kali
+りんご||Apel
+みかん||Jeruk
+サンドイッチ||Sandwich
+カレー［ライス］||Kare
+アイスクリーム||Es krim
+きって|切手|Perangko
+はがき||Kartu pos
+ふうとう|封筒|Amplop
+りょうしん|両親|Orang tua
+きょうだい|兄弟|Saudara
+あに|兄|Kakak laki-laki
+おにいさん|お兄さん|Kakak laki-laki orang lain
+あね|姉|Kakak perempuan
+おねえさん|お姉さん|Kakak perempuan orang lain
+おとうと|弟|Adik laki-laki
+おとうとさん|弟さん|Adik laki-laki orang lain
+いもうと|妹|Adik perempuan
+いもうとさん|妹さん|Adik perempuan orang lain
+がいこく|外国|Luar negeri
+りゅうがくせい|留学生|Pelajar asing
+みんな|皆|Semua
+ぜんぶで|全部で|Semuanya
+@12
+かんたん［な］|簡単［な］|Mudah
+ちかい|近い|Dekat
+とおい|遠い|Jauh
+はやい|早い、速い|Cepat||kanji: 早い、遠い
+おそい|遅い|Lambat
+おおい|多い|Banyak (orang)
+すくない|少ない|Sedikit (orang)
+あたたかい|暖かい、温かい|Hangat
+すずしい|涼しい|Sejuk
+あまい|甘い|Manis
+からい|辛い|Pedas
+おもい|重い|Berat
+かるい|軽い|Ringan
+いい（コーヒーが～）||Lebih baik kopi|ii (koohii ga ~)
+きせつ|季節|Musim
+はる|春|Musim semi
+なつ|夏|Musim panas
+あき|秋|Musim gugur
+ふゆ|冬|Musim dingin
+てんき|天気|Cuaca
+あめ|雨|Hujan
+ゆき|雪|Salju
+くもり|曇り|Mendung
+ホテル||Hotel
+くうこう|空港|Bandara
+うみ|海|Laut
+せかい|世界|Dunia
+パーティー||Pesta
+まつり|祭り|Festival, perayaan
+ぶたにく|豚肉|Daging babi
+とりにく|鶏肉|Daging ayam
+ぎゅうにく|牛肉|Daging sapi
+いけばな|生け花|Seni merangkai bunga
+もみじ|紅葉|Daun yang berubah warna jadi merah
+どちら||Yang mana
+どちらも||Dua-duanya, yang mana juga
+いちばん||Paling
+ずっと||Jauh lebih
+はじめて||Untuk pertama kali
+ただいま||Saya pulang
+おかえりなさい||Sudah pulang ya
+わあ、すごいひとですね|わあ、すごい人ですね|Wah, banyak orang|waa, sugoi hito desu ne
+つかれました|疲れました|Lelah
+@13
+あそびます|遊びます|Bermain
+およぎます|泳ぎます|Berenang
+むかえます|迎えます|Menjemput
+つかれます|疲れます|Lelah, capek (melelahkan)
+けっこんします|結婚します|Menikah
+かいものします|買い物します|Belanja
+しょくじします|食事します|Makan
+さんぽします|散歩します|Jalan-jalan (di taman)
+たいへん［な］|大変［な］|Berat
+ほしい|欲しい|Ingin
+ひろい|広い|Luas
+せまい|狭い|Sempit
+プール||Kolam renang
+かわ|川|Sungai
+びじゅつ|美術|Seni
+つり|釣り|Pancing (つりをします: memancing)
+スキー||Ski||スキ
+しゅうまつ|週末|Akhir pekan
+おしょうがつ|お正月|Tahun baru
+～ごろ||Kira-kira (waktu)
+なにか|何か|Sesuatu
+どこか||Suatu tempat
+のどがかわきます||Haus (saat menyatakan haus pakai bentuk た)|nodo ga kawakimasu
+おなかがすきます||Lapar (saat menyatakan lapar pakai bentuk た)|onaka ga sukimasu
+そうしましょう||Ya, mari|sou shimashou
+ごちゅうもんは？|ご注文は？|Mau pesan apa?|go-chuumon wa?
+ていしょく|定食|Menu makanan (paket)
+ぎゅうどん|牛どん|Gyudon (nasi daging sapi)
+［しょうしょう］おまちください|［少々］お待ちください|Tunggu sebentar|[shoushou] omachi kudasai
+～でございます||Bentuk halus です|~ de gozaimasu
+べつべつに|別々に|Masing-masing
+はくぶつかん|博物館|Museum
+じんじゃ|神社|Kuil
+モスク||Masjid
+こうえん|公園|Taman
+やおや|八百屋|Penjual sayuran
+こうばん|交番|Pos polisi
+たいしかん|大使館|Kedutaan besar
+にゅうこくかんりきょく|入国管理局|Kantor imigrasi
+どうぶつえん|動物園|Kebun binatang
+@14
+つけます||Menyalakan, memasang, menghidupkan (II)
+けします|消します|Mematikan, memadamkan (I)||けしま
+あけます|開けます|Membuka (II)
+しめます|閉めます|Menutup (II)
+いそぎます|急ぎます|Buru-buru (I)
+まちます|待ちます|Menunggu (I)
+もちます|持ちます|Membawa (I)
+とります|取ります|Mengambil (I)
+てつだいます|手伝います|Membantu (I)
+よびます|呼びます|Memanggil (I)
+はなします|話します|Berbicara (I)
+つかいます|使います|Memakai (I)
+とめます|止めます|Menghentikan, memarkir (II)
+みせます|見せます|Memperlihatkan (II)
+おしえます|教えます|Memberitahukan (II)
+すわります|座ります|Duduk (I)
+たちます|立ちます|Berdiri (I)
+はいります|入ります|Masuk (I)
+でます|出ます|Keluar (II)
+ふります|降ります|Turun (hujan, salju) (I)
+コピーします||Memfotokopi (III)
+でんき|電気|Listrik
+エアコン||AC
+パスポート||Paspor
+なまえ|名前|Nama
+じゅうしょ|住所|Alamat
+ちず|地図|Peta
+しお|塩|Garam
+さとう|砂糖|Gula
+もんだい|問題|Masalah, soal
+こたえ|答え|Jawab
+よみかた|読み方|Cara baca
+まっすぐ||Lurus (jalan)
+ゆっくり||Perlahan
+すぐ||Segera
+また||Lagi
+あとで|後で|Nanti
+もうすこし|もう少し|Sedikit lagi|mou sukoshi
+これでおねがいします|これでお願いします|Minta dengan ini|kore de onegaishimasu
+おつり|お釣り|Uang kembalian
+@15
+おきます||Meletakkan, menaruh (I)
+つくります|作ります|Membuat, membangun (I)
+うります|売ります|Menjual (I)
+しります|知ります|Mengetahui, mengenal (I)
+すみます||Tinggal (I)
+けんきゅうします|研究します|Meneliti (III)
+しりょう|資料|Data, dokumen
+カタログ||Katalog
+じこくひょう|時刻表|Jadwal
+ふく|服|Baju
+せいひん|製品|Produk
+ソフト||Perangkat lunak
+でんしじしょ|電子辞書|Kamus elektronik
+けいざい|経済|Ekonomi
+しやくしょ|市役所|Kantor wali kota||しゃくしょ
+こうこう|高校|SMA
+はいしゃ|歯医者|Dokter gigi
+どくしん|独身|Bujangan
+すみません||Maaf
+みなさん|皆さん|Semuanya, Bapak-Ibu sekalian
+おもいだします|思い出します|Teringat
+いらっしゃいます||Bentuk hormat dari います
+@16
+のります|乗ります|Naik (I)
+おります|降ります|Turun (II)
+のりかえます|乗り換えます|Ganti kendaraan (II)
+あびます|浴びます|Mandi (II)
+いれます|入れます|Memasukkan (II)
+だします|出します|Mengeluarkan, mengirim, menyerahkan (I)
+おろします|下ろします|Mengambil uang, mengeluarkan (I)||kanji: 下おろします
+はいります|入ります|Masuk (I)
+でます|出ます|Keluar (II)
+おします|押します|Menekan tombol (I)
+のみます|飲みます|Minum (I)
+はじめます|始めます|Mulai (II)||kanji: 初めましす
+けんがくします|見学します|Mengunjungi (III)
+でんわします|電話します|Menelepon (III)
+わかい|若い|Muda
+ながい|長い|Panjang
+みじかい|短い|Pendek
+くらい|暗い|Gelap
+あかるい|明るい|Terang
+からだ|体|Badan
+あたま|頭|Kepala
+かみ|髪|Rambut
+かお|顔|Wajah
+め|目|Mata
+みみ|耳|Telinga
+はな|鼻|Hidung
+くち|口|Mulut
+は|歯|Gigi
+おなか||Perut
+あし|足|Kaki
+せ|背|Punggung
+みどり|緑|Hijau
+どうやって||Dengan cara bagaimana
+どの～||Yang mana
+どれ||Mana
+すごいですね||Hebat ya|sugoi desu ne
+いいえ、まだまだです||Tidak, belum memuaskan|iie, mada mada desu
+おひきだしですか|お引き出しですか|Mau menarik uang?|ohikidashi desu ka
+まず||Pertama-tama
+つぎに|次に|Selanjutnya
+きんがく|金額|Jumlah uang
+かくにん|確認|Memastikan
+じんじゃ|神社|Kuil Shinto
+～ばん|～番|Nomor ...||Nomor Satu
+シャワー||Shower
+ゆきまつり|雪祭り|Festival salju
+あんしょうばんごう|暗証番号|Nomor PIN
+キャッシュカード||Kartu ATM||ATM
+@17
+おぼえます|覚えます|Mengingat (II)
+わすれます|忘れます|Lupa (II)
+なくします||Menghilangkan (I)
+はらいます|払います|Membayar (I)
+かえします|返します|Mengembalikan (I)
+でかけます|出かけます|Pergi keluar (II)
+ぬぎます||Melepas (baju, sepatu, dll.) (I)
+もっていきます|持って行きます|Membawa pergi (I)
+もってきます|持って来ます|Membawa datang (III)
+しんぱいします|心配します|Khawatir
+ざんぎょうします|残業します|Lembur (kerja)
+しゅっちょうします|出張します|Dinas
+たいせつ［な］|大切な|Penting
+だいじょうぶ［な］|大丈夫な|Tidak apa-apa, tidak masalah
+あぶない|危ない|Bahaya
+きんえん|禁煙|Dilarang merokok
+［けんこう］ほけんしょう|［健康］保険証|Kartu asuransi [kesehatan]
+ねつ|熱|Demam
+びょうき|病気|Sakit
+くすり|薬|Obat
+［お］ふろ||Mandi, kamar mandi
+うわぎ|上着|Baju luar, jaket
+したぎ|下着|Pakaian dalam
+～までに||Sampai dengan (batas waktu)
+ですから||Oleh karena itu
+どうしましたか||Kenapa? Ada masalah?|dou shimashita ka
+のど||Kerongkongan
+［～が］いたいです|［～が］痛いです|... sakit|[~ ga] itai desu
+かぜ|風邪|Flu, masuk angin||風 = Angin
+それから||Kemudian
+おだいじに||Semoga lekas sembuh|odaiji ni
+@18
+できます||Dapat, bisa, mampu (II)
+あらいます|洗います|Mencuci (I)
+ひきます|弾きます|Memainkan alat musik senar atau piano (I)
+うたいます|歌います|Menyanyi (I)
+あつめます|集めます|Mengumpulkan (II)
+すてます|捨てます|Membuang (II)
+かえます|換えます|Mengganti, menukar (II)
+うんてんします|運転します|Menyetir (III)
+よやくします|予約します|Memesan (III)
+ピアノ||Piano
+メートル||Meter
+げんきん|現金|Uang tunai
+しゅみ|趣味|Hobi
+にっき|日記|Catatan harian
+おいのり|お祈り|Berdoa
+かちょう|課長|Kepala seksi
+ぶちょう|部長|Kepala bagian
+しゃちょう|社長|Direktur utama
+どうぶつ|動物|Binatang
+うま|馬|Kuda
+インターネット||Internet
+とくに|特に|Terutama||Utama
+へえ||Masa? (saat kagum atau terkejut)
+それはおもしろいですね|それは面白いですね|Itu menarik ya|sore wa omoshiroi desu ne
+なかなか||Tidak mudah (diikuti bentuk negatif)
+ほんとうですか|本当ですか|Benarkah?|hontou desu ka
+ぜひ||Benar-benar, mesti
+ふるさと|故郷|Kampung halaman||ふるさとう (古佐藤)
+@19
+のぼります|登ります|Mendaki, memanjat (I)
+とまります［ホテル］|泊まります|Menginap [di hotel] (I)|tomarimasu [hoteru]
+そうじします|掃除します|Membersihkan ruangan (III)
+せんたくします|洗濯します|Mencuci pakaian (III)
+れんしゅうします|練習します|Latihan (III)
+なります||Menjadi (I)
+ねむい|眠い|Mengantuk
+つよい|強い|Kuat
+よわい|弱い|Lemah
+ちょうしがいい|調子がいい|Dalam keadaan baik|choushi ga ii
+ちょうしがわるい|調子が悪い|Dalam kondisi buruk|choushi ga warui
+ちょうし|調子|Kondisi
+ゴルフ||Golf
+すもう|相撲|Gulat sumo
+パチンコ||Permainan pinball / pachinko
+おちゃ|お茶|Teh (sopan)
+ひ|日|Hari, tanggal
+いちど||Sekali
+いちども||Sekali pun (tidak pernah, negatif)
+だんだん||Bertahap, semakin
+もうすぐ||Segera, hampir
+おかげさまで||Terima kasih (berkat Anda)
+かんぱい|乾杯|Bersulang
+じつは|実は|Sebenarnya|jitsu wa
+ダイエット||Diet
+なんかいも|何回も|Berkali-kali
+しかし||Tapi, melainkan
+むり［な］|無理［な］|Mustahil, tidak mungkin
+からだにいい|体にいい|Baik untuk kesehatan|karada ni ii
+ケーキ||Kue
+@20
+いります［ビザが～］|要る|Butuh, memerlukan [visa] (I)|irimasu [biza ga ~]
+しらべます|調べる|Memeriksa, menyelidiki (II)
+なおします|直す|Memperbaiki
+しゅうりします|修理する|Perbaikan, servis
+でんわします|電話する|Menelepon
+ぼく|僕|Saya (informal dari わたし, laki-laki)
+きみ|君|Anda (informal dari あなた, laki-laki)
+～くん|～君|Mr. (informal dari ～さん, laki-laki)
+うん||Ya (informal dari はい)
+ううん||Tidak (informal dari いいえ)||tidak ada
+サラリーマン||Pekerja kantoran (salaryman)
+ことば|言葉|Kosakata
+ぶっか|物価|Harga komoditas
+きもの|着物|Kimono (pakaian tradisional Jepang)
+ビザ||Visa||kanji: ビサ
+はじめ|初め|Awal mula
+おわり|終わり|Tamat
+こっち||Sini (informal dari こちら)
+そっち||Situ (informal dari そちら)
+あっち||Sana (informal dari あちら)
+どっち||Yang mana, antara dua hal (informal dari どちら)
+あのあいだ|あの間|Ketika itu, saat itu|ano aida
+みんなで|皆で|Bersama
+～けど||..., tapi (informal dari が)
+くにへかえるの？|国へ帰るの？|Apakah Anda akan kembali ke negara Anda?|kuni e kaeru no?
+どうするの？||Apa yang akan kamu lakukan?|dou suru no?
+どうしようかな||Apa yang harus saya lakukan?|dou shiyou ka na
+よかったら||Jika berkenan
+いろいろ|色々|Berbagai
+@21
+おもいます|思う|Berpikir, saya kira (I)
+いいます|言う|Mengatakan, mengucapkan (I)
+たります|足りる|Cukup (II)||kanji: 足る
+かちます|勝つ|Menang (I)
+まけます|負ける|Kalah (II)
+あります|ある|Ada
+やくにたちます|役に立ちます|Berguna, bermanfaat (I)|yaku ni tachimasu
+むだ［な］|無駄な|Percuma
+ふべん［な］|不便［な］|Tidak praktis
+おなじ|同じ|Sama
+すごい|凄い|Hebat (ekspresi heran atau kagum)
+しゅしょう|首相|Perdana Menteri
+だいとうりょう|大統領|Presiden
+せいじ|政治|Politik
+ニュース||Berita
+スピーチ||Pidato (～をします: berpidato)
+しあい|試合|Pertandingan
+アルバイト||Kerja sampingan, paruh waktu
+いけん|意見|Pendapat
+［お］はなし|［お］話|Bicara, cerita
+ユーモア||Kelucuan
+むだ|無駄|Sia-sia, mubazir
+デザイン||Rancangan, desain
+こうつう|交通|Transportasi, lalu lintas
+ラッシュ||Jam sibuk
+さいきん|最近|Baru-baru ini, belakangan ini
+たぶん|多分|Mungkin
+きっと||Pasti
+ほんとうに|本当に|Benar-benar, sungguh||Betulkah
+そんなに||Tidak begitu (dipakai dengan negatif)
+～について||Tentang ~, mengenai ~
+しかたがありません||Apa boleh buat, tidak ada pilihan|shikata ga arimasen
+しばらくですね|暫くですね|Lama tidak berjumpa|shibaraku desu ne|Sejenak, beberapa saat
+～でものみませんか|～でも飲みませんか|Bagaimana kalau minum ~ atau sesuatu?|~ demo nomimasen ka
+みないと．．．|見ないと．．．|Aku harus menontonnya|minai to...
+もちろん|勿論|Tentu saja
+@22
+きます［シャツを～］|着ます|Mengenakan [kemeja, dll.] (II)|kimasu [shatsu o ~]
+はきます［くつを～］||Memakai [sepatu, celana, dll.] (I)|hakimasu [kutsu o ~]
+かぶります［ぼうしを～］||Mengenakan [topi, dll.] (I)|kaburimasu [boushi o ~]|がぶります
+かけます［めがねを～］||Memakai [kacamata] (II)|kakemasu [megane o ~]
+うまれます|生まれます|Dilahirkan (II)
+コート||Mantel
+スーツ||Setelan jas||Sesuai, cocok
+セーター||Sweter
+ぼうし|帽子|Topi
+めがね|眼鏡|Kacamata
+よく||Sering
+おめでとうございます||Selamat (ulang tahun, pernikahan, Tahun Baru, dll.)|omedetou gozaimasu
+こちら||Ini (bentuk sopan, setara これ)
+やちん|家賃|Uang sewa rumah
+うーん||Hmmm...
+ダイニングキッチン||Dapur dengan area makan||ダイニングキチン
+わしつ|和室|Kamar bergaya Jepang
+おしいれ|押し入れ|Lemari gaya Jepang
+ふとん|布団|Futon (kasur dan selimut Jepang)||Selimut
+アパート||Apartemen
+@23
+ききます［せんせいに～］|聞きます|Bertanya kepada [guru] (I)|kikimasu [sensei ni ~]
+まわします|回します|Memutar (I)
+ひきます|引きます|Menarik (I)
+かえます|変えます|Mengubah, mengganti (II)
+さわります|触ります|Menyentuh (I)
+でます|出ます|Keluar (II)
+うごきます|動きます|Bergerak, bekerja (I)
+あるきます|歩きます|Berjalan kaki (I)
+わたります［はしを～］|渡ります|Menyeberangi [jembatan] (I)|watarimasu [hashi o ~]
+きをつけます［くるまに～］|気をつけます|Hati-hati [awas mobil], perhatikan (II)|ki o tsukemasu [kuruma ni ~]
+ひっこしします|引っ越しします|Pindah rumah (III)
+でんきや|電気屋|Toko elektronik
+～や|～屋|Toko ~
+サイズ||Ukuran
+おと|音|Suara
+きかい|機械|Mesin
+つまみ||Kenop, pegangan
+こしょう|故障|Kerusakan (～します: menjadi rusak)||~します: merusak
+みち|道|Jalan
+こうさてん|交差点|Perempatan
+しんごう|信号|Lampu lalu lintas
+かど|角|Sudut
+はし|橋|Jembatan
+ちゅうしゃじょう|駐車場|Tempat parkir mobil
+～め|～目|Ke- (menunjukkan urutan)
+［お］しょうがつ|［お］正月|Hari Tahun Baru
+ごちそうさま［でした］||Terima kasih atas jamuannya (setelah makan)|gochisousama [deshita]
+たてもの|建物|Bangunan
+がいこくじんとうろくしょう|外国人登録証|Kartu pendaftaran orang asing
+@24
+くれます||Memberikan, melakukan untuk saya (II)
+つれていきます|連れて行きます|Pergi bersama seseorang (I)
+つれてきます|連れて来ます|Datang bersama seseorang (III)
+おくります|送ります|Mengantar, mengirim (I)
+しょうかいします|紹介します|Memperkenalkan (III)
+あんないします|案内します|Menunjukkan sekitar atau jalan (III)
+せつめいします|説明します|Menjelaskan (III)
+いれます||Memasukkan (II)
+おじいさん／おじいちゃん||Kakek, orang tua
+おばあさん／おばあちゃん||Nenek, wanita tua
+じゅんび|準備|Persiapan (～します: mempersiapkan)
+いみ|意味|Arti, maksud
+［お］かし|［お］菓子|Kue, makanan ringan
+ぜんぶ|全部|Semua
+じぶんで|自分で|Sendiri, dengan diri sendiri
+ほかに||Selain, yang lain
+ワゴンしゃ|ワゴン車|Mobil wagon
+［お］べんとう|［お］弁当|Bekal makan siang
+@25
+かんがえます|考えます|Berpikir, mempertimbangkan (II)
+つきます［えきに～］|着きます|Tiba [di stasiun] (I)|tsukimasu [eki ni ~]
+りゅうがくします|留学します|Belajar di luar negeri (III)
+とります［としを～］|取ります|Bertambah [usia], menjadi tua (I)|torimasu [toshi o ~]|Mengambil (menjadi tua)
+いなか|田舎|Pedesaan, kampung halaman
+たいしかん|大使館|Kedutaan
+グループ||Kelompok, grup
+チャンス||Kesempatan
+おく|億|Seratus juta
+もし［～たら］||Jika ~|moshi [~ tara]
+いくら［～でも］||Berapa pun ~, bahkan jika ~|ikura [~ demo]
+てんきん|転勤|Pindah tugas (～します: ditransfer ke kantor lain)
+こと||Hal (～のこと: hal tentang ~)
+いっぱいのみましょう|一杯飲みましょう|Mari kita minum bersama|ippai nomimashou
+［いろいろ］おせわになりました|［いろいろ］お世話になりました|Terima kasih atas segala bantuannya; maaf sudah merepotkan|[iroiro] osewa ni narimashita
+がんばります|頑張ります|Semangat, berjuang (I)
+どうぞおげんきで|どうぞお元気で|Semoga sehat selalu (perpisahan lama)|douzo ogenki de|Semoga berhasil

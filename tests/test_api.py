@@ -1,0 +1,40 @@
+import json
+import unittest
+
+from fastapi.testclient import TestClient
+
+from backend.main import app
+from scripts.catalog import DIST, ROUTES
+
+
+class CatalogTest(unittest.TestCase):
+    def setUp(self):
+        self.client = TestClient(app)
+        self.addCleanup(self.client.close)
+
+    def test_static_and_live_collections_match(self):
+        for name, count in {"mnn1": 1101, "mnn2": 1056, "jft": 613, "kanji": 752}.items():
+            with self.subTest(name=name):
+                path = f"api/v1/collections/{name}.json"
+                response = self.client.get("/" + path)
+                self.assertEqual(response.status_code, 200)
+                groups = response.json()
+                self.assertEqual(groups, json.loads((DIST / path).read_text(encoding="utf-8")))
+                self.assertEqual(sum(len(group["words"]) for group in groups.values()), count)
+                for group in groups.values():
+                    for kana, _, romaji, meaning in group["words"]:
+                        self.assertRegex(kana, "[ぁ-ヺ]")
+                        self.assertTrue(romaji and meaning)
+                for mode in ("study", "practice"):
+                    page = self.client.get(f"/{ROUTES[name]}/{mode}/")
+                    self.assertEqual(page.status_code, 200)
+                    self.assertIn("Ravenkana", page.text)
+
+    def test_chapter_lookup(self):
+        url = "/api/v1/collections/mnn2/chapters/"
+        response = self.client.get(url + "26")
+        self.assertEqual(response.json()["words"][0][0], "みます")
+        self.assertEqual(self.client.get(url + "1").status_code, 404)
+        self.assertEqual(self.client.get(url + "other").status_code, 422)
+        self.assertEqual(self.client.get("/api/v1/collections/other.json").status_code, 404)
+        self.assertEqual(self.client.get("/data/words.txt").status_code, 404)

@@ -1,0 +1,790 @@
+@1
+さかな|魚|ikan
+にく|肉|daging
+たまご|卵|telur
+みず|水|air
+たべます|食べます|makan
+のみます|飲みます|minum
+おおきい|大きい|besar
+ちいさい|小さい|kecil
+あたらしい|新しい|baru
+ふるい|古い|lama, usang
+～じ|～時|jam ~
+～ふん、ぷん、ぶん|～分|menit (fun, pun); bagian (bun)
+～はん|～半|setengah
+げつようび|月曜日|Senin
+かようび|火曜日|Selasa
+すいようび|水曜日|Rabu
+もくようび|木曜日|Kamis
+きんようび|金曜日|Jumat
+どようび|土曜日|Sabtu
+にちようび|日曜日|Minggu
+@2
+いいます|言います|berkata
+はなします|話します|berbicara
+よみます|読みます|membaca
+みます|見ます|melihat
+ききます|聞きます|mendengarkan
+かきます|書きます|menulis
+いち|一|satu
+に|二|dua
+さん|三|tiga
+よん、し|四|empat
+ご|五|lima
+ろく|六|enam
+なな、しち|七|tujuh
+はち|八|delapan
+きゅう|九|sembilan
+じゅう|十|sepuluh
+～ねん|～年|~ tahun
+～がつ|～月|~ bulan
+～にち|～日|tanggal ~
+ひがし|東|timur
+@3
+にし|西|barat
+みなみ|南|selatan
+きた|北|utara
+～ぐち|～口|pintu, jalan masuk ~
+ひがしぐち|東口|pintu timur
+にしぐち|西口|pintu barat
+みなみぐち|南口|pintu selatan
+きたぐち|北口|pintu utara
+かいます|買います|membeli
+かいもの|買い物|belanja
+おかね|お金|uang
+～えん|～円|~ yen
+ひゃく|百|100
+せん|千|1000
+まん|万|10000
+ひゃくえん|百円|100 yen
+せんえん|千円|1000 yen
+いちまんえん|一万円|10000 yen
+いきます|行きます|pergi
+きます|来ます|datang
+@4
+あいます|会います|bertemu
+やすみます|休みます|libur, beristirahat
+にほん|日本|Jepang
+とうきょう|東京|Tokyo
+わたし|私|saya
+ちち|父|ayah
+はは|母|ibu
+こども|子供|anak
+おとこ|男|laki-laki
+おんな|女|perempuan
+ひと|人|orang
+おとうさん|お父さん|ayah (orang lain)
+おかあさん|お母さん|ibu (orang lain)
+なんにん|何人|berapa orang?
+くに|国|negara
+がいこく|外国|luar negeri
+～ご|～語|bahasa ~
+にほんご|日本語|bahasa Jepang
+えいご|英語|bahasa Inggris
+ちゅうごくご|中国語|bahasa Mandarin
+@5
+～じん／～にん|～人|orang dari ~ (jin), jumlah orang (nin)
+にほんじん|日本人|orang jepang
+すき|好き|suka
+ほん|本|buku
+どくしょ|読書|membaca buku
+なに|何|apa?
+はる|春|musim semi
+なつ|夏|musim panas
+あき|秋|musim gugur
+ふゆ|冬|musim dingin
+いま|今|sekarang
+はな|花|bunga
+うみ|海|laut
+やま|山|gunung
+かわ|川|sungai
+きょう|今日|hari ini
+てんき|天気|cuaca
+はれ|晴れ|cerah
+あめ|雨|hujan
+ゆき|雪|salju
+@6
+くも|雲|awan
+かぜ|風|angin
+そら|空|langit
+まち|町|kota
+みせ|店|toko
+にんき|人気|popularitas, ketenaran
+おおい|多い|banyak
+すくない|少ない|sedikit
+たかい|高い|tinggi, mahal
+やすい|安い|murah
+ひろい|広い|luas
+みち|道|jalan
+とおり|通り|jalan
+みぎ|右|kanan
+ひだり|左|kiri
+ひとつ|一つ|satu buah
+ふたつ|二つ|dua buah
+あかい|赤い|merah
+あおい|青い|biru
+くろい|黒い|hitam
+@7
+しろい|白い|putih
+じかん|時間|waktu
+ばしょ|場所|tempat
+えき|駅|stasiun
+ひ|日|matahari, hari
+でかけます|出かけます|pergi keluar
+まちます|待ちます|menunggu
+とまります|止まります|berhenti
+しょくじ|食事|makan, santapan
+しごと|仕事|pekerjaan
+まえ|前|sebelum, depan
+あと|後|setelah
+あさ|朝|pagi
+ひる|昼|siang
+よる|夜|malam
+のります|乗ります|naik
+がっこう|学校|sekolah
+しょうがっこう|小学校|SD
+ちゅうがっこう|中学校|SMP
+こうこう|高校|SMA
+@8
+だいがく|大学|universitas
+せんせい|先生|guru
+がくせい|学生|pelajar, mahasiswa
+～ねんせい|～年生|kelas ~
+べんきょう|勉強|belajar
+ぶんか|文化|kebudayaan
+おんがく|音楽|musik
+りょこう|旅行|wisata
+りゅうがく|留学|belajar di luar negeri
+ともだち|友達|teman
+たのしい|楽しい|gembira
+しゅう|週|pekan
+～かい|～回|~ kali
+たべもの|食べ物|makanan
+のみもの|飲物|minuman
+おちゃ|お茶|teh
+おさけ|お酒|sake
+つくります|作ります|membuat
+もっていきます|持っていきます|membawa pergi
+おねがいします|お願いします|tolong
+@9
+りょうり|料理|masakan
+あじ|味|rasa
+いろ|色|warna
+やさい|野菜|sayuran
+すこし|少し|sedikit
+なか|中|dalam
+はいっています|入っています|ada di dalam
+かいしゃ|会社|perusahaan
+ほんしゃ|本社|kantor pusat
+ししゃ|支社|kantor cabang
+しゅっちょう|出張|perjalanan dinas
+くうこう|空港|bandara
+しゅっぱつ|出発|keberangkatan
+とうちゃく|到着|kedatangan
+ごぜん|午前|sebelum tengah hari (AM)
+ごご|午後|setelah tengah hari (PM)
+じぶん|自分|sendiri
+でんわ|電話|telepon
+でんき|電気|listrik
+でんしゃ|電車|kereta
+@10
+くるま|車|mobil
+おくります|送ります|mengirim
+つかいます|使います|menggunakan
+かります|借ります|meminjam
+からだ|体|badan
+あたま|頭|kepala
+め|目|mata
+くち|口|mulut
+みみ|耳|telinga
+て|手|tangan
+あし|足|kaki
+うえ|上|atas
+した|下|bawah
+まい～|毎～|setiap ~
+まいあさ|毎朝|setiap pagi
+まいにち|毎日|setiap hari
+しゅうまつ|週末|akhir pekan
+げんき|元気|sehat
+そと|外|luar
+おきます|起きます|bangun tidur
+@11
+あるきます|歩きます|berjalan
+はしります|走ります|berlari
+およぎます|泳ぎます|berenang
+おいわい|お祝い|perayaan
+たんじょうび|誕生日|ulang tahun
+けっこん|結婚|pernikahan
+え|絵|gambar, lukisan
+しゃしん|写真|foto
+とけい|時計|jam
+きます|着ます|memakai pakaian
+せん～|先～|~ yang lalu
+せんしゅう|先週|minggu lalu
+こんげつ|今月|bulan ini
+らいねん|来年|tahun depan
+ことし|今年|tahun ini
+きょねん|去年|tahun lalu
+いえ|家|rumah
+おもいます|思います|berpikir, mengira
+じこしょうかい|自己紹介|perkenalan
+なまえ|名前|nama
+@12
+いみ|意味|arti
+ほんや|本屋|toko buku
+ちかく|近く|dekat
+すみます|住みます|tinggal
+はたらきます|働きます|bekerja
+～ばんめ|～番目|urutan yang ~
+あに|兄|kakak laki-laki (sendiri)
+おにいさん|お兄さん|kakak laki-laki (orang lain)
+あね|姉|kakak perempuan (sendiri)
+おねえさん|お姉さん|kakak perempuan (orang lain)
+おとうと|弟|adik laki-laki (sendiri)
+いもうと|妹|adik perempuan (sendiri)
+かぞく|家族|keluarga
+ながい|長い|panjang
+みじかい|短い|pendek
+ひくい|低い|rendah
+じょうず|上手|pandai
+うた|歌|lagu
+うたいます|歌います|menyanyi
+きゃく|客|tamu
+@13
+ちゅうもん|注文|pesanan
+ようしょく|洋食|makanan barat
+わしょく|和食|masakan Jepang
+ぎゅうにく|牛肉|daging sapi
+ちほう|地方|daerah, wilayah
+ゆうめい|有名|terkenal
+なま|生|mentah
+つめたい|冷たい|dingin (benda)
+ごはん|ご飯|nasi
+しお|塩|garam
+ぜんぶ|全部|semua
+～かた|～方|cara~
+たべかた|食べ方|cara makan
+あつい|熱い|panas (benda)
+にがて|苦手|kurang mahir, kurang suka
+いれます|入れます|memasukkan
+き|木|pohon
+もり|森|hutan
+しま|島|pulau
+しぜん|自然|alam
+@14
+ふね|船|kapal
+あつい|暑い|panas (cuaca)
+かえります|帰ります|pulang
+よやくします|予約します|memesan
+うんてんします|運転します|menyetir
+～ちゅう／～じゅう|～中|sedang ~, sepanjang ~
+りょこうちゅう|旅行中|sedang wisata
+かんこうち|観光地|tempat wisata
+じょせい|女性|wanita
+だんせい|男性|pria
+どうぶつ|動物|hewan
+くうき|空気|udara
+りょうきん|料金|biaya / tarif
+むりょう|無料|gratis
+あかるい|明るい|terang
+べんり|便利|praktis
+いちねんじゅう|一年中|sepanjang tahun
+うけつけ|受付|penerima tamu
+ひろば|広場|lapangan
+もんだい|問題|soal, masalah
+@15
+おなじ|同じ|sama
+あつまります|集まります|berkumpul
+はじまります|始まります|mulai
+おわります|終わります|selesai
+ちゅうしします|中止します|membatalkan, menghentikan
+おしえます|教えます|memberitahu
+まつり|祭り|perayaan
+にほんまつり|日本祭り|festival Jepang
+かいじょう|会場|ruang pertemuan
+にゅうじょうりょう|入場料|tarif masuk
+さんかしゃ|参加者|peserta
+いそぎます|急ぎます|buru-buru
+きめます|決めます|memutuskan
+しります|知ります|kenal, tahu
+しょうがつ|正月|tahun baru
+ねんまつ|年末|akhir tahun
+ねんし|年始|awal tahun
+おや|親|orang tua
+いそがしい|忙しい|sibuk
+とくべつ|特別|istimewa, khusus
+@16
+きこく|帰国|pulang ke negara asal
+よろこびます|喜びます|merasa senang/gembira
+しあわせ|幸せ|bahagia
+せいちょう|成長|pertumbuhan, perkembangan
+ながいき|長生き|umur panjang, hidup lama
+ねがいごと|願い事|harapan, permohonan
+ごうかく|合格|lulus
+しけん|試験|ujian
+おとな|大人|orang Dewasa
+～しき（せいじんしき）|～式（成人式）|upacara ~ (upacara kedewasaan)
+～し（さいたまし）|～市（さいたま市）|kota ~ (Kota Saitama)
+しょうひん|商品|barang dagangan
+でんきせいひん|電気製品|peralatan listrik
+でんしレンジ|電子レンジ|oven microwave
+～き（そうじき）|～機（そうじ機）|mesin ~ (penyedot debu)
+てんいん|店員|penjaga toko
+ちょうし|調子|keadaan, kondisi
+わるい|悪い|jelek
+うごきます|動きます|bergerak
+かんがえます|考えます|berpikir
+@17
+おと|音|suara
+でます|出ます|keluar
+きのう|機能|fungsi
+しょうエネ|省エネ|penghematan energi
+にほんせい|日本製|buatan Jepang
+おもい|重い|berat
+かるい|軽い|ringan
+しずか|静か|tenang
+はやく|早く|cepat
+ほう（こっちのほう）|方（こっちの方）|arah, sisi (sebelah sini)
+あらいます|洗います|mencuci
+まんぞくします|満足します|puas, merasa puas
+きょうと|京都|Kyoto
+じんじゃ|神社|kuil Shinto
+おてら|お寺|kuil Buddha
+ぶっきょう|仏教|agama Buddha
+れきし|歴史|sejarah
+せかい|世界|dunia
+ちゅうしん|中心|pusat
+～せいき（はっせいき）|～世紀（８世紀）|abad ~ (abad ke-8)
+@18
+～てき|～的|bersifat ~
+にほんてき|日本的|khas Jepang
+れきしてき|歴史的|bersejarah
+いんしょく|飲食|makan minum
+きんし|禁止|larangan
+せつめい|説明|penjelasan
+どうぐ|道具|peralatan
+はくぶつかん|博物館|museum
+ひつよう|必要|keperluan, kebutuhan
+～かい（にかい）|～階（２階）|lantai ~ (lantai dua)
+あぶら|油|minyak, oli
+かみ|紙|kertas
+おんど|温度|suhu, derajat
+かつどう|活動|kegiatan, aktivitas
+かいぎしつ|会議室|ruang rapat
+さむい|寒い|dingin (suhu)
+だします|出します|mengeluarkan, mengirim (surat)
+～ど（にじゅうはちど）|～度（２８度）|~ derajat (28 derajat)
+～てん（ひゃくてん）|～点（１００点）|~ poin (100 poin)
+ふく|服|baju, pakaian
+@19
+じてんしゃ|自転車|sepeda
+じどうしゃ|自動車|mobil
+うります|売ります|menjual
+かします|貸します|meminjamkan
+かえします|返します|mengembalikan
+かわります|変わります|berubah
+～よう|～用|untuk ~
+こどもよう|子供用|untuk anak-anak
+じんせい|人生|kehidupan
+かしゅ|歌手|penyanyi
+せんしゅ|選手|atlet, pemain
+がか|画家|pelukis
+さっか|作家|pengarang
+にゅうがく|入学|masuk sekolah
+そつぎょう|卒業|lulus
+びょうき|病気|sakit
+わかい|若い|muda
+うまれます|生まれます|lahir
+おもいで|思い出|kenang-kenangan, kenangan
+せいかつ|生活|kehidupan
+@20
+えいが|映画|film
+おっと|夫|suami (sendiri)
+つま|妻|istri (sendiri)
+りょうしん|両親|orang tua
+ふべん|不便|tidak praktis
+えらびます|選びます|memilih
+ねます|寝ます|tidur
+サッカーじょう|サッカー場|lapangan sepak bola
+しあい|試合|pertandingan
+にちようび|日曜日|Minggu
+つよい|強い|kuat
+よわい|弱い|lemah
+かちます|勝ちます|menang
+まけます|負けます|kalah
+～たい～（にたいいち）|～対～（２対１）|~ lawan ~ (2 lawan 1)
+にわ|庭|halaman
+こうえん|公園|taman
+びょういん|病院|rumah sakit
+こうつう|交通|lalu lintas
+つうきん|通勤|perjalanan ke kantor
+@21
+あんぜん|安全|keselamatan
+あぶない|危ない|bahaya
+とおい|遠い|jauh
+つとめます|努めます|berusaha, berupaya
+～いじょう（にじかんいじょう）|～以上（２時間以上）|~ atau lebih (minimal 2 jam)
+～いか（ろくまんえんいか）|～以下（６万円以下）|~ atau kurang (maksimal 60.000 yen)
+かいがい|海外|luar negeri
+しょくせいかつ|食生活|pola makan
+けんこう|健康|kesehatan
+かていりょうり|家庭料理|masakan rumah tangga
+ざいりょう|材料|bahan
+りょう|量|jumlah, kuantitas, banyaknya
+こめ|米|beras
+～しょく|～食|~ kali makan
+ちょうしょく|朝食|makan pagi
+ちゅうしょく|昼食|makan siang
+ゆうしょく|夕食|makan malam
+がいしょく|外食|makan di luar
+ていしょく|定食|makanan dengan menu tetap
+じゅうしょ|住所|alamat
+@22
+ほうもん|訪問|kunjungan
+けいけん|経験|pengalaman
+しんせつ|親切|ramah
+すわります|座ります|duduk
+たちます|立ちます|berdiri
+～かん（じんせいかん）|～観（人生観）|pandangan ~ (pandangan hidup)
+やく～（やくろくねんかん）|約～（約６年間）|sekitar ~ (sekitar 6 tahun)
+けいかく|計画|rencana, program
+じしん|自信|percaya diri
+ほうほう|方法|cara
+もくてき|目的|tujuan
+むずかしい|難しい|sulit
+つうじます|通じます|tersambung, dapat dipahami
+ならいます|習います|belajar dari seseorang
+まなびます|学びます|belajar
+～きゅう|～級|kelas, tingkat ~
+しょきゅう|初級|kelas dasar
+ちゅうきゅう|中級|kelas menengah
+じょうきゅう|上級|kelas atas
+あいて|相手|pasangan, lawan
+@23
+きもち|気持ち|perasaan
+こいびと|恋人|pacar
+であい|出会い|pertemuan
+さいきん|最近|akhir-akhir ini
+さいこう|最高|teratas, tertinggi
+しゅっせき|出席|kehadiran
+しょうたい|招待|undangan
+～あう（しりあう）|～合う（知り合う）|saling ~ (saling mengenal)
+しゃかいじん|社会人|orang yang sudah bekerja
+しょくば|職場|tempat kerja
+きゅうりょう|給料|gaji
+にんげんかんけい|人間関係|hubungan antar manusia
+しんゆう|親友|teman karib
+れんあい|恋愛|percintaan, asmara
+そうだん|相談|konsultasi, diskusi
+こころ|心|hati
+しんぱい|心配|khawatir
+ふあん|不安|kegelisahan, kekhawatiran
+おきゃくさま|お客様|tamu
+てつづき|手続き|prosedur
+@24
+ひこうき|飛行機|pesawat terbang
+へんこう|変更|perubahan
+よてい|予定|rencana
+りよう|利用|penggunaan, pemakaian
+わすれもの|忘れ物|benda yang tertinggal
+たすけます|助けます|menolong
+～こうくう（ジェイエフこうくう）|～航空（ＪＦ航空）|maskapai ~ (JF Airlines)
+～びん（いちいちごびん）|～便（１１５便）|nomor penerbangan ~ (penerbangan 115)
+たいりょく|体力|kekuatan
+きょうりょく|協力|kerja sama
+たんとう|担当|petugas
+ほうこく|報告|melapor
+れんらく|連絡|menghubungi
+ぼしゅう|募集|penerimaan, perekrutan
+ゆしゅつ|輸出|ekspor
+ゆにゅう|輸入|impor
+かいわ|会話|percakapan
+かたち|形|bentuk
+かんじ|漢字|kanji
+こたえ|答え|jawaban
+@25
+しつもん|質問|pertanyaan
+ただしい|正しい|benar
+どっかい|読解|bacaan
+ひょうげん|表現|ungkapan, ekspresi
+ぶん|文|kalimat
+ぶんけい|文型|pola kalimat
+ぶんぽう|文法|tata Bahasa
+もういちど|もう一度|sekali lagi
+れい|例|contoh
+れんしゅう|練習|latihan
+～まい|～枚|~ lembar
+こんしゅう|今週|minggu ini
+こんど|今度|lain kali, yang akan datang
+よこ|横|sebelah
+おします|押します|menekan, mendorong
+ひきます|引きます|menarik
+おんせん|温泉|pemandian air panas
+らいしゅう|来週|minggu depan
+いぬ|犬|anjing
+ゆうがた|夕方|sore
+@26
+きせつ|季節|musim
+きのう|昨日|kemarin
+あした|明日|besok
+しょくどう|食堂|kantin
+ぎんこう|銀行|bank
+うけつけ|受付|resepsionis
+もん|門|pintu gerbang
+のぼります|登ります|mendaki
+きょうかしょ|教科書|buku pelajaran
+きょうしつ|教室|ruang kelas
+さんかします|参加します|berpartisipasi
+よういします|用意します|menyiapkan
+ぎゅうにく|牛肉|daging sapi
+ぶたにく|豚肉|daging babi
+さら|皿|piring
+おゆ|お湯|air panas
+ちょうりほうほう|調理方法|cara memasak
+あまい|甘い|manis
+からい|辛い|pedas
+すうじ|数字|angka, bilangan
+@27
+つくえ|机|meja
+つごう|都合|keadaan
+ようじ|用事|keperluan
+しめい|氏名|nama lengkap
+りゆう|理由|alasan
+べつに|別に|tidak terlalu, tidak ada yang khusus
+れんらくさき|連絡先|informasi kontak
+すいます|吸います|mengisap
+とります|取ります|mengambil
+つたえます|伝えます|menyampaikan
+ねつ|熱|demam
+くすり|薬|obat
+いしゃ|医者|dokter
+～さい|～才|usia ~ tahun
+ねむい|眠い|ngantuk
+きにゅうします|記入します|mengisi di kertas
+かお|顔|wajah
+なきます|泣きます|menangis
+かいけい|会計|pembayaran
+でんわばんごう|電話番号|nomor telepon
+@28
+ぎゅうにゅう|牛乳|susu sapi
+きんえん|禁煙|dilarang merokok
+じゆう|自由|bebas
+きります|切ります|memotong
+やきます|焼きます|memanggang
+りょかん|旅館|penginapan
+あそびます|遊びます|bermain
+しらべます|調べます|memeriksa
+じこ|事故|kecelakaan
+こしょう|故障|kerusakan
+していせき|指定席|tempat duduk yang ditetapkan
+ひかります|光ります|bercahaya, bersinar
+おしらせ|お知らせ|pengumuman
+すいどう|水道|ledeng
+こうじ|工事|konstruksi
+ばあい|場合|keadaan, situasi
+じょうけん|条件|syarat-syarat, kondisi
+ひらきます|開きます|membuka
+せいさんします|生産します|memproduksi
+たいけん|体験|pengalaman langsung
+@29
+こくさいこうりゅう|国際交流|pertukaran budaya internasional
+もうしこみます|申し込みます|mendaftar, mengajukan permohonan
+さくねん|昨年|tahun lalu
+まいとし|毎年|setiap tahun
+ふくろ|袋|kantong plastik
+てんちょう|店長|manajer toko
+ぜんいん|全員|semuanya
+しゅうかん|習慣|kebiasaan
+ふつう|普通|biasa
+くらい|暗い|gelap
+おこります|怒ります|marah
+にゅういんします|入院します|masuk rumah sakit
+たいいんします|退院します|keluar rumah sakit
+きゅうに|急に|tiba-tiba
+えいぎょうします|営業します|buka
+あんないします|案内します|memandu
+ねだん|値段|harga
+かかく|価格|harga
+しょうひぜい|消費税|pajak konsumsi
+ぜいべつ|税別|harga belum termasuk pajak
+@30
+としょかん|図書館|perpustakaan
+あきます|開きます|terbuka
+しまります|閉まります|tertutup
+りようします|利用します|menggunakan
+まどぐち|窓口|konter, loket
+ゆうびんきょく|郵便局|kantor pos
+きんじょ|近所|lingkungan sekitar, tetangga
+じどう|自動|otomatis
+きけん|危険|bahaya
+～しゅるい|～種類|~macam, jenis
+けします|消します|memadamkan
+すてます|捨てます|membuang
+わけます|分けます|membagi
+もえます|燃えます|terbakar
+せっていします|設定します|mengatur, menyetel
+じしん|地震|gempa
+たいふう|台風|angin topan
+こえ|声|suara (benda hidup)
+たいせつな|大切な|penting
+すすみます|進みます|maju, bergerak ke depan
+@31
+じゅぎょう|授業|pelajaran
+たいへんな|大変な|berat, sulit
+こまります|困ります|susah
+ちがいます|違います|salah, berbeda
+なれます|慣れます|terbiasa
+ふえます|増えます|bertambah
+わらいます|笑います|tertawa
+くろうします|苦労します|bersusah payah
+きぼう|希望|harapan, keinginan
+とくに|特に|terutama
+たてます|建てます|mendirikan
+つづけます|続けます|melanjutkan
+やくにたちます|役に立ちます|bermanfaat
+@32
+こども|子ども|anak
+おとこのこ|男の子|anak laki-laki
+おんなのこ|女の子|anak perempuan
+～ようび|～曜日|hari dalam seminggu
+すい|水|air (bacaan dalam kata majemuk)
+のみもの|飲み物|minuman
+すき（な）|好き（な）|suka
+じょうず（な）|上手（な）|pintar/ahli
+ちゅうし|中止|pembatalan, penghentian
+げつ|月|bulan
+か|火|api
+もく|木|kayu
+きん|金|emas
+ど|土|tanah
+わける|分ける|membagi
+ともだち|友だち|teman
+りょこうします|旅行します|bertamasya
+もっていく|持って行く|pergi membawa
+たいせつ（な）|大切（な）|penting
+たいへん（な）|大変（な）|sangat berat
+@33
+うしろ|後ろ|belakang
+いりぐち|入口|pintu masuk
+はいります|入ります|masuk
+きにゅうする|記入する|mengisi
+いれる|入れる|memasukkan
+にゅういんする|入院する|masuk rumah sakit
+にゅうりょくする|入力する|memasukkan data
+でぐち|出口|pintu keluar
+でかける|出かける|pergi keluar
+しゅっぱつする|出発する|berangkat
+だす|出す|mengeluarkan
+おす|押す|menekan
+ひく|引く|menarik
+やすみ|休み|istirahat
+べんきょうします|勉強します|belajar
+よやく|予約|reservasi
+せっていする|設定する|penyesuaian, pengaturan
+りゅうがくする|留学する|belajar di luar negeri
+うまれる|生まれる|lahir
+せいさんする|生産する|menghasilkan, memproduksi
+@34
+げんき（な）|元気（な）|baik
+はたらく|働く|bekerja
+つくる|作る|membuat
+ならう|習う|belajar
+はなす|話す|berbicara
+せつめいする|説明する|menjelaskan
+～てん|～店|~toko
+べんり（な）|便利（な）|praktis
+ふべん（な）|不便（な）|tidak praktis
+りようする|利用する|menggunakan
+しずか（な）|静か（な）|sepi
+ゆうめい（な）|有名（な）|terkenal
+どうぶつえん|動物園|kebun binatang
+おくる|送る|mengirim
+まつ|待つ|menunggu
+とまる|止まる|berhenti
+つく|着く|tiba
+きる|着る|memakai(baju)
+とうちゃくする|到着する|tiba
+いそぐ|急ぐ|bergegas
+@35
+うごく|動く|bergerak
+うんどうする|運動する|berolahraga
+ごうかくする|合格する|lulus
+のぼる|登る|mendaki
+いう|言う|mengatakan
+かく|書く|menulis
+かす|貸す|meminjamkan
+おしえる|教える|mengajarkan
+さんかする|参加する|ikut serta
+よういする|用意する|mempersiapkan
+うる|売る|menjual
+しらべる|調べる|memeriksa, mencari tahu
+にがて（な）|苦手（な）|tidak suka
+くろうする|苦労する|mengalami kesulitan, bersusah payah
+こぴーき|コピー機|mesin fotokopi
+つかう|使う|menggunakan
+おわる|終わる|selesai
+とくべつ（な）|特別（な）|khusus
+すう|吸う|menghisap
+とる|取る|mengambil
+@36
+かえる|帰る|pulang
+つたえる|伝える|menceritakan
+すむ|住む|tinggal
+いたい|痛い|sakit
+ねる|寝る|tidur
+まんぞく（な）|満足（な）|puas
+おきる|起きる|bangun
+あるく|歩く|berjalan
+はしる|走る|berlari
+うんてん|運転|menyetir
+しんせつ（な）|親切（な）|baik hati
+しあわせ（な）|幸せ（な）|bahagia
+おもう|思う|saya pikir
+えらぶ|選ぶ|memilih
+ひかる|光る|bersinar
+たつ|立つ|berdiri
+やくにたつ|役に立つ|membantu
+なく|泣く|menangis
+～さま|～様|~tuan
+～や|～屋|toko atau penjual ~
+@37
+きる|切る|memotong
+やく|焼く|memanggang, membakar
+あそぶ|遊ぶ|bermain
+およぐ|泳ぐ|berenang
+ひらく|開く|membuka
+あく|開く|terbuka
+はじまる|始まる|mulai
+もうしこむ|申し込む|mendaftar, mengajukan permohonan
+なれる|慣れる|terbiasa
+おこる|怒る|marah, kesal, jengkel
+あか|赤|merah
+あお|青|biru
+くろ|黒|hitam
+しろ|白|putih
+えいぎょうする|営業する|menjalankan usaha, buka
+そつぎょうする|卒業する|lulus
+あんないする|案内する|memandu
+けす|消す|menghapus
+かわる|変わる|berubah
+し|市|kota
+@38
+ひつよう（な）|必要（な）|perlu, dibutuhkan
+かりる|借りる|meminjam
+かえす|返す|mengembalikan
+しまる|閉まる|menutup
+じょうほう|情報|informasi
+あらう|洗う|mencuci
+すてる|捨てる|membuang
+もえる|燃える|terbakar
+きめる|決める|memutuskan
+しんぱい（な）|心配（な）|khawatir
+あつまる|集まる|berkumpul, terkumpul
+すすむ|進む|maju, melanjutkan
+こまる|困る|berada dalam kesulitan
+ちがう|違う|berbeda,salah
+ふえる|増える|bertambah
+わらう|笑う|tertawa
+たてる|建てる|membangun, mendirikan
+つづける|続ける|melanjutkan
+かんがえる|考える|memikirkan
