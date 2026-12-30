@@ -1,6 +1,7 @@
 """Export the static frontend, collection endpoints and deep links for GitHub Pages."""
 import json
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -23,11 +24,12 @@ def build():
     write(DATA / "words.json", encode(book))
     library = load_catalog(book)
     src = ROOT / "src"
-    html = (src / "template.html").read_text(encoding="utf-8")
-    html = html.replace("__LEGACY__", (DATA / "kanji_legacy.json").read_text().strip())
-    nav = (src / "navigation.js").read_text(encoding="utf-8")
+    subprocess.run([shutil.which("npm.cmd") or "npm", "run", "bundle"], cwd=ROOT, check=True)
+    html = (DIST / "index.html").read_text(encoding="utf-8")
+    html = html.replace('<base href="./">', '<base href="__BASE__">')
+    html = html.replace('"__ROUTES__"', "'" + encode(ROUTES) + "'")
     write(DIST / "index.html", html.replace("__BASE__", "./"))
-    write(DIST / "navigation.js", nav.replace("__ROUTES__", encode(ROUTES)))
+    (DIST / "navigation.js").unlink(missing_ok=True)
     shutil.copyfile(src / "ravenkana.svg", DIST / "ravenkana.svg")
     for key, groups in library.items():
         print(key, len(groups), "groups,", sum(len(g["words"]) for g in groups.values()), "cards")

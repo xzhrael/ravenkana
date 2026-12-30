@@ -30,6 +30,7 @@ jobs:
           python-version: "3.12"
       - name: Install test dependencies
         run: |
+          npm ci --ignore-scripts
           python -m pip install -r tests/requirements.txt
           python -m playwright install --with-deps chromium
       - name: Build and verify the site

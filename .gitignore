@@ -1,4 +1,5 @@
 .voicevox/
+node_modules/
 .venv/
 data/words.json
 __pycache__/

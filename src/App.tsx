@@ -1,0 +1,185 @@
+import { flushSync } from "react-dom";
+import { createRoot } from "react-dom/client";
+import type { CSSProperties } from "react";
+import "./style.css";
+
+export const sources = {
+  mnn1: {title:"Minna no Nihongo I", short:"MNN I", kind:"Kotoba", unit:"Chapter"},
+  mnn2: {title:"Minna no Nihongo II", short:"MNN II", kind:"Kotoba", unit:"Chapter"},
+  jft: {title:"JFT-Basic A2", short:"JFT", kind:"Kotoba", unit:"Set"},
+  kanji: {title:"JFT-Basic A2", short:"Kanji", kind:"Kanji", unit:"Set"}
+} as const;
+
+type Source = keyof typeof sources;
+type Mode = "study" | "practice";
+type Progress = Record<number, number>;
+export type Word = [kana:string, kanji:string, romaji:string, meaning:string];
+type LibraryState = {
+  source: Source;
+  chapters: number[];
+  deck: Record<number, {words: Word[]}>;
+  seen: Progress;
+  perfect: Progress;
+  picked: Set<number>;
+  last: {ch:number; i:number} | null;
+  compact: boolean;
+  custom: boolean;
+};
+
+export function Icon({path}: {path:string}) {
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d={path}/></svg>;
+}
+
+function Brand({compact=false}) {
+  return <div className={`wordmark${compact?" compact-brand":""}`}>
+    <img src="ravenkana.svg" width="38" height="38" alt=""/>Ravenkana
+  </div>;
+}
+
+function CollectionIcon({id}:{id:Source}) {
+  if(id==="mnn1" || id==="mnn2") return <Icon path={"M6 3h13v18H6a2 2 0 0 1 0-4h13M4 19V5a2 2 0 0 1 2-2M7 3v14"+
+    (id==="mnn1"?"M13 7v6":"M11.3 7v6M14.7 7v6")}/>;
+  return <svg viewBox="0 0 26 26" aria-hidden="true"><text x="13" y="20" textAnchor="middle" stroke="none" fill="currentColor" fontSize="19" fontWeight="700" lang="ja">{id==="kanji"?"漢":"あ"}</text></svg>;
+}
+
+function Tabs({small=false}) {
+  return (Object.keys(sources) as Source[]).map(id=>{
+    const s=sources[id];
+    return [
+      !small && (id==="mnn1" || id==="kanji") && <div key={s.kind} className="category">{s.kind}</div>,
+      <a key={id} className="tab" data-source={id} aria-label={`${s.kind}: ${s.title}`}>
+        <CollectionIcon id={id}/><span>{small?s.short:s.title}</span>
+      </a>
+    ];
+  });
+}
+
+function Sidebar(){
+  return <>
+    <aside className="side" id="sidebar" aria-label="Menu"><div className="side-in">
+      <div className="brand"><Brand/>
+        <button className="ico" id="hide" aria-label="Hide sidebar" aria-controls="sidebar" aria-expanded="true"><Icon path="M15 6l-6 6 6 6"/></button>
+      </div>
+      <nav className="tabs" aria-label="Collections"><Tabs/></nav>
+      <footer>Voice: VOICEVOX:四国めたん</footer>
+    </div></aside>
+    <button className="ico open" id="show" aria-label="Show sidebar" aria-controls="sidebar" aria-expanded="false"><Icon path="M4 7h16M4 12h11M4 17h16"/></button>
+  </>;
+}
+
+const color=(c:number)=>({"--c":`var(--g${Math.floor((c-1)/5)%5})`} as CSSProperties);
+const check=<Icon path="M5 12.5l4.5 4.5L19 7.5"/>;
+
+function Grid({state,mode}:{state:LibraryState;mode:Mode}){
+  const {chapters,deck,source,seen,picked,perfect,compact}=state;
+  const {unit}=sources[source], size=compact?10:5, practice=mode==="practice";
+  let offset=0;
+  return Array.from({length:Math.ceil(chapters.length/size)},(_,g)=>{
+    const group=chapters.slice(g*size,(g+1)*size);
+    const first=group[0], last=group.at(-1);
+    const title=first===last?`${unit} ${first}`:`${unit}s ${first}–${last}`;
+    const action=group.every(c=>picked.has(c))?"Clear":"Select";
+    return <div className="group" key={first} style={color(first)}>
+      <div className="group-h"><h2>{title}</h2>
+        {practice && <button className="mini" data-group={g} aria-label={`${action} ${title}`}>{action} group</button>}
+      </div>
+      <div className="grid">{group.map(c=>{
+        const count=deck[c].words.length, passed=perfect[c]===count;
+        const details=unit==="Set"?`Cards ${offset+1}–${offset+count}`:`${count} words`;
+        offset+=count;
+        return <button className="tile" key={c} style={color(c)} data-ch={c} data-mode={mode}
+          aria-pressed={practice?picked.has(c):undefined} aria-label={`${unit} ${c}, ${details}${practice&&passed?", 100% on the first try":""}`}>
+          {practice&&<b>{check}</b>}<strong>{c}</strong>
+          <span className="details">{details}{practice&&<span className="perfect" hidden={!passed} title="100% on the first try">{check}100%</span>}</span>
+          {!practice&&<span className="meter"><i style={{transform:`scaleX(${(seen[c]||0)/count})`}}/></span>}
+        </button>;
+      })}</div>
+    </div>;
+  });
+}
+
+function Toolbar({state}:{state?:LibraryState}){
+  const kanji=state?.source==="kanji";
+  return <>
+    <div className="tools">
+      <p id="guide">{kanji?"Choose sets or enter card numbers.":state&&`Choose one or more ${sources[state.source].unit.toLowerCase()}s to shuffle.`}</p>
+      <div>
+        <button className="btn" id="all" disabled={state?.picked.size===state?.chapters.length}>Select all</button>
+        <button className="mini" id="none" disabled={!state?.picked.size&&!state?.custom}>Clear</button>
+      </div>
+    </div>
+    <div id="custom" hidden={!kanji}>
+      <label htmlFor="numbers">Card numbers</label>
+      <input id="numbers" placeholder="144-194, 220-270" autoComplete="off" spellCheck={false} aria-describedby="rangeHint"/>
+      <div id="rangeHint" role="status"/>
+    </div>
+  </>;
+}
+
+function Library({state}:{state?:LibraryState}){
+  const info=state&&sources[state.source], last=state?.last;
+  const count=state?.chapters.reduce((n,c)=>n+state.deck[c].words.length,0);
+  return <>
+    <section className="view" id="library" aria-busy={!state}>
+      <div className="wrap">
+        <Brand compact/>
+        <div id="loadError" hidden role="alert">Couldn't load the cards. <button className="btn" id="retry">Try again</button></div>
+        <header className="head">
+          <div><h1 id="heading">{info?.title??"Loading cards…"}</h1>
+            <p id="summary">{info&&<><b>{info.kind}</b>{` · ${state.chapters.length} ${info.unit.toLowerCase()}s · ${count?.toLocaleString("en")} cards`}</>}</p>
+          </div>
+          <div className="mode" role="group" aria-label="Learning mode">
+            <button data-go="study"><Icon path="M12 6c-2-1.6-5-2-9-1.5v14c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5v-14c-4-.5-7 0-9 1.5zM12 6v14"/>Study</button>
+            <button data-go="practice"><Icon path="M16 3l5 5-5 5M3 8h18M8 21l-5-5 5-5M21 16H3"/>Practice</button>
+          </div>
+        </header>
+        <div className="panels">
+          <div id="studyPanel">
+            <button className="btn main" id="resume" hidden={!last}>{last&&<>Continue {info?.unit} {last.ch}, card {last.i+1} <Icon path="M9 6l6 6-6 6"/></>}</button>
+            <div id="studyGrid">{state&&<Grid state={state} mode="study"/>}</div>
+          </div>
+          <div id="practicePanel" hidden>
+            <Toolbar state={state}/>
+            <div id="practiceGrid">{state&&<Grid state={state} mode="practice"/>}</div>
+          </div>
+        </div>
+        <footer className="credit">Voice: VOICEVOX:四国めたん</footer>
+      </div>
+    </section>
+    <div className="go off" id="go" inert><div aria-live="polite"><b id="goTitle"/><small id="goSub"/></div><button className="btn main" id="start">Start practice</button></div>
+  </>;
+}
+
+function Session(){
+  return <section className="view session" id="session" hidden>
+    <div className="bar">
+      <button className="ico" id="close" aria-label="Close and go back"><Icon path="M6 6l12 12M18 6L6 18"/></button>
+      <div className="mid"><div className="row"><span id="title"/><span id="count"/></div><span className="meter"><i id="prog"/></span></div>
+      <div className="volume">
+        <button className="ico" id="volumeToggle" aria-label="Audio volume" title="Audio volume" aria-controls="volumeBox" aria-expanded="false"/>
+        <div className="volume-box" id="volumeBox" hidden>
+          <label htmlFor="volume">Volume <output id="level" htmlFor="volume"/></label>
+          <input id="volume" type="range" min="0" max="100" step="1" aria-label="Audio volume"/>
+        </div>
+      </div>
+    </div>
+    <div className="stage" id="stage">
+      <svg className="ring rear" viewBox="-24 -40 48 80" aria-hidden="true"/>
+      <div className="ghost b"/><div className="ghost a"/>
+      <div className="card" id="card" role="group" aria-label="Flashcard"/>
+      <svg className="ring front" viewBox="-24 -40 48 80" aria-hidden="true"/>
+      <svg className="ring thread" viewBox="-24 -40 48 80" aria-hidden="true" {...{hidden:true}}/>
+    </div>
+    <div className="acts" id="acts"/>
+    <p className="hint" id="hint"/>
+  </section>;
+}
+
+const root=createRoot(document.getElementById("app")!);
+const session=<Session/>;
+const sidebar=<Sidebar/>;
+const bottom=<nav className="bot" aria-label="Main"><div className="tabs"><Tabs small/></div></nav>;
+
+export function renderLibrary(state?:LibraryState){
+  flushSync(()=>root.render(<>{sidebar}<main><Library state={state}/>{session}</main>{bottom}</>));
+}
