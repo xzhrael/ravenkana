@@ -119,9 +119,8 @@ function Flashcard({
             ) : opened && example ? (
               <>
                 <span className="sentence" lang="ja">
-                  {example[0]}
+                  <Ruby text={example[0]} kana={example[1]} known={studiedKanji()} example />
                 </span>
-                {example[0] !== example[1] && <span lang="ja">{example[1]}</span>}
                 <span lang="id">{example[2]}</span>
               </>
             ) : (

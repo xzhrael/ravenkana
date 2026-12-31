@@ -54,7 +54,18 @@ export function studiedKanji() {
   return known;
 }
 
-export function Ruby({ text, known, kana }: { text: string; known: Set<string>; kana?: string }) {
+export function Ruby({
+  text,
+  known,
+  kana,
+  example = false,
+}: {
+  text: string;
+  known: Set<string>;
+  kana?: string;
+  example?: boolean;
+}) {
+  if (example && text.startsWith("コピー")) kana = kana?.replace(/^こぴー/, "コピー");
   const parts = text.split(pattern);
   const annotated = parts.map((word, i) => {
     if (i % 2 === 0) return "";
@@ -77,17 +88,25 @@ export function Ruby({ text, known, kana }: { text: string; known: Set<string>; 
     return readings.get(word) ?? "";
   });
   if (kana && parts.map((w, i) => (i % 2 ? annotated[i].replaceAll(".", "") : w)).join("") !== kana) {
-    const runs = text.split(/([一-龯々]+)/);
+    const runs = text.split(example ? /(iPS|DVD|[０-９]+人?|[一-龯々]+)/ : /([一-龯々]+)/);
     const match = new RegExp(
       "^" +
-        runs.map((s, i) => (i % 2 ? "(.+?)" : s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))).join("") +
+        runs
+          .map((s, i) => {
+            if (i % 2 === 0) return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            if (s === "iPS" || s === "DVD") return "([ァ-ヶー]+)";
+            if (s === "１１０" || s === "１１９") return "(.+?)(?=ばん)";
+            return "(.+?)";
+          })
+          .join("") +
         "$",
     ).exec(kana);
     if (match)
       return (
         <>
           {runs.map((word, i) =>
-            i % 2 && [...word].some((c) => !known.has(c)) ? (
+            i % 2 &&
+            (!/[一-龯]/.test(word) || [...word].some((c) => /[一-龯]/.test(c) && !known.has(c))) ? (
               <ruby key={i}>
                 {word}
                 <rt>{match[(i + 1) / 2]}</rt>

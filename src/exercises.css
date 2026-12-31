@@ -345,6 +345,7 @@
   display: none;
 }
 #exercises rt,
+.sentence rt,
 .word rt {
   font: 600 0.52em/1 var(--jp);
   color: #5135b1;

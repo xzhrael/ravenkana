@@ -56,7 +56,10 @@ with sync_playwright() as p:
     page.click("#studyGrid .tile")
     page.click("#card")
     page.click(".reibun")
-    assert page.inner_text(".sentence") == "魚を焼きます。"
+    assert page.locator(".sentence rt").all_inner_texts() == ["さかな", "や"]
+    assert page.locator(".sentence").evaluate("""s=>{
+        const copy=s.cloneNode(true);copy.querySelectorAll('rt').forEach(t=>t.remove());return copy.textContent
+    }""") == "魚を焼きます。"
     recording = json.loads((dist/"api/v1/collections/jft.json").read_text(encoding="utf8"))["1"]["examples"][0][3]
     for suffix,selector in [("",":not([data-slow])"),("-slow","[data-slow]")]:
         with page.expect_request(lambda r: f"/audio/reibun/{recording}{suffix}.mp3" in r.url and "x-ravenkana-preload" not in r.headers):
@@ -65,6 +68,10 @@ with sync_playwright() as p:
     page.click(".reibun")
     with page.expect_request(lambda r: "/audio/jft/ch01.mp3" in r.url and "x-ravenkana-preload" not in r.headers):
         page.click("#card .back .say:not([data-slow])")
+    page.evaluate("localStorage.setItem('kotoba.kanji.pdf.studied','[1]')")
+    page.click(".reibun")
+    assert page.locator(".sentence rt").all_inner_texts() == ["や"]
+    page.evaluate("localStorage.removeItem('kotoba.kanji.pdf.studied')")
     page.click("#close")
     page.click(".bot .exercises-link")
     page.wait_for_selector("#exercises")
