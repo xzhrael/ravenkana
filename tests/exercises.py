@@ -18,10 +18,10 @@ for mode, count in [("bunpou",500),("dokkai",300),("sakubun",200),("choukai",300
         assert sum(q["route"]!="jlpt" for q in group)==count*7//50
         for level in ("N5","N4"):
             assert sum(q["level"]==level and q["route"]!="jft" for q in group)==count*7//100
-        if mode=="choukai":
-            for q in group:
-                assert (dist/q["audio"].split("?")[0]).stat().st_size>1000
-                assert len(q["track"]["bars"])==64 and q["track"]["split"]>0
+        for q in group:
+            assert (dist/q["audio"].split("?")[0]).stat().st_size>1000
+            assert len(q["track"]["bars"])==64 and max(q["track"]["bars"])==100
+            assert (q["track"]["split"]>0)==(mode in ("choukai","bunpou"))
 for name, fields, count in [("dialogues", 7, 30), ("dialogue-readings", 1, 30), ("reading-writing", 7, 30), ("reibun", 4, 100)]:
     rows = (root / "data" / f"{name}.txt").read_text(encoding="utf8").splitlines()
     assert len(rows) == count and len(set(rows)) == count, name
@@ -91,6 +91,7 @@ with sync_playwright() as p:
     }""", key)
     page.goto(base + "?renshuu=fukushuu")
     page.click(".lesson .main")
+    assert page.inner_text("#card .front rt")=="さかな"
     page.click("#card")
     page.click("[data-act=got]")
     assert page.evaluate("k => JSON.parse(localStorage.getItem(k))[1].step", key) == 1
@@ -116,11 +117,53 @@ with sync_playwright() as p:
     page.set_viewport_size({"width": 320, "height": 670})
     for mode in ("bunpou", "choukai", "dokkai", "sakubun"):
         page.goto(base + "?renshuu=" + mode)
+        if mode=="dokkai":
+            page.wait_for_selector(".reading-list button")
+            assert page.locator(".reading-list button").count()==20
+            page.click(".reading-list button")
+            page.wait_for_selector(".reader ruby rt")
+            assert "さかな" in page.locator(".reader rt").all_inner_texts()
+            page.wait_for_function("document.querySelector('#narration').duration > 0")
+            for selector in [".bot",".exercise-back",".dokkai-mode"]:
+                assert not page.locator(selector).is_visible()
+            page.click(".reader .say")
+            page.wait_for_function("document.querySelector('#narration').currentSrc.includes('-slow.mp3') && document.querySelector('#narration').duration>0")
+            page.wait_for_function("document.querySelector('#narration').currentTime>0")
+            page.click(".reader .bookmark")
+            page.goto(base.replace("kotoba/jft-basic","kanji/jft-basic"))
+            page.click("#studyGrid .tile")
+            page.wait_for_selector("#card .word")
+            page.goto(base+"?renshuu=dokkai")
+            assert "Bookmarked" in page.inner_text(".reading-list button")
+            page.click(".reading-list button")
+            page.wait_for_selector(".reader rt")
+            assert "さかな" not in page.locator(".reader rt").all_inner_texts()
+            assert "いちば" in page.locator(".reader rt").all_inner_texts()
+            page.click(".lookup")
+            page.click(".reader .translation")
+            assert page.locator(".story-line [lang=id]").count()==5
+            page.click(".reader [aria-label=Close]")
+            page.locator(".reading-list button").nth(2).click()
+            page.click(".reader .translation")
+            assert page.locator(".story-chat .story-line [lang=id]").count()==4
+            assert page.locator(".turn-play b").all_inner_texts()==["A","B","A","B"]
+            page.locator(".turn-play").nth(1).click()
+            page.wait_for_selector(".story-chat .conversation > div:nth-child(2)[aria-current=true]")
+            page.wait_for_function("""()=>{const clip=document.querySelector('#readingTurn');
+                return clip.currentSrc.includes('/turns/2-1.mp3') && clip.currentTime>0 && document.querySelector('#narration').paused}""")
+            page.locator(".turn-play").last.click()
+            page.wait_for_function("document.querySelector('#readingTurn').currentSrc.includes('/turns/2-3.mp3') && document.querySelector('#readingTurn').currentTime>0")
+            page.click(".reader .say")
+            page.wait_for_function("document.querySelector('#readingTurn').currentSrc.includes('/turns/2-slow-3.mp3') && document.querySelector('#readingTurn').currentTime>0")
+            page.click(".reader [aria-label=Close]")
+            page.click(".dokkai-mode button:last-child")
         page.wait_for_selector(".exercise-list button")
         assert page.locator(".exercise-list button svg").count() == 6
         assert page.locator(".exercise-back").is_visible()
         page.click(".exercise-list button")
         for i in range(6):
+            if mode!="choukai":
+                assert not page.locator(".lesson .player").count()
             if mode == "sakubun":
                 page.fill("textarea", "パンをください。")
                 page.click(".lesson .main")
@@ -144,6 +187,13 @@ with sync_playwright() as p:
                 if mode in ("bunpou","choukai"):
                     assert page.locator(".conversation").count()==1
                     assert page.locator(".conversation [lang=id]").count()==2
+            if i==0:
+                page.click(".player .play-dialogue")
+                page.wait_for_function("document.querySelector('.player audio').currentTime>0")
+                page.click(".player .say")
+                assert page.evaluate("document.querySelector('.player audio').playbackRate")==0.75
+                page.click(".player .say")
+                assert page.evaluate("document.querySelector('.player audio').playbackRate")==1
             assert page.evaluate("document.querySelector('#exercises').scrollWidth <= innerWidth")
             page.click(".lesson .main")
         assert "complete" in page.inner_text(".lesson h2")
@@ -177,14 +227,14 @@ with sync_playwright() as p:
     assert page.inner_text(".new-count")=="2 new"
     page.click(".exercise-list button")
     for q in range(2):
-        assert page.inner_text(".passage") in [r["data"][0] for r in group[-2:]]
+        assert page.locator(".passage").evaluate("p=>{const c=p.cloneNode(true);c.querySelectorAll('rt').forEach(t=>t.remove());return c.textContent}") in [r["data"][0] for r in group[-2:]]
         page.click(".choices button")
         page.click(".lesson .main")
     page.reload()
     assert page.inner_text(".new-count")=="All seen"
     page.once("dialog",lambda dialog:dialog.accept())
     page.click(".exercise-list button")
-    assert page.inner_text(".passage")==group[0]["data"][0]
+    assert page.locator(".passage").evaluate("p=>{const c=p.cloneNode(true);c.querySelectorAll('rt').forEach(t=>t.remove());return c.textContent}")==group[0]["data"][0]
     page.evaluate("localStorage.removeItem('kotoba.renshuu.filter')")
     page.wait_for_function("!!navigator.serviceWorker.controller")
     page.context.set_offline(True)
@@ -192,6 +242,13 @@ with sync_playwright() as p:
     page.click(".exercise-list button")
     page.click('[aria-label="Play dialogue"]')
     page.wait_for_function("document.querySelector('audio').currentTime > 0")
+    page.goto(base + "?renshuu=dokkai")
+    page.click(".dokkai-mode button:first-child")
+    page.locator(".reading-list button").nth(2).click()
+    page.locator(".turn-play").last.click()
+    page.wait_for_function("document.querySelector('#readingTurn').currentTime>0")
+    page.click(".reader .say")
+    page.wait_for_function("document.querySelector('#readingTurn').currentSrc.includes('2-slow-3.mp3') && document.querySelector('#readingTurn').currentTime>0")
     page.goto(f"http://127.0.0.1:{server.server_port}/")
     page.wait_for_selector("#studyGrid .tile")
     assert page.evaluate("document.querySelector('link[rel=manifest]').href.endsWith('/manifest.webmanifest')")

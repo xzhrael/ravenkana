@@ -13,7 +13,26 @@ const examples = new Map(
     }),
 );
 
-type Props = { word: Word; study: boolean; kanjiOnly: boolean; label: string; prompt?: string };
+import { Ruby, studiedKanji } from "./Furigana";
+type Props = {
+  word: Word;
+  study: boolean;
+  kanjiOnly: boolean;
+  label: string;
+  prompt?: string;
+  review?: boolean;
+};
+
+export function Turtle() {
+  return (
+    <svg className="turtle" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M2.5 15.5C2.5 9.7 6 6 10 6s7.5 3.7 7.5 9.5z" />
+      <circle cx="20.3" cy="11.8" r="2.5" />
+      <path d="M17 14.5l2-1.5M5.5 16v3M14.5 16v3M2.5 15.5L1 16.5" />
+      <path className="seam" d="M7.5 7l1 4-2.5 4M12.5 7l-1 4 2.5 4M8.5 11h3" />
+    </svg>
+  );
+}
 
 function Footer({ tag, toggle, opened }: { tag: string; toggle?: () => void; opened?: boolean }) {
   return (
@@ -30,19 +49,21 @@ function Footer({ tag, toggle, opened }: { tag: string; toggle?: () => void; ope
           <Icon path="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 010 7M19 6a9 9 0 010 12" />
         </button>
         <button className="ico say" data-slow="1" aria-label="Play slowly">
-          <svg className="turtle" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M2.5 15.5C2.5 9.7 6 6 10 6s7.5 3.7 7.5 9.5z" />
-            <circle cx="20.3" cy="11.8" r="2.5" />
-            <path d="M17 14.5l2-1.5M5.5 16v3M14.5 16v3M2.5 15.5L1 16.5" />
-            <path className="seam" d="M7.5 7l1 4-2.5 4M12.5 7l-1 4 2.5 4M8.5 11h3" />
-          </svg>
+          <Turtle />
         </button>
       </span>
     </div>
   );
 }
 
-function Flashcard({ word: [kana, kanji, romaji, meaning], study, kanjiOnly, label, prompt }: Props) {
+function Flashcard({
+  word: [kana, kanji, romaji, meaning],
+  study,
+  kanjiOnly,
+  label,
+  prompt,
+  review,
+}: Props) {
   const main = kanji || kana;
   const [opened, setOpened] = useState(false);
   const example = study && kanji ? examples.get(kanji) : undefined;
@@ -51,9 +72,9 @@ function Flashcard({ word: [kana, kanji, romaji, meaning], study, kanjiOnly, lab
   const japanese = (
     <>
       <span className={`word ${size}`} lang="ja">
-        {main}
+        {review && kanji ? <Ruby text={main} kana={kana} known={studiedKanji()} /> : main}
       </span>
-      {kanji && (prompt || study || !kanjiOnly) && (
+      {!review && kanji && (prompt || study || !kanjiOnly) && (
         <span className="kana" lang="ja">
           {kana}
         </span>

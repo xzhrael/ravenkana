@@ -226,6 +226,9 @@
   translate: -50% 160%;
   opacity: 0;
 }
+#exercises:has(.reader) {
+  --dock: env(safe-area-inset-bottom, 0px);
+}
 .exercise-wrap:has(.round) .head {
   display: none;
 }
@@ -330,6 +333,153 @@
 }
 .lesson h2 {
   font-size: 1.16rem;
+}
+.mode.dokkai-mode {
+  width: min(100%, 440px);
+  margin: 0 auto 22px;
+}
+.dokkai-mode:has(button:last-child[aria-pressed="true"])::before {
+  transform: translateX(calc(100% + 4px));
+}
+.exercise-wrap:has(.round) .dokkai-mode {
+  display: none;
+}
+#exercises rt,
+.word rt {
+  font: 600 0.52em/1 var(--jp);
+  color: #5135b1;
+}
+#exercises :is(.passage, .conversation p, .explain p):has(ruby) {
+  line-height: 2.25;
+}
+.exercise-list:has(.new-count) .tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.exercise-list:has(.new-count) .tile small {
+  flex: 1;
+}
+@media (max-width: 660px) {
+  .dokkai-mode ~ .exercise-list .tile strong {
+    min-height: 2lh;
+  }
+}
+.reader .round {
+  width: 100%;
+  margin-bottom: 18px;
+}
+.reader .row {
+  color: var(--soft);
+}
+.reader .reading-level {
+  color: var(--soft);
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-right: -6px;
+}
+.reader h2 {
+  font-size: clamp(1.14rem, 4vw, 1.55rem);
+  line-height: 1.25;
+  outline: none;
+}
+.bookmark[aria-pressed="true"] svg {
+  fill: var(--sun);
+  color: var(--sun);
+}
+.reader .story-sheet {
+  background: var(--paper);
+  border-radius: 20px;
+  box-shadow: 0 3px var(--line);
+  padding: clamp(14px, 3vw, 24px);
+}
+.reader .passage {
+  padding: 0;
+  background: transparent;
+  margin-top: 14px;
+}
+.story-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--soft);
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+.story-tools .translation {
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: var(--ground);
+  color: #5135b1;
+  font-size: 0.9rem;
+  flex: none;
+}
+.translation svg {
+  width: 20px;
+  height: 20px;
+}
+.story-line [lang="id"] {
+  display: block;
+  margin: 3px 0 16px;
+  color: var(--soft);
+  font: 600 1rem/1.55 var(--ui);
+  animation: arrive 0.2s var(--ease);
+}
+.story-line:last-child [lang="id"] {
+  margin-bottom: 0;
+}
+.narration .voices {
+  background: #f3f0ff;
+  border-radius: 16px;
+  padding: 10px;
+  margin-bottom: 12px;
+}
+.narration .voices span {
+  gap: 2px;
+}
+.player .transport {
+  gap: 8px;
+}
+@media (max-width: 480px) {
+  .player .transport {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+  }
+  .player .transport input {
+    grid-area: 1/2;
+    width: 100%;
+    align-self: start;
+    height: 26px;
+  }
+  .player .transport small {
+    grid-area: 1/2;
+    align-self: end;
+    text-align: center;
+    font-size: 0.74rem;
+    pointer-events: none;
+  }
+}
+.reader .lookup {
+  white-space: nowrap;
+  min-height: 44px;
+  display: inline;
+  color: #5135b1;
+  font: inherit;
+  border-bottom: 1px dotted currentColor;
+  cursor: pointer;
+}
+.reader .lookup:is(:hover, [aria-pressed="true"]) {
+  background: #e1d9ff;
+}
+.reader .translation[aria-pressed="true"],
+.player .say[aria-pressed="true"] {
+  background: #5135b1;
+  color: white;
 }
 .lesson textarea {
   display: block;
@@ -442,7 +592,7 @@
   transition: transform 0.2s var(--spring);
 }
 .voices button + button b,
-.conversation > div + div b {
+.conversation > div:nth-child(even) b {
   background: #ccf4ff;
   color: #124e70;
   border-radius: 14px 14px 2px 14px;
@@ -509,7 +659,7 @@
   margin-right: 5%;
   border-bottom-left-radius: 3px;
 }
-.conversation > div + div {
+.conversation > div:nth-child(even) {
   margin: 0 0 0 5%;
   flex-direction: row-reverse;
   border-radius: 20px 20px 3px 20px;
@@ -518,6 +668,42 @@
   flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
+}
+.story-chat .story-tools {
+  margin: 0 0 16px;
+  gap: 10px;
+}
+.story-chat .translation {
+  background: var(--paper);
+}
+.story-chat .turn-play {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: 44px;
+  color: #5135b1;
+  flex: none;
+}
+.turn-play svg {
+  width: 18px;
+  height: 18px;
+}
+.story-chat .conversation > div {
+  transition: box-shadow 0.2s var(--ease);
+}
+.story-chat .conversation > div[aria-current="true"] {
+  box-shadow: 0 0 0 2px var(--sun);
+}
+.story-chat .turn-play:hover b {
+  transform: scale(1.1);
+}
+.story-chat .story-line [lang="id"] {
+  margin: 8px 0 0;
+}
+.story-sheet .story-line:nth-child(4n + 5)::before {
+  content: "";
+  display: block;
+  height: 0.65em;
 }
 .conversation [lang="ja"] {
   font: 600 1.2rem/1.7 var(--jp);

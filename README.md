@@ -53,7 +53,13 @@ Pick one situation or **Mix situations** for up to six questions. Changing filte
 
 The PWA caches questions on installation. Audio loads automatically for the selected cards and listening situation while online. Offline availability depends on which recordings the browser has saved.
 
-To regenerate dialogue recordings after editing `scripts/listening.py` or its source material, run `python scripts/gen_dialogues.py` with VOICEVOX models `1.vvm` and `12.vvm` under `VOICEVOX_DIR/vvm/vvms` and ffmpeg on PATH. Rebuild afterward.
+**Smart Furigana** shows readings above unfamiliar kanji throughout Renshuu. As you study cards in [JFT Kanji](https://xzhrael.github.io/ravenkana/kanji/jft-basic/study/), the readings for those characters disappear. Some words have a single reading that stays visible until you’ve studied every character in the word.
+
+In [Dokkai](https://xzhrael.github.io/ravenkana/kotoba/mnn-1/study/?renshuu=dokkai), choose **Reading** for 20 short, medium and long texts or **Practice** for comprehension questions. Tap an underlined word for its Indonesian meaning, select **Translation** to see each sentence in Indonesian, or bookmark the text to revisit it. In conversations, tap A or B to hear just that turn.
+
+The turtle switches between normal and slow recordings in Reading and Fukushuu. In question rounds, it plays audio at 0.75× speed. Bunpou and Dokkai Practice reveal audio after you answer. In Sakubun, open the model answer to listen to it.
+
+To regenerate audio, put VOICEVOX models `1.vvm` and `12.vvm` under `VOICEVOX_DIR/vvm/vvms` and ffmpeg on PATH. Run `python scripts/gen_dialogues.py` for Choukai, add `--reading` for the reading library and its individual turns, or `--exercises` for Bunpou, Dokkai Practice and Sakubun. Rebuild afterward.
 
 ## Local setup
 
@@ -99,7 +105,7 @@ GitHub Actions scans the Git history and static export with Gitleaks, runs the t
 
 ## Credits
 
-- Choukai speaker B: **VOICEVOX:雀松朱司** · [Voice library](https://voicevox.hiroshiba.jp/product/wakamatsu_akashi/)
+- Speaker B in Choukai, Bunpou and Dokkai: **VOICEVOX:雀松朱司** · [Voice library](https://voicevox.hiroshiba.jp/product/wakamatsu_akashi/)
 
 - **VOICEVOX:冥鳴ひまり** · [VOICEVOX terms](https://github.com/VOICEVOX/voicevox_vvm/blob/0.16.1/TERMS.txt) · [Voice library terms](https://meimeihimari.wixsite.com/himari/terms-of-use)
 - [Klee One](dist/fonts/KleeOne-OFL.txt) and [Zen Maru Gothic](dist/fonts/ZenMaruGothic-OFL.txt) · SIL Open Font License 1.1

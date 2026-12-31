@@ -534,6 +534,7 @@ function paint() {
   card.style.transform = "";
   renderCard({
     word: w,
+    review: exercise === "fukushuu",
     study: S.mode === "study",
     kanjiOnly: source === "kanji",
     label: label(ch),

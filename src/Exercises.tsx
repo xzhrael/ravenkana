@@ -1,4 +1,10 @@
 import { useEffect, useState } from "react";
+import { Ruby, studiedKanji } from "./Furigana";
+import { Dokkai, audioPath, turnPath } from "./Reading";
+import turns from "../data/reading-turns.json";
+import { Turtle } from "./Flashcard";
+import peaks from "../data/reading-peaks.json";
+import { ExerciseTile } from "./ExerciseTile";
 import { Brand, Icon, color, sources, type LibraryState, type Word, type Source } from "./App";
 import paths from "../data/routes.json";
 import {
@@ -216,7 +222,15 @@ function Cards({ state, mode, startReview, visit }: Props) {
   );
 }
 
-function Player({ question }: { question: Question }) {
+function Player(props: { question: Question } | { story: number; onTurn: (n: number) => void }) {
+  const [slow, setSlow] = useState(false);
+  const narration = "story" in props;
+  const file = narration ? `${props.story}${slow ? "-slow" : ""}` : "";
+  const track = narration
+    ? { bars: peaks[file as keyof typeof peaks], split: 0 }
+    : props.question.track!;
+  const single = !track.split;
+  const id = single ? "narration" : "dialogue";
   const [playing, play] = useState(false);
   const [time, seek] = useState(0);
   const [duration, measure] = useState(0);
@@ -246,9 +260,41 @@ function Player({ question }: { question: Question }) {
       document.removeEventListener("keydown", escape);
     };
   }, [open]);
-  const media = () => document.getElementById("dialogue") as HTMLAudioElement;
-  const track = question.track!;
+  const media = () => document.getElementById(id) as HTMLAudioElement;
   const [solo, setSolo] = useState<number | null>(null);
+  const starts = (turns as Record<string, number[]>)[file];
+  const clip = () => document.getElementById("readingTurn") as HTMLAudioElement | null;
+  const active = starts ? (solo ?? starts.filter((start) => start <= time).length - 1) : -1;
+  const onTurn = narration ? props.onTurn : undefined;
+  useEffect(() => {
+    onTurn?.(playing ? active : -1);
+  }, [playing, active, onTurn]);
+  useEffect(() => {
+    if (!starts) return;
+    const el = media();
+    const lineAudio = clip()!;
+    function line(event: Event) {
+      const n = (event as CustomEvent<number>).detail;
+      if ((!el.paused || !lineAudio.paused) && n === active) {
+        el.pause();
+        lineAudio.pause();
+        return;
+      }
+      if (starts[n] === undefined) return;
+      el.pause();
+      el.currentTime=0;
+      lineAudio.volume = el.volume;
+      lineAudio.src = turnPath(file, n);
+      setSolo(n);
+      fail(false);
+      seek(starts[n]);
+      lineAudio.play().catch((err) => {
+        if (err.name !== "AbortError") fail(true);
+      });
+    }
+    el.addEventListener("playturn", line);
+    return () => el.removeEventListener("playturn", line);
+  }, [starts, active, file]);
   const boundary = duration ? Math.round((track.bars.length * track.split) / duration) : 32;
   function playLine(index: number) {
     const el = media();
@@ -261,22 +307,27 @@ function Player({ question }: { question: Question }) {
     seek(el.currentTime);
     el.play().catch(() => fail(true));
   }
-  const clock = (n: number) => `0:${String(Math.floor(n)).padStart(2, "0")}`;
+  const clock = (n: number) => `${Math.floor(n / 60)}:${String(Math.floor(n % 60)).padStart(2, "0")}`;
   useEffect(() => {
     const el = media();
     el.volume = slider.valueAsNumber / 100;
-    return () => el.pause();
+    const lineAudio = clip();
+    return () => {
+      el.pause();
+      lineAudio?.pause();
+    };
   }, []);
   return (
-    <div className="player">
+    <div className={single ? "player narration" : "player"}>
       <audio
         hidden
-        id="dialogue"
+        id={id}
         preload="metadata"
-        src={question.audio}
+        src={narration ? audioPath(props.story, false) : props.question.audio}
         onLoadedMetadata={(e) => measure(e.currentTarget.duration)}
         onTimeUpdate={({ currentTarget: el }) => {
-          if (solo === 0 && el.currentTime >= track.split - 0.15) {
+          if (starts && solo !== null) return;
+          if (!narration && solo === 0 && el.currentTime >= track.split - 0.15) {
             el.pause();
             setSolo(null);
             el.currentTime = track.split;
@@ -285,48 +336,88 @@ function Player({ question }: { question: Question }) {
         }}
         onEnded={() => setSolo(null)}
         onPlay={() => play(true)}
-        onPause={() => play(false)}
+        onPause={() => {
+          if (clip()?.paused !== false) play(false);
+        }}
         onError={() => fail(true)}
       />
-      <div className="voices">
-        {["A", "B"].map((name, index) => {
-          const bars = index ? track.bars.slice(boundary) : track.bars.slice(0, boundary);
-          const progress = index ? (time - track.split) / (duration - track.split) : time / track.split;
-          const active = playing && (solo ?? Number(time >= track.split)) === index;
-          const pause = active && solo === index;
-          return (
-            <button
-              key={name}
-              disabled={!duration || failed}
-              aria-label={`${pause ? "Pause" : "Play"} speaker ${name}`}
-              onClick={() => playLine(index)}
-            >
-              <b className={active ? "speaking" : ""}>{name}</b>
-              <span>
-                {bars.map((h, i) => (
-                  <i
-                    key={i}
-                    style={{
-                      height: `${10 + h * 0.9}%`,
-                      background:
-                        (solo === null || solo === index) && i / bars.length < progress
-                          ? "var(--sun)"
-                          : "#afa3dc",
-                    }}
-                  />
-                ))}
-              </span>
-              <Icon path={pause ? "M8 5v14M16 5v14" : "M6 4v16l13-8z"} />
-            </button>
-          );
-        })}
-      </div>
+      {starts && (
+        <audio
+          hidden
+          id="readingTurn"
+          onPlay={() => play(true)}
+          onPause={() => {
+            if (media()?.paused) play(false);
+          }}
+          onEnded={() => {
+            setSolo(null);
+            seek(0);
+          }}
+          onError={()=>fail(true)}
+          onTimeUpdate={(e) => {
+            if (solo !== null) seek(starts[solo] + e.currentTarget.currentTime);
+          }}
+        />
+      )}
+      {single ? (
+        <div className="voices" aria-hidden="true">
+          <span>
+            {track.bars.map((h, i) => (
+              <i
+                key={i}
+                style={{
+                  height: `${10 + h * 0.9}%`,
+                  background:
+                    duration && i / track.bars.length < time / duration ? "var(--sun)" : "#afa3dc",
+                }}
+              />
+            ))}
+          </span>
+        </div>
+      ) : (
+        <div className="voices">
+          {["A", "B"].map((name, index) => {
+            const bars = index ? track.bars.slice(boundary) : track.bars.slice(0, boundary);
+            const progress = index
+              ? (time - track.split) / (duration - track.split)
+              : time / track.split;
+            const active = playing && (solo ?? Number(time >= track.split)) === index;
+            const pause = active && solo === index;
+            return (
+              <button
+                key={name}
+                disabled={!duration || failed}
+                aria-label={`${pause ? "Pause" : "Play"} speaker ${name}`}
+                onClick={() => playLine(index)}
+              >
+                <b className={active ? "speaking" : ""}>{name}</b>
+                <span>
+                  {bars.map((h, i) => (
+                    <i
+                      key={i}
+                      style={{
+                        height: `${10 + h * 0.9}%`,
+                        background:
+                          (solo === null || solo === index) && i / bars.length < progress
+                            ? "var(--sun)"
+                            : "#afa3dc",
+                      }}
+                    />
+                  ))}
+                </span>
+                <Icon path={pause ? "M8 5v14M16 5v14" : "M6 4v16l13-8z"} />
+              </button>
+            );
+          })}
+        </div>
+      )}
       <div className="transport">
         <button
           className="btn play-dialogue"
-          aria-label={playing ? "Pause dialogue" : "Play dialogue"}
+          aria-label={`${playing ? "Pause" : "Play"} ${id}`}
           disabled={failed}
           onClick={() => {
+            if (playing && starts && solo !== null) return clip()?.pause();
             if (playing) return media().pause();
             if (solo !== null) media().currentTime = 0;
             setSolo(null);
@@ -339,12 +430,13 @@ function Player({ question }: { question: Question }) {
         </button>
         <input
           type="range"
-          aria-label="Dialogue position"
+          aria-label={single ? "Narration position" : "Dialogue position"}
           max={duration}
           step=".01"
           value={time}
           disabled={!duration}
           onChange={(e) => {
+            clip()?.pause();
             setSolo(null);
             media().currentTime = e.target.valueAsNumber;
             seek(media().currentTime);
@@ -354,8 +446,47 @@ function Player({ question }: { question: Question }) {
           {clock(time)} / {clock(duration)}
         </small>
         <button
+          className="ico say"
+          aria-pressed={slow}
+          aria-label="Play slowly"
+          onClick={() => {
+            const el = media();
+            if (!narration) {
+              setSlow(!slow);
+              el.playbackRate = slow ? 1 : 0.75;
+              el.play().catch(() => fail(true));
+              return;
+            }
+            if (starts && solo !== null) {
+              const lineAudio = clip()!;
+              setSlow(!slow);
+              el.src = audioPath(props.story, !slow);
+              lineAudio.src = turnPath(`${props.story}${slow ? "" : "-slow"}`, solo);
+              lineAudio.play().catch((err) => {
+                if (err.name !== "AbortError") fail(true);
+              });
+              return;
+            }
+            const fraction = el.duration && !el.ended ? el.currentTime / el.duration : 0;
+            el.pause();
+            fail(false);
+            setSlow(!slow);
+            setSolo(null);
+            el.src = audioPath(props.story, !slow);
+            el.onloadedmetadata = () => {
+              el.currentTime = fraction * el.duration;
+              el.onloadedmetadata = null;
+            };
+            el.play().catch((err) => {
+              if (err.name !== "AbortError") fail(true);
+            });
+          }}
+        >
+          <Turtle />
+        </button>
+        <button
           className="ico"
-          aria-label="Dialogue volume"
+          aria-label={single ? "Narration volume" : "Dialogue volume"}
           id="dialogueVolume"
           aria-controls={open ? "dialogueLevel" : undefined}
           aria-expanded={open}
@@ -382,6 +513,8 @@ function Player({ question }: { question: Question }) {
               slider.dispatchEvent(new Event("input"));
               volume(slider.valueAsNumber);
               media().volume = slider.valueAsNumber / 100;
+              const lineAudio = clip();
+              if (lineAudio) lineAudio.volume = media().volume;
             }}
           />
           {level}%
@@ -424,15 +557,17 @@ function Quiz({
   const setAnswer = (answer: string) => change({ answer });
   const correct = writing || answer === choices[0];
   const [before, after] = a.split(`[${solution}]`);
+  const [known] = useState(studiedKanji);
+  const ruby = (text: string, kana?: string) => <Ruby text={text} known={known} kana={kana} />;
   const transcript = (grammar || audio) && (
     <div className="conversation">
       {[
         <>
-          {before}
-          {answer ? grammar ? <mark>{solution}</mark> : solution : "（　）"}
-          {after}
+          {ruby(before, audio ? reading.split("／ ")[0] : undefined)}
+          {grammar && (answer ? <mark>{ruby(solution)}</mark> : "（　）")}
+          {after && ruby(after)}
         </>,
-        b,
+        ruby(b, reading.split("／ ")[1]),
       ].map((line, i) => (
         <div key={i}>
           <b>{"AB"[i]}</b>
@@ -440,9 +575,6 @@ function Quiz({
             <p lang="ja">{line}</p>
             {answer && (
               <>
-                {reading.split("／ ")[i] !== (i ? b : before + solution + (after ?? "")) && (
-                  <small lang="ja">{reading.split("／ ")[i]}</small>
-                )}
                 <p lang="id">{meaning.split(" / ")[i]}</p>
               </>
             )}
@@ -456,7 +588,7 @@ function Quiz({
       {writing ? (
         <>
           <label>
-            {task}
+            {ruby(task)}
             <textarea
               value={draft}
               readOnly={!!answer}
@@ -472,10 +604,11 @@ function Quiz({
             </button>
           ) : (
             <>
-              <h2>Reibun · 例文</h2>
+              <h2>Reibun · {ruby("例文")}</h2>
               <p className="passage" lang="ja">
-                {sample}
+                {ruby(sample)}
               </p>
+              <Player question={item} />
               <p>Did you include the following?</p>
               {checks.split("/").map((check) => (
                 <label className="review-toggle" key={check}>
@@ -490,7 +623,7 @@ function Quiz({
                       })
                     }
                   />
-                  {check}
+                  {ruby(check)}
                 </label>
               ))}
             </>
@@ -504,10 +637,10 @@ function Quiz({
             transcript
           ) : (
             <p className="passage" lang="ja">
-              {passage}
+              {ruby(passage)}
             </p>
           )}
-          <h2>{grammar ? "Complete the dialogue." : audio ? listen : question}</h2>
+          <h2>{grammar ? "Complete the dialogue." : ruby(audio ? listen : question)}</h2>
           <div className="choices">
             {order.map((option, i) => (
               <button
@@ -519,7 +652,7 @@ function Quiz({
                 }
               >
                 <b>{"ABC"[i]}</b>
-                <span lang={grammar ? "ja" : "en"}>{option}</span>
+                <span lang={grammar ? "ja" : "en"}>{ruby(option)}</span>
                 {answer && (option === choices[0] ? " ✓" : option === answer ? " ×" : "")}
               </button>
             ))}
@@ -528,7 +661,8 @@ function Quiz({
             <div role="status" className="explain">
               <h2>{correct ? "Correct" : "Not quite"}</h2>
               {audio && transcript}
-              {!audio && <p>{grammar ? reason : evidence}</p>}
+              {!audio && <p>{ruby(grammar ? reason : evidence)}</p>}
+              {!audio && <Player question={item} />}
             </div>
           )}
         </>
@@ -598,11 +732,11 @@ function Situations({ mode }: Props) {
     };
   }, [audio, bank]);
   useEffect(() => {
-    if (!audio || offline || !current) return;
+    if (offline || !current) return;
     let cancelled = false;
     const paths = [
       ...list.slice(pos),
-      ...bank.filter((q) => q.topic === topic && eligible(q, round!.filter)).map((q) => q.code),
+      ...bank.filter((q) => audio && q.topic === topic && eligible(q, round!.filter)).map((q) => q.code),
     ];
     prepareAudio(
       paths.map((key) => byKey.get(key)!.audio!),
@@ -723,20 +857,16 @@ function Situations({ mode }: Props) {
                 (q) => !available || available.has(q.code),
               ).length;
               return (
-                <button
-                  className="tile"
-                  data-mode="study"
-                  style={color(i * 5 + 1)}
+                <ExerciseTile
+                  index={i}
+                  item={item}
                   key={item[0]}
                   disabled={!playable}
                   onClick={() => begin(i)}
                 >
-                  <Label item={item} />
-                  <span className="new-count">
-                    {fresh.length ? `${fresh.length} new` : "All seen"}
-                    {available ? ` · ${playable} offline` : ""}
-                  </span>
-                </button>
+                  {fresh.length ? `${fresh.length} new` : "All seen"}
+                  {available ? ` · ${playable} offline` : ""}
+                </ExerciseTile>
               );
             })}
         </div>
@@ -845,7 +975,10 @@ export function exercisesPage(
           <div className="collection">
             <h1>{name}</h1>
             <p>
-              <b lang="ja">{ja}</b> · {description}
+              <b lang="ja">
+                <Ruby text={ja} known={studiedKanji()} />
+              </b>{" "}
+              · {description}
             </p>
           </div>
         </header>
@@ -865,6 +998,10 @@ export function exercisesPage(
           </div>
         ) : mode === "fukushuu" ? (
           <Cards {...props} />
+        ) : mode === "dokkai" ? (
+          <Dokkai renderPlayer={(story, onTurn) => <Player story={story} onTurn={onTurn} />}>
+            <Situations {...props} />
+          </Dokkai>
         ) : (
           <Situations {...props} />
         )}
@@ -874,7 +1011,10 @@ export function exercisesPage(
             Back
           </a>
         )}
-        <footer>VOICEVOX:冥鳴ひまり{mode === "choukai" && " · VOICEVOX:雀松朱司"}</footer>
+        <footer>
+          VOICEVOX:冥鳴ひまり
+          {(mode === "choukai" || mode === "dokkai" || mode === "bunpou") && " · VOICEVOX:雀松朱司"}
+        </footer>
       </div>
     </section>
   );

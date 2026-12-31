@@ -53,7 +53,13 @@ Pilih satu situasi atau **Mix situations** untuk mengerjakan hingga enam soal. S
 
 PWA menyimpan soal saat pemasangan. Saat online, audio untuk kartu dan situasi Choukai yang dipilih dimuat otomatis. Ketersediaan offline bergantung pada rekaman yang sudah disimpan browser.
 
-Setelah mengubah `scripts/listening.py` atau materi sumbernya, jalankan `python scripts/gen_dialogues.py` dengan model VOICEVOX `1.vvm` dan `12.vvm` di `VOICEVOX_DIR/vvm/vvms` serta ffmpeg di PATH. Lalu build ulang.
+**Smart Furigana** menampilkan cara baca di atas kanji yang belum kamu pelajari di seluruh Renshuu. Setelah kamu mempelajari kartu di [Kanji JFT](https://xzhrael.github.io/ravenkana/kanji/jft-basic/study/), furigana untuk karakter tersebut menghilang. Jika satu cara baca mencakup beberapa kanji sekaligus, furigana tetap terlihat sampai kamu mempelajari semua kanji dalam kata itu.
+
+Di [Dokkai](https://xzhrael.github.io/ravenkana/kotoba/mnn-1/study/?renshuu=dokkai), pilih **Reading** untuk 20 bacaan pendek, sedang, dan panjang, atau **Practice** untuk latihan pemahaman. Ketuk kata bergaris bawah untuk melihat artinya, pilih **Translation** untuk menampilkan terjemahan tiap kalimat, atau tandai bacaan dengan ikon bookmark. Dalam percakapan, ketuk A atau B untuk mendengar bagian itu saja.
+
+Di Reading dan Fukushuu, tombol kura-kura memutar rekaman pelan. Dalam putaran soal, tombol itu memutar audio dengan kecepatan 0,75×. Audio Bunpou dan Dokkai Practice muncul setelah kamu menjawab. Audio Sakubun tersedia saat kamu membuka contoh jawaban.
+
+Untuk merekam ulang, siapkan model VOICEVOX `1.vvm` dan `12.vvm` di `VOICEVOX_DIR/vvm/vvms` serta ffmpeg di PATH. Jalankan `python scripts/gen_dialogues.py` untuk Choukai, tambahkan `--reading` untuk bacaan beserta klip percakapannya, atau `--exercises` untuk Bunpou, Dokkai Practice, dan Sakubun. Lalu build ulang.
 
 ## Menjalankan proyek
 
@@ -99,7 +105,7 @@ GitHub Actions memindai riwayat Git dan hasil build dengan Gitleaks, menjalankan
 
 ## Kredit
 
-- Pembicara B Choukai: **VOICEVOX:雀松朱司** · [Pustaka suara](https://voicevox.hiroshiba.jp/product/wakamatsu_akashi/)
+- Pembicara B di Choukai, Bunpou, dan Dokkai: **VOICEVOX:雀松朱司** · [Pustaka suara](https://voicevox.hiroshiba.jp/product/wakamatsu_akashi/)
 
 - **VOICEVOX:冥鳴ひまり** · [Ketentuan VOICEVOX](https://github.com/VOICEVOX/voicevox_vvm/blob/0.16.1/TERMS.txt) · [Ketentuan pustaka suara](https://meimeihimari.wixsite.com/himari/terms-of-use)
 - [Klee One](dist/fonts/KleeOne-OFL.txt) dan [Zen Maru Gothic](dist/fonts/ZenMaruGothic-OFL.txt) · SIL Open Font License 1.1

@@ -59,20 +59,25 @@ def build(data_only=False):
         shutil.copyfile(src / name, DIST / name)
         files.append(name)
     files.extend(f"fonts/{p.name}" for p in sorted((DIST / "fonts").iterdir()) if p.suffix in (".woff2", ".css"))
-    tracks = json.loads((DATA / "tracks.json").read_text())
+    tracks = json.loads((DATA / "exercise-tracks.json").read_text())
+    tracks["choukai"] = json.loads((DATA / "tracks.json").read_text())
+    for name, starts in json.loads((DATA/"reading-turns.json").read_text()).items():
+        for n in range(len(starts)):
+            if not (DIST/f"audio/reading/turns/{name}-{n}.mp3").is_file():
+                raise ValueError("Regenerate reading clips with scripts/reading_peaks.py")
     preview = []
     for mode, records in compile_bank().items():
+        if len(tracks[mode]) != len(records):
+            raise ValueError(f"Regenerate {mode} audio")
         for r in records:
             r["code"] = hashlib.sha256(r["data"][0].encode()).hexdigest()[:16]
-            if mode == "choukai":
-                audio = DIST / f"audio/choukai/{r['id']+1}.mp3"
-                r["track"] = tracks[r["id"]]
-                transcript = "".join(r["data"][:2]).encode()
-                if r["track"]["script"] != hashlib.sha256(transcript).hexdigest()[:16]:
-                    raise ValueError(f"Regenerate recording: {audio}")
-                r["audio"] = f"audio/choukai/{audio.name}?v={hashlib.sha256(audio.read_bytes()).hexdigest()[:12]}"
-        if mode == "choukai" and len(tracks) != len(records):
-            raise ValueError("Regenerate Choukai audio")
+            audio = DIST / f"audio/{mode}/{r['id']+1}.mp3"
+            r["track"] = tracks[mode][r["id"]]
+            data = r["data"]
+            transcript = "".join(data[:2]) if mode in ("bunpou","choukai") else data[int(mode=="sakubun")]
+            if r["track"].pop("script") != hashlib.sha256(transcript.encode()).hexdigest()[:16]:
+                raise ValueError(f"Regenerate recording: {audio}")
+            r["audio"] = f"audio/{mode}/{audio.name}?v={hashlib.sha256(audio.read_bytes()).hexdigest()[:12]}"
         path = f"api/v1/exercises/{mode}.json"
         write(DIST / path, encode(records))
         files.append(path)

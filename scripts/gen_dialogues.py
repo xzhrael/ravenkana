@@ -18,6 +18,77 @@ syn = Synthesizer(Onnxruntime.load_once(filename=str(runtime)), OpenJtalk(str(ba
 for n in (1, 12):
     with VoiceModelFile.open(str(base / f"vvm/vvms/{n}.vvm")) as model:
         syn.load_voice_model(model)
+if "--exercises" in sys.argv:
+    from bank import compile_bank
+    from functools import lru_cache
+
+    @lru_cache(maxsize=128)
+    def render(text, speaker):
+        text = text.replace("市場", "いちば").replace("十分前", "じゅっぷんまえ").replace("十分ほど","じゅっぷんほど")
+        q = syn.create_audio_query(text, speaker)
+        q.speed_scale = 0.9
+        with wave.open(io.BytesIO(syn.synthesis(q, speaker))) as f:
+            assert f.getframerate() == 24000 and f.getnchannels() == 1
+            return f.readframes(f.getnframes())
+
+    metadata = {}
+    for mode, records in compile_bank().items():
+        if mode == "choukai":
+            continue
+        folder = Path("dist/audio") / mode
+        folder.mkdir(parents=True, exist_ok=True)
+        metadata[mode] = []
+        for r in records:
+            data = r["data"]
+            texts = data[:2] if mode == "bunpou" else [data[int(mode == "sakubun")]]
+            pcm = bytearray()
+            split = 0
+            for text, voice in zip(texts, (14, 52)):
+                if voice == 52:
+                    pcm.extend(bytes(14400))
+                    split = round(len(pcm)/48000, 3)
+                pcm.extend(render(text.replace("[","").replace("]",""),voice))
+            samples = memoryview(bytes(pcm)).cast("h")
+            peaks = [max(map(abs, samples[k*len(samples)//64:(k+1)*len(samples)//64])) for k in range(64)]
+            metadata[mode].append(dict(script=hashlib.sha256("".join(texts).encode()).hexdigest()[:16],
+                                       split=split, bars=[round(100*p/max(peaks)) for p in peaks]))
+            subprocess.run(["ffmpeg","-v","error","-y","-f","s16le","-ar","24000","-ac","1","-i","-",
+                            "-b:a","48k",str(folder/f"{r['id']+1}.mp3")],input=pcm,check=True)
+        print(mode,len(records),flush=True)
+    Path("data/exercise-tracks.json").write_text(json.dumps(metadata)+"\n",encoding="utf8")
+    sys.exit()
+if "--reading" in sys.argv:
+    folder = Path("dist/audio/reading")
+    folder.mkdir(parents=True, exist_ok=True)
+    turns = {}
+    for i, row in enumerate(Path("data/stories.txt").read_text(encoding="utf8").splitlines()):
+        kind, _, _, text, _, _ = row.split("|")
+        conversation = kind == "Conversation"
+        lines = text.replace("十分早く","じゅっぷん早く").replace("市場で","いちばで").split("\\n")
+        if not conversation:
+            lines = [s+"。" for s in lines[0].split("。") if s]
+        queries = []
+        for n,line in enumerate(lines):
+            voice = 52 if conversation and n%2 else 14
+            queries.append((syn.create_audio_query(line.strip("「」"), voice),voice))
+        for speed, suffix in [(0.95,""), (0.72,"-slow")]:
+            pcm = bytearray()
+            starts = []
+            for query,voice in queries:
+                query.speed_scale = speed
+                starts.append(round(len(pcm)/48000,3))
+                with wave.open(io.BytesIO(syn.synthesis(query,voice))) as f:
+                    assert f.getframerate()==24000 and f.getnchannels()==1
+                    pcm.extend(f.readframes(f.getnframes()))
+                pcm.extend(bytes(14400 if conversation else 4800))
+            if conversation:
+                turns[f"{i}{suffix}"] = starts
+            subprocess.run(["ffmpeg","-v","error","-y","-f","s16le","-ar","24000","-ac","1","-i","-","-b:a","64k",str(folder/f"{i}{suffix}.mp3")],
+                           input=pcm,check=True)
+    Path("data/reading-turns.json").write_text(json.dumps(turns)+"\n",encoding="utf8")
+    from reading_peaks import generate
+    generate()
+    sys.exit()
 out = Path("dist/audio/choukai")
 out.mkdir(parents=True, exist_ok=True)
 pronunciations = {"袋はいりますか。": "袋は、要りますか。", "十分ぐらいです。": "じゅっぷんぐらいです。"}
