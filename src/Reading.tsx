@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import source from "../data/stories.txt?raw";
 import { prepareAudio, readLocal, store } from "./bank";
-import { Ruby, studiedKanji } from "./Furigana";
+import { Ruby, masteredKanji } from "./Furigana";
 import { ExerciseTile } from "./ExerciseTile";
 import { Icon } from "./App";
 
@@ -25,7 +25,7 @@ export const turnPath = (file: string, n: number) => `audio/reading/turns/${file
 type AudioProps = { renderPlayer: (index: number, onTurn: (n: number) => void) => ReactNode };
 function Article({ index, close, renderPlayer }: AudioProps & { index: number; close: () => void }) {
   const [kind, title, level, text, translation, words] = stories[index];
-  const [known] = useState(studiedKanji);
+  const [known] = useState(masteredKanji);
   const [translated, setTranslated] = useState(false);
   const [active, setActive] = useState(-1);
   const conversation = kind === "Conversation";

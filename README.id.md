@@ -57,7 +57,7 @@ Pilih satu situasi atau **Mix situations** untuk mengerjakan hingga enam soal. S
 
 PWA menyimpan soal saat pemasangan. Saat online, audio untuk kartu dan situasi Choukai yang dipilih dimuat otomatis. Ketersediaan offline bergantung pada rekaman yang sudah disimpan browser.
 
-**Smart Furigana** menampilkan cara baca di atas kanji yang belum kamu pelajari di seluruh Renshuu. Setelah kamu mempelajari kartu di [Kanji JFT](https://xzhrael.github.io/ravenkana/kanji/jft-basic/study/), furigana untuk karakter tersebut menghilang. Jika satu cara baca mencakup beberapa kanji sekaligus, furigana tetap terlihat sampai kamu mempelajari semua kanji dalam kata itu.
+**Smart Furigana** mengikuti centang hijau di [Kanji Practice](https://xzhrael.github.io/ravenkana/kanji/jft-basic/practice/) untuk ukuran set yang aktif. Jawab semua kartu dalam satu set penuh dengan benar pada percobaan pertama agar furigana untuk kanji tersebut hilang di Reibun dan Renshuu. Progres Study tidak berpengaruh. Jika satu cara baca mencakup beberapa kanji sekaligus, furigana tetap terlihat sampai semua kanji itu masuk dalam set yang sudah dicentang.
 
 Di [Dokkai](https://xzhrael.github.io/ravenkana/kotoba/mnn-1/study/?renshuu=dokkai), pilih **Reading** untuk 20 bacaan pendek, sedang, dan panjang, atau **Practice** untuk latihan pemahaman. Ketuk kata bergaris bawah untuk melihat artinya, pilih **Translation** untuk menampilkan terjemahan tiap kalimat, atau tandai bacaan dengan ikon bookmark. Dalam percakapan, ketuk A atau B untuk mendengar bagian itu saja.
 

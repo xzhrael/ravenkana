@@ -4,7 +4,7 @@ import { Icon, type Word } from "./App";
 import { useEffect, useState } from "react";
 import { prepareAudio } from "./bank";
 
-import { Ruby, studiedKanji } from "./Furigana";
+import { Ruby, masteredKanji } from "./Furigana";
 type Props = {
   word: Word;
   example?: [string, string, string, string];
@@ -83,7 +83,7 @@ function Flashcard({
   const japanese = (
     <>
       <span className={`word ${size}`} lang="ja">
-        {review && kanji ? <Ruby text={main} kana={kana} known={studiedKanji()} /> : main}
+        {review && kanji ? <Ruby text={main} kana={kana} known={masteredKanji()} /> : main}
       </span>
       {!review && kanji && (prompt || !kanjiOnly) && (
         <span className="kana" lang="ja">
@@ -119,7 +119,7 @@ function Flashcard({
             ) : opened && example ? (
               <>
                 <span className="sentence" lang="ja">
-                  <Ruby text={example[0]} kana={example[1]} known={studiedKanji()} example />
+                  <Ruby text={example[0]} kana={example[1]} known={masteredKanji()} example />
                 </span>
                 <span lang="id">{example[2]}</span>
               </>

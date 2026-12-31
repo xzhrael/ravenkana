@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Ruby, studiedKanji } from "./Furigana";
+import { Ruby, masteredKanji } from "./Furigana";
 import { Dokkai, audioPath, turnPath } from "./Reading";
 import turns from "../data/reading-turns.json";
 import { Turtle } from "./Flashcard";
@@ -557,7 +557,7 @@ function Quiz({
   const setAnswer = (answer: string) => change({ answer });
   const correct = writing || answer === choices[0];
   const [before, after] = a.split(`[${solution}]`);
-  const [known] = useState(studiedKanji);
+  const [known] = useState(masteredKanji);
   const ruby = (text: string, kana?: string) => <Ruby text={text} known={known} kana={kana} />;
   const transcript = (grammar || audio) && (
     <div className="conversation">
@@ -976,7 +976,7 @@ export function exercisesPage(
             <h1>{name}</h1>
             <p>
               <b lang="ja">
-                <Ruby text={ja} known={studiedKanji()} />
+                <Ruby text={ja} known={masteredKanji()} />
               </b>{" "}
               · {description}
             </p>

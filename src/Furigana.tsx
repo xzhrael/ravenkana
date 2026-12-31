@@ -1,6 +1,5 @@
 import dictionary from "../data/ruby.txt?raw";
 import cards from "../data/kanji.txt?raw";
-import legacy from "../data/kanji_legacy.json";
 
 const sets = cards
   .trim()
@@ -27,26 +26,23 @@ const pattern = new RegExp(
   "g",
 );
 
-export function studiedKanji() {
+export function masteredKanji() {
   const known = new Set<string>();
-  function add(n: number) {
-    for (const c of words[n - 1] ?? "") if (/[一-龯]/.test(c)) known.add(c);
-  }
   try {
     const progress = (name: string) =>
-      JSON.parse(localStorage.getItem("kotoba.kanji." + name) ?? "null");
-    for (const n of progress("pdf.studied") ?? []) add(n);
-    const seen = progress("pdf.seen") ?? {};
-    let offset = 0;
-    sets.forEach((set, i) => {
-      for (let j = 0; j < Math.min(set.length, seen[i + 1] ?? 0); j++) add(offset + j + 1);
-      offset += set.length;
-    });
-    if (!progress("pdf.migrated")) {
-      const old = progress("seen") ?? {};
-      legacy.forEach((n, i) => {
-        if (i % 20 < old[1 + Math.floor(i / 20)]) add(n);
-      });
+      JSON.parse(localStorage.getItem("kotoba.kanji.pdf." + name) ?? "null");
+    const saved = progress("setSize");
+    const size = Number.isInteger(saved) && saved >= 1 && saved <= 30 ? saved : 10;
+    const perfect = progress(size === 20 ? "perfect" : `size${size}.perfect`);
+    if (!perfect) return known;
+    // The original 20-card grid starts a new set after PDF card 613.
+    const count = size === 20 ? sets.length : Math.ceil(words.length / size);
+    for (let i = 0; i < count; i++) {
+      const group = size === 20 ? sets[i] : words.slice(i * size, (i + 1) * size);
+      if (perfect[i + 1] !== group.length) continue;
+      for (const word of group) {
+        for (const c of word) if (/[一-龯]/.test(c)) known.add(c);
+      }
     }
   } catch {
     return known;

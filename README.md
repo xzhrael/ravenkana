@@ -57,7 +57,7 @@ Pick one situation or **Mix situations** for up to six questions. Changing filte
 
 The PWA caches questions on installation. Audio loads automatically for the selected cards and listening situation while online. Offline availability depends on which recordings the browser has saved.
 
-**Smart Furigana** shows readings above unfamiliar kanji throughout Renshuu. As you study cards in [JFT Kanji](https://xzhrael.github.io/ravenkana/kanji/jft-basic/study/), the readings for those characters disappear. Some words have a single reading that stays visible until you’ve studied every character in the word.
+**Smart Furigana** follows the green checks in [Kanji Practice](https://xzhrael.github.io/ravenkana/kanji/jft-basic/practice/) for your current set size. Get every card in a full set right on the first try to hide readings for those kanji in Reibun and Renshuu. Study progress has no effect. A shared reading stays visible until all its kanji belong to checked sets.
 
 In [Dokkai](https://xzhrael.github.io/ravenkana/kotoba/mnn-1/study/?renshuu=dokkai), choose **Reading** for 20 short, medium and long texts or **Practice** for comprehension questions. Tap an underlined word for its Indonesian meaning, select **Translation** to see each sentence in Indonesian, or bookmark the text to revisit it. In conversations, tap A or B to hear just that turn.
 
