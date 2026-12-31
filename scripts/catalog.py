@@ -1,5 +1,6 @@
 """Read the same ordered cards and audio offsets for the API and Pages."""
 import json
+import hashlib
 from pathlib import Path
 
 from scripts.build_data import extra, read_booklet, read_groups
@@ -29,6 +30,19 @@ def collection(name, groups, first):
     return result
 
 
+def reibun():
+    result = {}
+    for row in (DATA / "reibun.txt").read_text(encoding="utf8").splitlines():
+        keys, sentence, kana, meaning = row.split("|")
+        name = hashlib.sha256((sentence + kana).encode()).hexdigest()[:16]
+        for key in json.loads(keys):
+            identity = tuple(key)
+            if identity in result:
+                raise ValueError(f"Duplicate Reibun: {identity}")
+            result[identity] = (sentence, kana, meaning, name)
+    return result
+
+
 def load_catalog(booklet=None):
     book = read_booklet(DATA / "words.txt") if booklet is None else booklet
     library = {"mnn1": collection("", book, 1)}
@@ -44,4 +58,8 @@ def load_catalog(booklet=None):
             chapter["booklet"] = len(chapter["words"])
             for key in ("words", "normal", "slow"):
                 chapter[key].extend(added[n][key])
+    examples = reibun()
+    for groups in library.values():
+        for group in groups.values():
+            group["examples"] = [examples[(k, j, m)] for k, j, _, m in group["words"]]
     return library

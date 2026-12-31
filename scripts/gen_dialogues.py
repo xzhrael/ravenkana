@@ -18,6 +18,36 @@ syn = Synthesizer(Onnxruntime.load_once(filename=str(runtime)), OpenJtalk(str(ba
 for n in (1, 12):
     with VoiceModelFile.open(str(base / f"vvm/vvms/{n}.vvm")) as model:
         syn.load_voice_model(model)
+if "--reibun" in sys.argv:
+    folder = Path("dist/audio/reibun")
+    folder.mkdir(parents=True, exist_ok=True)
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from scripts.catalog import reibun
+    pronunciations = {
+        "ちちはかいしゃいん": "父は会社員", "あねはいしゃ": "姉は医者",
+        "かいぎちゅうは": "会議中は", "このかかくは": "この価格は",
+        "かれは": "彼は", "なのかは": "七日は", "あには": "兄は",
+        "うんどうは": "運動は", "ほかのいろは": "ほかの色は",
+        "すきないろは": "好きな色は", "でんちははこ": "電池は箱",
+        "ははに": "母に", "ははと": "母と", "ははが": "母が",
+        "ははから": "母から", "ははのひ": "母の日", "はははるす": "母は留守",
+        "はこのなか": "箱の中", "はこが": "箱が", "はをみがき": "歯を磨き",
+        "はがおちます": "葉が落ちます", "とはなします": "と話します",
+        "とはなす": "と話す", "ではなします": "で話します", "からはなれた": "から離れた",
+    }
+    tracks = {name: kana for _, kana, _, name in reibun().values()}
+    for name, kana in tracks.items():
+        if "--resume" in sys.argv and all((folder/f"{name}{s}.mp3").is_file() for s in ("","-slow")):
+            continue
+        spoken = kana
+        for pattern, replacement in pronunciations.items():
+            spoken = spoken.replace(pattern, replacement)
+        query = syn.create_audio_query(spoken, 14)
+        for speed, suffix in [(0.95, ""), (0.72, "-slow")]:
+            query.speed_scale = speed
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "-", "-b:a", "64k",
+                            str(folder / f"{name}{suffix}.mp3")], input=syn.synthesis(query, 14), check=True)
+    sys.exit()
 if "--exercises" in sys.argv:
     from bank import compile_bank
     from functools import lru_cache

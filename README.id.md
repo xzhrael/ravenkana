@@ -27,7 +27,11 @@
 | [Kotoba JFT-Basic A2](https://xzhrael.github.io/ravenkana/kotoba/jft-basic/study/) | 18 set | 613 |
 | [Kanji JFT-Basic A2](https://xzhrael.github.io/ravenkana/kanji/jft-basic/study/) | 76 set | 752 |
 
-**Study** mengikuti urutan buku atau set. Ketuk kartu atau tekan Spasi untuk membaliknya. Misalnya, bagian depan menampilkan 名前 dan なまえ, sedangkan bagian belakang menampilkan *nama* dan *namae*. Pilih **Continue** untuk kembali ke kartu terakhir.
+**Study** mengikuti urutan buku atau set. Ketuk kartu atau tekan Spasi untuk membaliknya. Di Kotoba, kana tampil di depan. Di Kanji, kana tampil di belakang bersama arti dan romaji. Pilih **Continue** untuk kembali ke kartu terakhir.
+
+Semua 3.522 kartu Study punya contoh kalimat **Reibun** di belakang. Coba kartu pertama di [Kotoba JFT](https://xzhrael.github.io/ravenkana/kotoba/jft-basic/study/). Ketuk pengeras suara untuk mendengar 魚 (*sakana*). Balik kartu, pilih **Reibun**, lalu ketuk pengeras suara untuk mendengar 魚を焼きます。(*Saya memanggang ikan.*). Tombol kura-kura memutar kalimat itu lebih pelan. Pilih **Meaning** agar kedua tombol kembali memutar kosakata.
+
+Kartu-kartu ini memakai 1.887 pasang rekaman normal dan pelan. Saat kamu membuka contoh dalam keadaan online, browser menyimpan kedua rekamannya jika ruang penyimpanan cukup. Tunggu sampai keduanya selesai dimuat sebelum beralih ke mode offline.
 
 **Practice** mengacak kartu pilihanmu. Pilih **Again** untuk mengulangi kartu atau **Got it** untuk melanjutkan. Centang hijau menandai bab atau set yang seluruh kartunya kamu jawab dengan benar pada percobaan pertama.
 
@@ -60,6 +64,8 @@ Di [Dokkai](https://xzhrael.github.io/ravenkana/kotoba/mnn-1/study/?renshuu=dokk
 Di Reading dan Fukushuu, tombol kura-kura memutar rekaman pelan. Dalam putaran soal, tombol itu memutar audio dengan kecepatan 0,75×. Audio Bunpou dan Dokkai Practice muncul setelah kamu menjawab. Audio Sakubun tersedia saat kamu membuka contoh jawaban.
 
 Untuk merekam ulang, siapkan model VOICEVOX `1.vvm` dan `12.vvm` di `VOICEVOX_DIR/vvm/vvms` serta ffmpeg di PATH. Jalankan `python scripts/gen_dialogues.py` untuk Choukai, tambahkan `--reading` untuk bacaan beserta klip percakapannya, atau `--exercises` untuk Bunpou, Dokkai Practice, dan Sakubun. Lalu build ulang.
+
+Tiap baris `data/reibun.txt` berisi daftar kunci JSON `[kana, kanji, arti Indonesia]`, kalimat, cara baca dalam kana, dan terjemahan. Gunakan `|` sebagai pemisah. Beberapa kartu bisa memakai satu kalimat. Jalankan `python scripts/gen_dialogues.py --reibun --resume` untuk membuat rekaman yang belum ada, lalu build ulang. Hilangkan `--resume` untuk merekam ulang semua contoh setelah mengubah aturan pelafalan.
 
 ## Menjalankan proyek
 

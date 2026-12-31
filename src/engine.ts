@@ -10,7 +10,16 @@ renderLibrary();
 type Source = keyof typeof sources;
 type Mode = "study" | "practice";
 type Clip = [number, number];
-type Deck = Record<number, { words: Word[]; normal: Clip[]; slow: Clip[]; booklet: number }>;
+type Deck = Record<
+  number,
+  {
+    words: Word[];
+    examples: [string, string, string, string][];
+    normal: Clip[];
+    slow: Clip[];
+    booklet: number;
+  }
+>;
 type Card = { ch: number; index: number; w: Word };
 type Position = { ch: number; i: number };
 type Session = { list: Card[]; busy?: boolean; over?: boolean } & (
@@ -529,11 +538,13 @@ document.fonts.addEventListener("loadingdone", fitCard);
 function paint() {
   const focused = card.contains(document.activeElement);
   const { ch, w } = current();
+  const position = original.get(w)!;
   card.classList.add("instant");
   card.classList.remove("flipped");
   card.style.transform = "";
   renderCard({
     word: w,
+    example: S.mode === "study" ? library[source]![position.ch].examples?.[position.i] : undefined,
     review: exercise === "fukushuu",
     study: S.mode === "study",
     kanjiOnly: source === "kanji",
@@ -604,6 +615,7 @@ function controls() {
       : "Click the card or press space to flip. Right arrow: got it. Left arrow: again.";
 }
 function flip() {
+  if (card.querySelector("[data-reibun]")) hush();
   if (S.busy || S.over) return;
   const focused = card.contains(document.activeElement);
   card.classList.toggle("flipped");
@@ -888,7 +900,10 @@ async function speak(btn: HTMLElement, word?: Word) {
   const group = library[source]![ch],
     [start, length] = (slow ? group.slow : group.normal)[index];
   const folder = source === "mnn1" ? (index < group.booklet ? "" : "supplement/") : source + "/";
-  const file = folder + (slow ? "sl" : "ch") + String(ch).padStart(2, "0");
+  const example = btn.closest<HTMLElement>("[data-reibun]")?.dataset.reibun;
+  const file = example
+    ? `reibun/${example}${slow ? "-slow" : ""}`
+    : folder + (slow ? "sl" : "ch") + String(ch).padStart(2, "0");
   btn.setAttribute("aria-busy", "true");
   try {
     const audioSession = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
@@ -917,7 +932,8 @@ async function speak(btn: HTMLElement, word?: Word) {
     playing = ctx.createBufferSource();
     playing.buffer = buffer;
     playing.connect(gain);
-    playing.start(0, Math.max(0, start - 0.03), length + 0.08);
+    if (example) playing.start();
+    else playing.start(0, Math.max(0, start - 0.03), length + 0.08);
     btn.classList.remove("on");
     btn.offsetWidth;
     btn.classList.add("on");
@@ -1053,6 +1069,7 @@ document.addEventListener("click", (e) => {
     parseNumbers();
   }
   if (b.matches(".body") && e.detail === 0) flip();
+  else if (b.matches(".reibun")) hush();
   else if (b.matches(".say")) speak(b);
   else if ((d.go === "study" || d.go === "practice") && mode !== d.go) setMode(d.go);
   else if (d.ch) {

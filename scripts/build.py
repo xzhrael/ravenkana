@@ -33,6 +33,10 @@ def build(data_only=False):
         write(DIST / "api/v1/collections" / f"{key}.json", encode(groups))
     if data_only:
         return
+    for name in {ex[3] for groups in library.values() for g in groups.values() for ex in g["examples"]}:
+        for suffix in ("", "-slow"):
+            if not (DIST / f"audio/reibun/{name}{suffix}.mp3").is_file():
+                raise ValueError(f"Run scripts/gen_dialogues.py --reibun for {name}")
     subprocess.run([shutil.which("npm.cmd") or "npm", "run", "bundle"], cwd=ROOT, check=True)
     html = (DIST / "index.html").read_text(encoding="utf-8")
     if '<base href="./">' not in html:

@@ -162,17 +162,23 @@ with sync_playwright() as p:
         if source != "mnn2":
             size = "35" if source == "jft" else "10"
             assert page.inner_text("#count") == f"1 / {size}"
-        assert page.locator("#card .front .kana").count()==int(source!="mnn2")
-        if source=="kanji":
-            assert page.inner_text("#card .front .kana")=="さかな"
+        assert page.locator("#card .front .kana").count()==int(source=="jft")
         assert page.locator(".bot").is_hidden()
         page.click("#card .front [data-slow]")
         page.wait_for_selector("#card .say.on")
         page.click("#card")
-        assert page.locator("#card.flipped .back .body > *").count()==2
-        assert page.locator("#card .back .kana, #card .back .rule").count()==0
+        assert page.locator("#card.flipped .back .body > *").count()==(3 if source=="kanji" else 2)
+        assert page.locator("#card .back .rule").count()==0
+        assert page.locator("#card .back .kana").count()==int(source=="kanji")
+        if source=="kanji":
+            assert page.inner_text("#card .back .kana")=="さかな"
         assert page.inner_text("#card .back .romaji")==page.evaluate("current().w[2]")
         assert page.inner_text("#card .back .arti")==page.evaluate("current().w[3]")
+        page.click("#card .reibun")
+        assert page.inner_text("#card .sentence")
+        if source=="mnn2":
+            assert "のど" in page.inner_text("#card .sentence")
+        page.click("#card .reibun")
         page.click("#close")
         if source != "mnn2":
             assert page.input_value("#practicePanel select") == size

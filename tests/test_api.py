@@ -22,6 +22,13 @@ class CatalogTest(unittest.TestCase):
                 self.assertEqual(groups, json.loads((DIST / path).read_text(encoding="utf-8")))
                 self.assertEqual(sum(len(group["words"]) for group in groups.values()), count)
                 for group in groups.values():
+                    self.assertEqual(len(group["words"]), len(group["examples"]))
+                    for text, reading, translation, recording in group["examples"]:
+                        self.assertTrue(text and reading and translation)
+                        self.assertNotRegex(reading, "[一-龯～［］]")
+                        for suffix in ("", "-slow"):
+                            audio = DIST / f"audio/reibun/{recording}{suffix}.mp3"
+                            self.assertGreater(audio.stat().st_size, 1000)
                     for kana, _, romaji, meaning in group["words"]:
                         self.assertRegex(kana, "[ぁ-ヺ]")
                         self.assertTrue(romaji and meaning)

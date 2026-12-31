@@ -1,21 +1,13 @@
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { Icon, type Word } from "./App";
-import { useState } from "react";
-import sentences from "../data/reibun.txt?raw";
-const examples = new Map(
-  sentences
-    .trim()
-    .split(/\r?\n/)
-    .map((row) => {
-      const [key, ...example] = row.split("|");
-      return [key, example] as const;
-    }),
-);
+import { useEffect, useState } from "react";
+import { prepareAudio } from "./bank";
 
 import { Ruby, studiedKanji } from "./Furigana";
 type Props = {
   word: Word;
+  example?: [string, string, string, string];
   study: boolean;
   kanjiOnly: boolean;
   label: string;
@@ -34,7 +26,17 @@ export function Turtle() {
   );
 }
 
-function Footer({ tag, toggle, opened }: { tag: string; toggle?: () => void; opened?: boolean }) {
+function Footer({
+  tag,
+  toggle,
+  opened,
+  recording,
+}: {
+  tag: string;
+  toggle?: () => void;
+  opened?: boolean;
+  recording?: string;
+}) {
   return (
     <div className="foot">
       {toggle ? (
@@ -44,11 +46,15 @@ function Footer({ tag, toggle, opened }: { tag: string; toggle?: () => void; ope
       ) : (
         <span>{tag}</span>
       )}
-      <span className="says">
-        <button className="ico say" aria-label="Play pronunciation">
+      <span className="says" data-reibun={opened ? recording : undefined}>
+        <button className="ico say" aria-label={opened ? "Play example sentence" : "Play pronunciation"}>
           <Icon path="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 010 7M19 6a9 9 0 010 12" />
         </button>
-        <button className="ico say" data-slow="1" aria-label="Play slowly">
+        <button
+          className="ico say"
+          data-slow="1"
+          aria-label={opened ? "Play example sentence slowly" : "Play slowly"}
+        >
           <Turtle />
         </button>
       </span>
@@ -58,6 +64,7 @@ function Footer({ tag, toggle, opened }: { tag: string; toggle?: () => void; ope
 
 function Flashcard({
   word: [kana, kanji, romaji, meaning],
+  example,
   study,
   kanjiOnly,
   label,
@@ -66,7 +73,11 @@ function Flashcard({
 }: Props) {
   const main = kanji || kana;
   const [opened, setOpened] = useState(false);
-  const example = study && kanji ? examples.get(kanji) : undefined;
+  const recording = example?.[3];
+  useEffect(() => {
+    if (opened && recording)
+      prepareAudio(["", "-slow"].map((suffix) => `audio/reibun/${recording}${suffix}.mp3?v=himari`));
+  }, [opened, recording]);
   const size = main.length > 10 ? "s" : main.length > 5 ? "m" : "";
   const footer = <Footer tag={study ? "" : label} />;
   const japanese = (
@@ -74,7 +85,7 @@ function Flashcard({
       <span className={`word ${size}`} lang="ja">
         {review && kanji ? <Ruby text={main} kana={kana} known={studiedKanji()} /> : main}
       </span>
-      {!review && kanji && (prompt || study || !kanjiOnly) && (
+      {!review && kanji && (prompt || !kanjiOnly) && (
         <span className="kana" lang="ja">
           {kana}
         </span>
@@ -110,7 +121,7 @@ function Flashcard({
                 <span className="sentence" lang="ja">
                   {example[0]}
                 </span>
-                <span lang="ja">{example[1]}</span>
+                {example[0] !== example[1] && <span lang="ja">{example[1]}</span>}
                 <span lang="id">{example[2]}</span>
               </>
             ) : (
@@ -118,6 +129,11 @@ function Flashcard({
                 <span className={`arti ${meaning.length > 38 ? "s" : ""}`} lang="id">
                   {meaning}
                 </span>
+                {study && kanjiOnly && kanji && (
+                  <span className="kana" lang="ja">
+                    {kana}
+                  </span>
+                )}
                 {study && (
                   <span className="romaji" lang="ja-Latn">
                     {romaji}
@@ -126,7 +142,11 @@ function Flashcard({
               </>
             )}
           </button>
-          {example ? <Footer tag="" opened={opened} toggle={() => setOpened(!opened)} /> : footer}
+          {example ? (
+            <Footer tag="" opened={opened} recording={recording} toggle={() => setOpened(!opened)} />
+          ) : (
+            footer
+          )}
         </div>
       </div>
       <span className="stamp r">{study ? "Back" : "Got it"}</span>

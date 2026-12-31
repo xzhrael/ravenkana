@@ -22,7 +22,7 @@ for mode, count in [("bunpou",500),("dokkai",300),("sakubun",200),("choukai",300
             assert (dist/q["audio"].split("?")[0]).stat().st_size>1000
             assert len(q["track"]["bars"])==64 and max(q["track"]["bars"])==100
             assert (q["track"]["split"]>0)==(mode in ("choukai","bunpou"))
-for name, fields, count in [("dialogues", 7, 30), ("dialogue-readings", 1, 30), ("reading-writing", 7, 30), ("reibun", 4, 100)]:
+for name, fields, count in [("dialogues", 7, 30), ("dialogue-readings", 1, 30), ("reading-writing", 7, 30)]:
     rows = (root / "data" / f"{name}.txt").read_text(encoding="utf8").splitlines()
     assert len(rows) == count and len(set(rows)) == count, name
     for n, row in enumerate(rows, 1):
@@ -57,7 +57,14 @@ with sync_playwright() as p:
     page.click("#card")
     page.click(".reibun")
     assert page.inner_text(".sentence") == "魚を焼きます。"
+    recording = json.loads((dist/"api/v1/collections/jft.json").read_text(encoding="utf8"))["1"]["examples"][0][3]
+    for suffix,selector in [("",":not([data-slow])"),("-slow","[data-slow]")]:
+        with page.expect_request(lambda r: f"/audio/reibun/{recording}{suffix}.mp3" in r.url and "x-ravenkana-preload" not in r.headers):
+            page.click("#card .back .say"+selector)
+        page.wait_for_selector("#card .back .say.on"+selector)
     page.click(".reibun")
+    with page.expect_request(lambda r: "/audio/jft/ch01.mp3" in r.url and "x-ravenkana-preload" not in r.headers):
+        page.click("#card .back .say:not([data-slow])")
     page.click("#close")
     page.click(".bot .exercises-link")
     page.wait_for_selector("#exercises")

@@ -27,7 +27,11 @@
 | [Kotoba JFT-Basic A2](https://xzhrael.github.io/ravenkana/kotoba/jft-basic/study/) | 18 sets | 613 |
 | [Kanji JFT-Basic A2](https://xzhrael.github.io/ravenkana/kanji/jft-basic/study/) | 76 sets | 752 |
 
-**Study** follows the book or set order. Tap a card or press Space to turn it over. For example, 名前 and なまえ are on the front, with *nama* and *namae* on the back. **Continue** returns you to your last card.
+**Study** follows the book or set order. Tap a card or press Space to turn it over. Kotoba shows the kana on the front. Kanji shows it on the back with the Indonesian meaning and romaji. **Continue** returns you to your last card.
+
+All 3,522 Study cards have a **Reibun** example on the back. Try the first card in [Kotoba JFT](https://xzhrael.github.io/ravenkana/kotoba/jft-basic/study/). Tap the speaker to hear 魚 (*sakana*). Flip the card, select **Reibun**, then tap the speaker to hear 魚を焼きます。(*Saya memanggang ikan.*). The turtle plays the sentence slowly. Select **Meaning** to switch both buttons back to the word.
+
+The cards share 1,887 pairs of normal and slow recordings. When you open an example online, the browser saves that pair for offline use if space is available. Let both recordings load before going offline.
 
 **Practice** shuffles your selection. Choose **Again** to repeat a card or **Got it** to move on. A green check marks a full chapter or set you answered correctly on the first try.
 
@@ -60,6 +64,8 @@ In [Dokkai](https://xzhrael.github.io/ravenkana/kotoba/mnn-1/study/?renshuu=dokk
 The turtle switches between normal and slow recordings in Reading and Fukushuu. In question rounds, it plays audio at 0.75× speed. Bunpou and Dokkai Practice reveal audio after you answer. In Sakubun, open the model answer to listen to it.
 
 To regenerate audio, put VOICEVOX models `1.vvm` and `12.vvm` under `VOICEVOX_DIR/vvm/vvms` and ffmpeg on PATH. Run `python scripts/gen_dialogues.py` for Choukai, add `--reading` for the reading library and its individual turns, or `--exercises` for Bunpou, Dokkai Practice and Sakubun. Rebuild afterward.
+
+For Study examples, each row in `data/reibun.txt` contains a JSON list of `[kana, kanji, Indonesian meaning]` keys, the sentence, its kana reading and the translation, separated by `|`. Several cards can use one sentence. Run `python scripts/gen_dialogues.py --reibun --resume` to generate missing recordings, then rebuild. Omit `--resume` to regenerate all examples after changing pronunciation rules.
 
 ## Local setup
 
