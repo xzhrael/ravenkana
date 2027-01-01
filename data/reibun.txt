@@ -19,7 +19,7 @@
 [["よみます","読みます","membaca"],["よみます","読みます","Membaca"]]|新聞を読みます。|しんぶんをよみます。|Saya membaca koran.
 [["みます","見ます","Melihat"],["みます","見ます","melihat"]]|夜、テレビを見ます。|よる、テレビをみます。|Saya menonton TV pada malam hari.
 [["ききます","聞きます","mendengar"],["ききます","聞きます","mendengarkan"],["ききます","聞きます","Mendengar"]]|ラジオを聞きます。|ラジオをききます。|Saya mendengarkan radio.
-[["ききます［せんせいに～］","聞きます","Bertanya kepada [guru] (I)"]]|先生に聞きます。|せんせいにききます。|Saya bertanya kepada guru.
+[["～にききます","～に聞きます","Bertanya kepada seseorang (I)"]]|先生に聞きます。|せんせいにききます。|Saya bertanya kepada guru.
 [["かきます","書きます","menulis"],["かきます","書きます","Menulis"]]|ここに名前を書きます。|ここになまえをかきます。|Saya menulis nama di sini.
 [["いち","一","satu"]]|一から数えます。|いちからかぞえます。|Saya menghitung dari satu.
 [["に","二","dua"]]|二時に出ます。|にじにでます。|Saya berangkat pukul dua.
@@ -108,7 +108,7 @@
 [["みち","道","jalan"],["みち","道","Jalan"],["えき","駅","stasiun"],["えき","駅","Stasiun"]]|この道は駅までつづきます。|このみちはえきまでつづきます。|Jalan ini berlanjut sampai stasiun.
 [["とおり","通り","jalan"],["みぎ","右","kanan"],["みぎ","右","Kanan"],["ぎんこう","銀行","bank"],["ぎんこう","銀行","Bank"]]|通りの右に銀行があります。|とおりのみぎにぎんこうがあります。|Di sebelah kanan jalan ada bank.
 [["ひだり","左","kiri"],["ひだり","左","Kiri"],["がっこう","学校","sekolah"],["がっこう","学校","Sekolah"]]|左にまがると学校です。|ひだりにまがるとがっこうです。|Belok kiri untuk sampai di sekolah.
-[["あかい","赤い","merah"],["あかい","赤い","Merah"],["ひとつ","一つ","satu buah"],["［～を］ください","","Minta"],["ひとつ","１つ","Satu (untuk menghitung barang)"]]|赤いりんごを一つください。|あかいりんごをひとつください。|Tolong beri saya satu apel merah.
+[["あかい","赤い","merah"],["あかい","赤い","Merah"],["ひとつ","一つ","satu buah"],["ください","","Tolong beri saya (saat meminta sesuatu)"],["ひとつ","１つ","Satu (untuk menghitung barang)"]]|赤いりんごを一つください。|あかいりんごをひとつください。|Tolong beri saya satu apel merah.
 [["あおい","青い","biru"],["あおい","青い","Biru"],["かばん","","Tas"],["ふたつ","二つ","dua buah"],["ふたつ","２つ","Dua"]]|青いかばんを二つかいました。|あおいかばんをふたつかいました。|Saya membeli dua tas biru.
 [["くろい","黒い","hitam"],["くろい","黒い","Hitam"],["くつ","靴","Sepatu"],["しろい","白い","putih"],["しろい","白い","Putih"],["シャツ","","Kemeja"]]|黒い靴と白いシャツを買います。|くろいくつとしろいシャツをかいます。|Saya membeli sepatu hitam dan kemeja putih.
 [["じかん","時間","waktu"],["じかん","時間","Waktu"],["ばしょ","場所","tempat"],["きめます","決めます","menentukan"],["きめます","決めます","memutuskan"],["ばしょ","","Tempat"],["きめます","","menentukan"]]|時間と場所を決めます。|じかんとばしょをきめます。|Saya menentukan waktu dan tempatnya.
@@ -159,7 +159,7 @@
 [["げんき","元気","sehat"],["げんき（な）","元気（な）","baik"],["げんき［な］","元気［な］","Sehat"],["げんき","","sehat"]]|両親は元気です。|りょうしんはげんきです。|Orang tua saya sehat.
 [["けっこん","結婚","menikah"],["けっこん","結婚","pernikahan"],["おいわい","お祝い","perayaan"],["とけい","時計","jam"],["とけい","時計","Jam, arloji"],["おいわい","","perayaan/hadiah"]]|結婚のお祝いに時計をおくります。|けっこんのおいわいにとけいをおくります。|Saya menghadiahkan jam sebagai kado pernikahan.
 [["たんじょうび","誕生日","hari ulang tahun"],["たんじょうび","誕生日","ulang tahun"],["たんじょうび","誕生日","Ulang tahun"],["しゃしん","写真","foto"],["しゃしん","写真","Foto"],["とります","撮ります","Mengambil (foto)"]]|誕生日に写真を撮ります。|たんじょうびにしゃしんをとります。|Saya berfoto saat ulang tahun.
-[["ふく","服","pakaian"],["ふく","服","baju, pakaian"],["ふく","服","Baju"],["きます","着ます","memakai (baju)"],["きます","着ます","memakai pakaian"],["きます［シャツを～］","着ます","Mengenakan [kemeja, dll.] (II)"]]|白い服を着ます。|しろいふくをきます。|Saya mengenakan pakaian putih.
+[["ふく","服","pakaian"],["ふく","服","baju, pakaian"],["ふく","服","Baju"],["きます","着ます","memakai (baju)"],["きます","着ます","memakai pakaian"],["きます","着ます","Mengenakan pakaian di tubuh bagian atas (II)"]]|白い服を着ます。|しろいふくをきます。|Saya mengenakan pakaian putih.
 [["せん～","先～","〜lalu"],["せん～","先～","~ yang lalu"],["きょうと","京都","kota kyoto"],["きょうと","京都","Kyoto"]]|先月、京都へいきました。|せんげつ、きょうとへいきました。|Bulan lalu saya pergi ke Kyoto.
 [["せんしゅう","先週","minggu lalu"],["せんしゅう","先週","Minggu kemarin"],["あに","兄","kakak laki-laki (sendiri)"],["あに","兄","Kakak laki-laki"],["きこく","帰国","pulang ke negara asal"]]|先週、兄が帰国しました。|せんしゅう、あにがきこくしました。|Kakak laki-laki saya pulang ke negara asal minggu lalu.
 [["こんげつ","今月","bulan ini"],["こんげつ","今月","Bulan ini"],["いそがしい","忙しい","sibuk"],["いそがしい","忙しい","Sibuk"]]|今月は仕事が忙しいです。|こんげつはしごとがいそがしいです。|Pekerjaan saya sibuk bulan ini.
@@ -193,7 +193,8 @@
 [["かえります","帰ります","pulang"],["かえります","帰ります","Pulang"]]|夕方に帰ります。|ゆうがたにかえります。|Saya pulang sore hari.
 [["よやくします","予約します","memesan"],["よやくします","予約します","Memesan (III)"]]|ホテルを予約します。|ホテルをよやくします。|Saya memesan hotel.
 [["うんてんします","運転します","mengendarai"],["うんてんします","運転します","menyetir"],["うんてんします","運転します","Menyetir (III)"]]|毎朝、車を運転します。|まいあさ、くるまをうんてんします。|Saya menyetir mobil setiap pagi.
-[["～ちゅう／～じゅう","～中","sedang/dalam〜"],["～ちゅう／～じゅう","～中","sedang ~, sepanjang ~"]]|会議中はしずかにしてください。|かいぎちゅうはしずかにしてください。|Harap tenang selama rapat.
+[["～ちゅう／～じゅう","～中","Sedang berlangsung (ちゅう); sepanjang waktu atau seluruh wilayah (じゅう)"]]|旅行中に町中を歩きました。|りょこうちゅうにまちじゅうをあるきました。|Selama perjalanan, saya berjalan kaki ke seluruh penjuru kota.
+[["～ちゅう／～じゅう","～中","sedang ~, sepanjang ~"]]|会議中はしずかにしてください。|かいぎちゅうはしずかにしてください。|Harap tenang selama rapat.
 [["りょこうちゅう","旅行中","sedang jalan jalan"],["りょこうちゅう","旅行中","sedang wisata"],["かんこうち","観光地","tempat wisata"]]|旅行中に観光地をまわります。|りょこうちゅうにかんこうちをまわります。|Saya mengunjungi tempat wisata selama perjalanan.
 [["じょせい","女性","perempuan"],["じょせい","女性","wanita"],["だんせい","男性","pria"],["じょせい","","wanita"],["だんせい","","pria"]]|女性がふたり、男性がひとりいます。|じょせいがふたり、だんせいがひとりいます。|Ada dua perempuan dan satu laki-laki.
 [["どうぶつ","動物","hewan"],["どうぶつ","動物","Binatang"]]|どんな動物がすきですか？|どんなどうぶつがすきですか？|Hewan apa yang kamu sukai?
@@ -203,7 +204,7 @@
 [["べんり","便利","praktis"],["べんり（な）","便利（な）","praktis"],["べんり［な］","便利［な］","Praktis"]]|駅がちかくて便利です。|えきがちかくてべんりです。|Praktis karena dekat stasiun.
 [["いちねんじゅう","一年中","sepanjang tahun"]]|ここは一年中あたたかいです。|ここはいちねんじゅうあたたかいです。|Di sini hangat sepanjang tahun.
 [["うけつけ","受付","resepsionis"],["うけつけ","受付","penerima tamu"],["うけつけ","受付","Resepsionis"]]|受付で名前を書きます。|うけつけでなまえをかきます。|Saya menulis nama di resepsionis.
-[["ひろば","広場","lapangan"],["あつまります","集まります","berkumpul"],["あつまります［ひとが～］","","[Orang] Berkumpul"]]|みんなで広場に集まります。|みんなでひろばにあつまります。|Kami berkumpul di lapangan.
+[["ひろば","広場","lapangan"],["あつまります","集まります","berkumpul"],["あつまります","集まります","Berkumpul"]]|みんなで広場に集まります。|みんなでひろばにあつまります。|Kami berkumpul di lapangan.
 [["もんだい","問題","masalah"],["もんだい","問題","soal, masalah"],["もんだい","問題","Masalah, soal"],["こたえ","答え","jawaban"],["こたえ","答え","Jawab"],["こたえ","","jawaban"]]|問題の答えがわかりました。|もんだいのこたえがわかりました。|Saya sudah tahu jawaban soal itu.
 [["おなじ","同じ","sama"],["おなじ","同じ","Sama"],["おなじ","","Sama"]]|兄と同じ学校です。|あにとおなじがっこうです。|Sekolah saya sama dengan kakak laki-laki saya.
 [["じゅぎょう","授業","pelajaran"],["はじまります","始まります","mulai"],["じゅぎょう","","kelas, pelajaran"],["はじまります","","mulai"]]|授業はくじに始まります。|じゅぎょうはくじにはじまります。|Pelajaran dimulai pukul sembilan.
@@ -256,7 +257,7 @@
 [["～かい／がい","～階","lantai〜"],["～かい（にかい）","～階（２階）","lantai ~ (lantai dua)"],["～かい","","lantai-,tingkat-"]]|教室は二階です。|きょうしつはにかいです。|Ruang kelas di lantai dua.
 [["あぶら","油","minyak"],["あぶら","油","minyak, oli"],["おんど","温度","suhu"],["おんど","温度","suhu, derajat"],["おんど","","suhu"]]|油の温度をはかります。|あぶらのおんどをはかります。|Saya mengukur suhu minyak.
 [["かみ","髪","rambut"],["かみ","髪","Rambut"],["きります","切ります","memotong"],["きります","切ります","Memotong"]]|髪を切ります。|かみをきります。|Saya memotong rambut.
-[["かつどう","活動","Kegiatan"],["かつどう","活動","kegiatan, aktivitas"],["さんかします","参加します","mengikuti"],["さんかします","参加します","berpartisipasi"],["さんかします","","Mengikuti, ikut serta"],["さんかします［りょこうに～］","","Mengikuti, ikut serta [Perjalanan]"]]|ボランティア活動に参加します。|ボランティアかつどうにさんかします。|Saya ikut kegiatan sukarela.
+[["かつどう","活動","Kegiatan"],["かつどう","活動","kegiatan, aktivitas"],["さんかします","参加します","mengikuti"],["さんかします","参加します","berpartisipasi"],["さんかします","","Mengikuti, ikut serta"],["さんかします","参加します","Ikut serta; berpartisipasi"]]|ボランティア活動に参加します。|ボランティアかつどうにさんかします。|Saya ikut kegiatan sukarela.
 [["かいぎしつ","会議室","ruang rapat"],["かいぎしつ","会議室","Ruang rapat"],["さむい","寒い","dingin"],["さむい","寒い","dingin (suhu)"],["さむい","寒い","Dingin (suhu cuaca)"]]|会議室は寒いです。|かいぎしつはさむいです。|Ruang rapat dingin.
 [["だします","出します","mengeluarkan"],["だします","出します","mengeluarkan, mengirim (surat)"],["だします","出します","Mengeluarkan, mengirim, menyerahkan (I)"]]|宿題を出します。|しゅくだいをだします。|Saya menyerahkan PR.
 [["～ど","～度","〜derajat"],["～ど（にじゅうはちど）","～度（２８度）","~ derajat (28 derajat)"]]|気温は二十度です。|きおんはにじゅうどです。|Suhu udara dua puluh derajat.
@@ -277,7 +278,8 @@
 [["わかい","若い","muda"],["わかい","若い","Muda"]]|若い人に人気です。|わかいひとににんきです。|Populer di kalangan anak muda.
 [["うまれます","生まれます","lahir"],["うまれます","生まれます","Dilahirkan (II)"]]|来月、あかちゃんが生まれます。|らいげつ、あかちゃんがうまれます。|Bayinya akan lahir bulan depan.
 [["おもいで","思い出","kenangan"],["おもいで","思い出","kenang-kenangan, kenangan"]]|いい思い出になりました。|いいおもいでになりました。|Itu menjadi kenangan indah.
-[["せいかつ","生活","kehidupan sehari-hari"],["せいかつ","生活","kehidupan"],["せいかつ","生活","Kehidupan"],["なれます","慣れます","terbiasa"],["なれます［しごとに～］","","Terbiasa (dengan tugas/pekerjaan)"]]|日本の生活に慣れます。|にほんのせいかつになれます。|Saya akan terbiasa dengan kehidupan di Jepang.
+[["せいかつ","生活","kehidupan sehari-hari"],["せいかつ","生活","kehidupan"],["せいかつ","生活","Kehidupan"],["なれます","慣れます","terbiasa"]]|日本の生活に慣れます。|にほんのせいかつになれます。|Saya akan terbiasa dengan kehidupan di Jepang.
+[["なれます","慣れます","Terbiasa"]]|新しい仕事にやっと慣れました。|あたらしいしごとにやっとなれました。|Akhirnya saya terbiasa dengan pekerjaan baru.
 [["おっと","夫","suami"],["おっと","夫","suami (sendiri)"],["えいが","映画","film"],["えいが","映画","Film"],["えいが","","Film"]]|夫と映画を見ます。|おっととえいがをみます。|Saya menonton film bersama suami.
 [["つま","妻","istri"],["つま","妻","istri (sendiri)"],["りょうしん","両親","orang tua"],["りょうしん","両親","Orang tua"]]|妻の両親にあいます。|つまのりょうしんにあいます。|Saya bertemu orang tua istri saya.
 [["ふべん","不便","tidak praktis"],["ふべん（な）","不便（な）","tidak praktis"],["ふべん［な］","不便［な］","Tidak praktis"]]|車がないと不便です。|くるまがないとふべんです。|Repot kalau tidak ada mobil.
@@ -311,7 +313,7 @@
 [["しんせつ","親切","ramah, baik hati"],["しんせつ","親切","ramah"],["しんせつ（な）","親切（な）","baik hati"],["しんせつ［な］","親切［な］","Baik hati"]]|親切な人ですね。|しんせつなひとですね。|Orangnya baik hati, ya.
 [["すわります","座ります","duduk"],["すわります","座ります","Duduk (I)"]]|窓のそばに座ります。|まどのそばにすわります。|Saya duduk di dekat jendela.
 [["たちます","立ちます","berdiri"],["たちます","立ちます","Berdiri (I)"]]|黒板のまえに立ちます。|こくばんのまえにたちます。|Saya berdiri di depan papan tulis.
-[["～かん（じんせいかん）","～観","pandangan~ (pandangan hidup)"],["～かん（じんせいかん）","～観（人生観）","pandangan ~ (pandangan hidup)"]]|人生観がかわりました。|じんせいかんがかわりました。|Pandangan hidup saya berubah.
+[["～かん","～観","Pandangan terhadap sesuatu"],["～かん（じんせいかん）","～観（人生観）","pandangan ~ (pandangan hidup)"]]|人生観がかわりました。|じんせいかんがかわりました。|Pandangan hidup saya berubah.
 [["やく～","約～","sekitar / kira-kira"],["やく～（やくろくねんかん）","約～（約６年間）","sekitar ~ (sekitar 6 tahun)"]]|約三年かかります。|やくさんねんかかります。|Perlu waktu sekitar tiga tahun.
 [["じしん","自信","percaya diri"]]|会話に自信があります。|かいわにじしんがあります。|Saya percaya diri dalam percakapan.
 [["ほうほう","方法","cara"],["ほうほう","","metode/cara"]]|ほかの方法をかんがえます。|ほかのほうほうをかんがえます。|Saya memikirkan cara lain.
@@ -327,7 +329,7 @@
 [["さいこう","最高","terbaik"],["さいこう","最高","teratas, tertinggi"]]|最高の一日でした。|さいこうのいちにちでした。|Hari ini luar biasa.
 [["しゅっせき","出席","hadir"],["しゅっせき","出席","kehadiran"]]|会議に出席します。|かいぎにしゅっせきします。|Saya menghadiri rapat.
 [["しょうたい","招待","undangan"]]|ご招待ありがとうございます。|ごしょうたいありがとうございます。|Terima kasih atas undangannya.
-[["～あう（しりあう）","～合う（知り合う）","〜cocok (kenal mengenal)"],["～あう（しりあう）","～合う（知り合う）","saling ~ (saling mengenal)"]]|友達と助け合います。|ともだちとたすけあいます。|Saya dan teman saling membantu.
+[["～あう","～合う","Saling melakukan sesuatu"],["～あう（しりあう）","～合う（知り合う）","saling ~ (saling mengenal)"]]|友達と助け合います。|ともだちとたすけあいます。|Saya dan teman saling membantu.
 [["しゃかいじん","社会人","anggota masyarakat"],["しゃかいじん","社会人","orang yang sudah bekerja"]]|社会人になりました。|しゃかいじんになりました。|Saya sudah memasuki dunia kerja.
 [["しょくば","職場","tempat kerja"],["にんげんかんけい","人間関係","hubungan antar manusia"]]|職場の人間関係はいいです。|しょくばのにんげんかんけいはいいです。|Hubungan antarrekan di tempat kerja baik.
 [["きゅうりょう","給料","gaji"],["きゅうりょう","","gaji"]]|給料があがりました。|きゅうりょうがあがりました。|Gaji saya naik.
@@ -382,7 +384,7 @@
 [["べつに","別に","tidak terlalu, tidak ada yang istimewa"],["べつに","別に","tidak terlalu, tidak ada yang khusus"]]|別にほしいものはありません。|べつにほしいものはありません。|Tidak ada yang khusus saya inginkan.
 [["すいます","吸います","menghisap"],["すいます","吸います","mengisap"],["すいます","吸います","Mengisap (rokok)"]]|たばこを吸います。|たばこをすいます。|Saya merokok.
 [["とります","取ります","mengambil"],["とります","取ります","Mengambil (I)"]]|休みを取ります。|やすみをとります。|Saya mengambil cuti.
-[["とります［としを～］","取ります","Bertambah [usia], menjadi tua (I)"]]|みんな年を取ります。|みんなとしをとります。|Semua orang bertambah tua.
+[["としをとります","年を取ります","Bertambah usia (I)"]]|年を取っても、旅行を楽しみたいです。|としをとっても、りょこうをたのしみたいです。|Meski sudah tua nanti, saya ingin tetap menikmati perjalanan.
 [["つたえます","伝えます","menyampaikan"],["つたえます","","menyampaikan"]]|先生に伝えます。|せんせいにつたえます。|Saya akan menyampaikannya kepada guru.
 [["ねつ","熱","demam"],["ねつ","熱","Demam"],["くすり","薬","obat"],["くすり","薬","Obat"]]|熱があるので薬を飲みます。|ねつがあるのでくすりをのみます。|Saya minum obat karena demam.
 [["～さい","～歳","umur"],["～さい","～歳","... tahun (umur)"],["～さい","～才","usia ~ tahun"]]|弟は五歳です。|おとうとはごさいです。|Adik laki-laki saya berusia lima tahun.
@@ -393,7 +395,7 @@
 [["でんわばんごう","電話番号","nomor telepon"]]|電話番号をおしえてください。|でんわばんごうをおしえてください。|Tolong beri tahu nomor telepon Anda.
 [["きんえん","禁煙","dilarang merokok"],["きんえん","禁煙","Dilarang merokok"]]|ここは禁煙です。|ここはきんえんです。|Dilarang merokok di sini.
 [["じゆう","自由","bebas"]]|午後は自由です。|ごごはじゆうです。|Sore hari acaranya bebas.
-[["りょかん","旅館","penginapan ala Jepang"],["りょかん","旅館","penginapan"],["とまります［ホテル］","泊まります","Menginap [di hotel] (I)"],["りょかん","","penginapan ala jepang"]]|旅館に泊まります。|りょかんにとまります。|Saya menginap di penginapan tradisional Jepang.
+[["りょかん","旅館","penginapan ala Jepang"],["りょかん","旅館","penginapan"],["とまります","泊まります","Menginap (I)"],["りょかん","","penginapan ala jepang"]]|旅館に泊まります。|りょかんにとまります。|Saya menginap di penginapan tradisional Jepang.
 [["じこ","事故","kecelakaan"],["じこ","","kecelakaan"]]|事故にきをつけてください。|じこにきをつけてください。|Hati-hati agar tidak terjadi kecelakaan.
 [["こしょう","故障","kerusakan"],["こしょう","故障","Kerusakan (～します: menjadi rusak)"]]|機械が故障しました。|きかいがこしょうしました。|Mesinnya rusak.
 [["していせき","指定席","kursi yang dipesan"],["していせき","指定席","tempat duduk yang ditetapkan"]]|指定席をよやくしました。|していせきをよやくしました。|Saya memesan kursi bernomor.
@@ -428,7 +430,7 @@
 [["きけん","危険","bahaya"],["きけん","","bahaya"],["きけん［な］","","Bahaya"]]|ここは危険です。|ここはきけんです。|Tempat ini berbahaya.
 [["しゅるい","種類","jenis"]]|花の種類をしらべます。|はなのしゅるいをしらべます。|Saya mencari tahu jenis bunga.
 [["すてます","捨てます","membuang"],["すてます","捨てます","Membuang (II)"]]|ごみを捨てます。|ごみをすてます。|Saya membuang sampah.
-[["もえます","燃えます","terbakar"],["もえます","","terbakar"],["もえます［ごみが～］","","[sampah] terbakar"]]|紙はよく燃えます。|かみはよくもえます。|Kertas mudah terbakar.
+[["もえます","燃えます","terbakar"],["もえます","","terbakar"],["もえます","燃えます","Terbakar; menyala"]]|紙はよく燃えます。|かみはよくもえます。|Kertas mudah terbakar.
 [["せっていします","設定します","mengeset, menyeting"],["せっていします","設定します","mengatur, menyetel"]]|温度を設定します。|おんどをせっていします。|Saya mengatur suhu.
 [["じしん","地震","gempa bumi"],["じしん","地震","gempa"]]|地震で電車がとまりました。|じしんででんしゃがとまりました。|Kereta berhenti karena gempa.
 [["たいふう","台風","angin topan"],["たいふう","","angin topan"]]|台風がちかづいています。|たいふうがちかづいています。|Topan sedang mendekat.
@@ -576,14 +578,14 @@
 [["いいえ","","sama-sama"]]|いいえ、どういたしまして。|いいえ、どういたしまして。|Tidak apa-apa, sama-sama.
 [["みなさん","","Semuanya, bapak ibu sekalian"],["はじめまして","","Kenalkan / perkenalkan (ucapan salam saat pertama kenalan)"]]|みなさん、はじめまして。|みなさん、はじめまして。|Semuanya, salam kenal.
 [["～くん","","Sapaan setelah nama, biasanya untuk anak laki-laki"],["～くん","～君","Mr. (informal dari ～さん, laki-laki)"]]|たろうくん、こっちへきて。|たろうくん、こっちへきて。|Taro, kemarilah.
-[["しつれいですが","","Permisi, maaf ( bertanya tentang hal pribadi seperti nama, alamat)"],["おなまえは？","","Siapa nama Anda?"]]|しつれいですが、おなまえは？|しつれいですが、おなまえは？|Permisi, siapa nama Anda?
-[["どうぞよろしく","","Senang bertemu dengan anda (ucapan salam diakhir perkenalan)"]]|どうぞよろしくおねがいします。|どうぞよろしくおねがいします。|Mohon bantuannya.
-[["こちらは","","Ini adalah (memperkenalkan seseorang kepada orang lain)"]]|こちらはたなかさんです。|こちらはたなかさんです。|Perkenalkan, ini Tanaka.
-[["からきました","","Datang dari"]]|インドネシアからきました。|インドネシアからきました。|Saya berasal dari Indonesia.
+[["しつれい","失礼","Ketidaksopanan; permisi saat menyela"],["おなまえ","お名前","Nama (sopan)"]]|しつれいですが、おなまえは？|しつれいですが、おなまえは？|Permisi, siapa nama Anda?
+[["よろしく","","Mohon bantuannya (saat berkenalan atau meminta bantuan)"]]|どうぞよろしくおねがいします。|どうぞよろしくおねがいします。|Mohon bantuannya.
+[["こちら","","Orang ini (sopan, saat memperkenalkan seseorang)"]]|こちらはたなかさんです。|こちらはたなかさんです。|Perkenalkan, ini Tanaka.
+[["～から","","Dari … (tempat asal)"]]|私はインドネシアから来ました。|わたしはインドネシアからきました。|Saya berasal dari Indonesia.
 [["これ","","Ini (benda dekat pembicara)"],["じしょ","辞書","Kamus"]]|これは辞書です。|これはじしょです。|Ini kamus.
 [["それ","","Itu (benda dekat dengan lawan bicara)"],["ざっし","雑誌","Majalah"]]|それは雑誌ですか？|それはざっしですか？|Apakah itu majalah?
 [["あれ","","Itu (benda jauh dari pembicara dan lawan bicara)"]]|あれはなんですか？|あれはなんですか？|Apa itu di sana?
-[["その～","","Itu (dekat lawan bicara, diikuti kata benda)"],["しんぶん","新聞","Koran"],["［～を］みせてください","","Tolong perlihatkan"]]|その新聞をみせてください。|そのしんぶんをみせてください。|Tolong tunjukkan koran itu.
+[["その～","","Itu (dekat lawan bicara, diikuti kata benda)"],["しんぶん","新聞","Koran"],["みせます","見せます","Memperlihatkan"]]|その新聞をみせてください。|そのしんぶんをみせてください。|Tolong tunjukkan koran itu.
 [["あの～","","Itu (jauh dari keduanya, diikuti kata benda)"],["ノート","","Buku tulis, buku catatan"]]|あのノートはだれのですか？|あのノートはだれのですか？|Buku catatan di sana milik siapa?
 [["てちょう","手帳","Buku agenda"]]|手帳にメモします。|てちょうにメモします。|Saya mencatat di agenda.
 [["めいし","名刺","Kartu nama"]]|名刺をわたします。|めいしをわたします。|Saya menyerahkan kartu nama.
@@ -604,12 +606,12 @@
 [["カセットテープ","","Kaset tape"],["テープレコーダー","","Tape recorder"]]|カセットテープをテープレコーダーにいれます。|カセットテープをテープレコーダーにいれます。|Saya memasukkan kaset ke perekam.
 [["そうですか","","Begitu"]]|そうですか、わかりました。|そうですか、わかりました。|Begitu rupanya, saya mengerti.
 [["あのう","","Eu... mmm.. ( digunakan sebelum bertanya sesuatu secara langsung/berpikir)"]]|あのう、ちょっといいですか？|あのう、ちょっといいですか？|Permisi, boleh minta waktu sebentar?
-[["ほんのきもちです","","Ini (ungkapan perasaan saya)"],["どうぞ","","Silahkan"]]|ほんのきもちです、どうぞ。|ほんのきもちです、どうぞ。|Ini sekadar tanda terima kasih, silakan.
+[["ほんのきもち","ほんの気持ち","Sekadar tanda terima kasih (saat memberi hadiah)"],["どうぞ","","Silahkan"]]|ほんのきもちです、どうぞ。|ほんのきもちです、どうぞ。|Ini sekadar tanda terima kasih, silakan.
 [["どうも","","Terima kasih"]]|どうも、たすかりました。|どうも、たすかりました。|Terima kasih, saya sangat terbantu.
 [["どうも","","Rupanya, kelihatannya, sepertinya (dipakai ketika menyatakan dugaan)"]]|どうもかぜのようです。|どうもかぜのようです。|Sepertinya saya masuk angin.
-[["どうもありがとうございます","","Terimakasih banyak"]]|今日はどうもありがとうございます。|きょうはどうもありがとうございます。|Terima kasih banyak untuk hari ini.
-[["これからおせわになります","","Mulai dari sekarang saya akan meminta bantuan anda. untuk pertama kali bertemu"]]|これからおせわになります、よろしくおねがいします。|これからおせわになります、よろしくおねがいします。|Mulai sekarang saya mengandalkan bantuan Anda.
-[["こちらこそよろしく","","Ya, sama-sama / dengan senang hati"]]|こちらこそよろしくおねがいします。|こちらこそよろしくおねがいします。|Saya juga mohon bantuannya.
+[["ありがとう","","Terima kasih"]]|今日はどうもありがとうございます。|きょうはどうもありがとうございます。|Terima kasih banyak untuk hari ini.
+[["おせわ","お世話","Bantuan, perhatian, atau perawatan"]]|これからお世話になります。|これからおせわになります。|Mulai sekarang, mohon bantuan dan bimbingannya.
+[["こちらこそ","","Saya juga (membalas salam atau ucapan terima kasih)"]]|こちらこそよろしくおねがいします。|こちらこそよろしくおねがいします。|Saya juga mohon bantuannya.
 [["えっ","","Eh ( dipakai ketika mendengar sesuatu diluar dugaan)"]]|えっ、もうかえるの？|えっ、もうかえるの？|Eh, sudah mau pulang?
 [["あ","","O, eh (dipakai ketika sadar)"]]|あ、かぎがあった。|あ、かぎがあった。|Ah, kuncinya ketemu.
 [["そこ","","Situ"]]|そこにおいてください。|そこにおいてください。|Tolong letakkan di situ.
@@ -627,7 +629,8 @@
 [["いくら［～ても］","","Bagaimana pun, berapa pun"]]|いくらまってもきません。|いくらまってもきません。|Berapa lama pun ditunggu dia tidak datang.
 [["たばこ","","Rokok"]]|たばこはすいません。|たばこはすいません。|Saya tidak merokok.
 [["デパート","","Department store"],["なんがい","","Lantai berapa"]]|デパートのなんがいですか？|デパートのなんがいですか？|Di lantai berapa di toserba itu?
-[["すみません","","Maaf, permisi"],["すみません","","Permisi, maaf"],["［どうも］すみません","","Maaf / terima kasih atas bantuannya"],["すみません","","Maaf"]]|すみません、みちをおしえてください。|すみません、みちをおしえてください。|Permisi, tolong tunjukkan jalannya.
+[["すみません","","Maaf, permisi"],["すみません","","Permisi, maaf"],["すみません","","Maaf"]]|すみません、みちをおしえてください。|すみません、みちをおしえてください。|Permisi, tolong tunjukkan jalannya.
+[["どうも","","Sangat (memperkuat permintaan maaf atau ucapan terima kasih)"]]|遅くなって、どうもすみません。|おそくなって、どうもすみません。|Maaf sekali saya terlambat.
 [["～でございます","","(Bentuk sopan です)"],["～でございます","","Bentuk halus です"]]|こちらがへやでございます。|こちらがへやでございます。|Ini kamar Anda.
 [["じゃ","","Baiklah kalau begitu (Ok)"]]|じゃ、これをください。|じゃ、これをください。|Kalau begitu, saya mau yang ini.
 [["びじゅつかん","美術館","Gedung kesenian"],["なんじ","何時","Jam berapa"]]|美術館は何時にあきますか？|びじゅつかんはなんじにあきますか？|Museum seni buka pukul berapa?
@@ -644,11 +647,12 @@
 [["なんようび","何曜日","Hari apa"]]|今日は何曜日ですか？|きょうはなんようびですか？|Hari ini hari apa?
 [["ばんごう","","Nomor"],["なんばん","","Nomor berapa"]]|ばんごうはなんばんですか？|ばんごうはなんばんですか？|Nomornya berapa?
 [["～と～","","Dan"]]|パンとたまごを買います。|パンとたまごをかいます。|Saya membeli roti dan telur.
-[["たいへんですね","","Sangat menyusahkan ya"]]|ざんぎょうはたいへんですね。|ざんぎょうはたいへんですね。|Lembur itu berat, ya.
+[["たいへん","大変","Berat; sulit"]]|ざんぎょうはたいへんですね。|ざんぎょうはたいへんですね。|Lembur itu berat, ya.
 [["えーと","","aa.. (memikirkan sesuatu)"],["えーと","","Itu..."]]|えーと、さんじです。|えーと、さんじです。|Begini, pukul tiga.
 [["かしこまりました","","Ya, telah mengerti"],["かしこまりました","","baik"]]|かしこまりました、すぐにまいります。|かしこまりました、すぐにまいります。|Baik, saya segera datang.
-[["おといあわせのばんごう","","Nomor yang ditanyakan"]]|おといあわせのばんごうはこちらです。|おといあわせのばんごうはこちらです。|Ini nomor yang Anda tanyakan.
-[["［どうも］ありがとうございました","","Terimakasih banyak"],["どうもありがとうございました","","Terima kasih"]]|どうもありがとうございました。またきます。|どうもありがとうございました。またきます。|Terima kasih banyak. Saya akan datang lagi.
+[["おといあわせ","お問い合わせ","Pertanyaan; permintaan informasi"]]|おといあわせのばんごうはこちらです。|おといあわせのばんごうはこちらです。|Ini nomor yang Anda tanyakan.
+[["ありがとうございます","","Terima kasih (sopan)"]]|手伝ってくださって、ありがとうございます。|てつだってくださって、ありがとうございます。|Terima kasih sudah membantu saya.
+[["ありがとうございました","","Terima kasih atas bantuan yang sudah diberikan"]]|どうもありがとうございました。またきます。|どうもありがとうございました。またきます。|Terima kasih banyak. Saya akan datang lagi.
 [["ニューヨーク","","New york"],["ロンドン","","London"]]|ニューヨークからロンドンまでとびます。|ニューヨークからロンドンまでとびます。|Saya terbang dari New York ke London.
 [["ペキン","","Beijing"]]|ペキンでちゅうごくごをならいます。|ペキンでちゅうごくごをならいます。|Saya belajar bahasa Mandarin di Beijing.
 [["バンコク","","Bangkok"]]|バンコクはあついです。|バンコクはあついです。|Bangkok panas.
@@ -662,7 +666,8 @@
 [["なんねん","何年","Tahun berapa"]]|何年すんでいますか？|なんねんすんでいますか？|Sudah berapa tahun tinggal di sini?
 [["なんがつ","何月","Bulan berapa"],["なんにち","何日","Tanggal berapa"]]|たんじょうびは何月何日ですか？|たんじょうびはなんがつなんにちですか？|Ulang tahunmu bulan dan tanggal berapa?
 [["いつ","","Kapan"]]|いつ帰りますか？|いつかえりますか？|Kapan kamu pulang?
-[["そうですね","","Ya, begitulah"],["そうですね","","bagaimana ya?"],["そうですね","","Ya, betul./Ya, begitulah."]]|そうですね、そうしましょう。|そうですね、そうしましょう。|Betul, mari kita lakukan itu.
+[["そうですね","","Ya, begitulah"],["そうですね","","Ya, betul./Ya, begitulah."]]|そうですね、そうしましょう。|そうですね、そうしましょう。|Betul, mari kita lakukan itu.
+[["そうですね","","bagaimana ya?"]]|そうですね、少し考えさせてください。|そうですね、すこしかんがえさせてください。|Hmm, beri saya waktu sebentar untuk berpikir.
 [["どういたしまして","","Sama-sama"]]|どういたしまして、またどうぞ。|どういたしまして、またどうぞ。|Sama-sama, silakan datang lagi.
 [["つぎの","次の","Selanjutnya"],["きゅうこう","急行","Ekspres"]]|次の急行にのります。|つぎのきゅうこうにのります。|Saya naik kereta ekspres berikutnya.
 [["ついたち","","Tanggal 1, 1 hari"]]|ついたちはやすみです。|ついたちはやすみです。|Tanggal satu libur.
@@ -691,22 +696,23 @@
 [["いっしょに","一緒に","Bersama-sama"],["テニス","","Tenis"]]|一緒にテニスをしませんか？|いっしょにテニスをしませんか？|Mau bermain tenis bersama?
 [["ときどき","時々","Kadang-kadang"],["サッカー","","Sepak bola"],["します","","Mengerjakan, melakukan"]]|時々サッカーをします。|ときどきサッカーをします。|Sesekali saya bermain sepak bola.
 [["します","","Memakai (dasi)"]]|ネクタイをします。|ネクタイをします。|Saya memakai dasi.
-[["します［おと・こえが～］［あじが～］［においが～］","","Dalam keadaan [berbunyi/bersuara][terasa][berbau]"],["におい","","Bau"]]|いいにおいがします。|いいにおいがします。|Tercium aroma harum.
+[["～がします","","Terdengar (suara), terasa (rasa), atau tercium (bau)"]]|台所からいいにおいがします。|だいどころからいいにおいがします。|Tercium aroma harum dari dapur.
+[["におい","","Bau"]]|いいにおいがします。|いいにおいがします。|Tercium aroma harum.
 [["おはなみ","お花見","Melihat bunga sakura"]]|お花見にいきましょう。|おはなみにいきましょう。|Ayo pergi melihat bunga sakura.
 [["ちょっと","","Sebentar"]]|ちょっとまってください。|ちょっとまってください。|Tolong tunggu sebentar.
 [["［～は］ちょっと","","Maaf ya, saya tidak bisa (menolak ajakan orang lain)"]]|明日はちょっとむりです。|あしたはちょっとむりです。|Maaf, besok saya tidak bisa.
 [["いつも","","Selalu"],["ひるごはん","","Makan siang"],["レストラン","","Restoran"]]|いつもひるごはんはレストランで食べます。|いつもひるごはんはレストランでたべます。|Saya biasanya makan siang di restoran.
-[["わかりました","分かりました","Mengerti"]]|分かりました、すぐいきます。|わかりました、すぐいきます。|Baik, saya segera berangkat.
+[["わかります","分かります","Mengerti; memahami"]]|分かりました、すぐいきます。|わかりました、すぐいきます。|Baik, saya segera berangkat.
 [["ばんごはん","","Makan malam"],["それから","","Setelah itu, kemudian"],["それから","","kemudian, dan ~ Juga"],["それから","","Kemudian"]]|ばんごはんを食べます。それから、さんぽします。|ばんごはんをたべます。それから、さんぽします。|Saya makan malam. Setelah itu saya berjalan-jalan.
-[["ええ","","Ya/oke/baiklah"],["いいですね","","Baik/itu bagus, ya"]]|ええ、いいですね。|ええ、いいですね。|Ya, ide bagus.
-[["なんですか","","Apa?"]]|それはなんですか？|それはなんですか？|Apa itu?
-[["じゃ、また［あした］","","Sampai jumpa [besok]/[besok] bertemu lagi, ya"]]|じゃ、またあした。|じゃ、またあした。|Sampai besok.
+[["ええ","","Ya/oke/baiklah"],["いい","","Baik; bagus"]]|ええ、いいですね。|ええ、いいですね。|Ya, ide bagus.
+[["なん","何","Apa (misalnya sebelum です)"]]|それはなんですか？|それはなんですか？|Apa itu?
+[["またあした","また明日","Sampai besok"]]|じゃ、またあした。|じゃ、またあした。|Sampai besok.
 [["メキシコ","","Meksiko"]]|メキシコからきました。|メキシコからきました。|Saya datang dari Meksiko.
 [["おおさかじょうこうえん","","Nama taman Benteng di Osaka"]]|おおさかじょう公園であそびます。|おおさかじょうこうえんであそびます。|Saya bermain di Taman Istana Osaka.
 [["プレゼント","","Hadiah"],["あげます","","Memberikan"]]|妹にプレゼントをあげます。|いもうとにプレゼントをあげます。|Saya memberi adik hadiah.
 [["あげます","","menaikkan"]]|おんどをあげます。|おんどをあげます。|Saya menaikkan suhu.
 [["ねんがじょう","年賀状","Kartu tahun baru"],["もらいます","","Menerima, mendapatkan"]]|友達に年賀状をもらいます。|ともだちにねんがじょうをもらいます。|Saya menerima kartu Tahun Baru dari teman.
-[["かけます［でんわを～］","［電話を～］","Menelepon"]]|母に電話をかけます。|ははにでんわをかけます。|Saya menelepon ibu.
+[["でんわをかけます","電話をかけます","Menelepon"]]|母に電話をかけます。|ははにでんわをかけます。|Saya menelepon ibu.
 [["はし","","Sumpit"]]|はしで食べます。|はしでたべます。|Saya makan dengan sumpit.
 [["スプーン","","Sendok"]]|スプーンをください。|スプーンをください。|Tolong beri saya sendok.
 [["ナイフ","","Pisau"],["フォーク","","Garpu"]]|ナイフとフォークを使います。|ナイフとフォークをつかいます。|Saya menggunakan pisau dan garpu.
@@ -721,13 +727,13 @@
 [["まだ","","Masih (diikuti bentuk positif)"]]|まだあめがふっています。|まだあめがふっています。|Hujan masih turun.
 [["これから","","Mulai dari sekarang"],["きっぷ","切符","Karcis"]]|これから切符を買います。|これからきっぷをかいます。|Sekarang saya akan membeli tiket.
 [["クリスマス","","Natal"]]|クリスマスにあいましょう。|クリスマスにあいましょう。|Mari bertemu saat Natal.
-[["～すてきですね","","Bagus ya, indah ya"]]|そのかばん、すてきですね。|そのかばん、すてきですね。|Tas itu bagus, ya.
+[["すてき","素敵","Indah; menarik"]]|そのかばん、すてきですね。|そのかばん、すてきですね。|Tas itu bagus, ya.
 [["ファックス","","faksimili"]]|ファックスでおくります。|ファックスでおくります。|Saya mengirim lewat faks.
 [["ワープロ","","mesin pengolah kata"]]|ワープロで手紙を書きます。|ワープロでてがみをかきます。|Saya mengetik surat dengan mesin pengolah kata.
 [["ごめんください","","Maaf .../Permisi, boleh saya masuk?"]]|ごめんください、たなかです。|ごめんください、たなかです。|Permisi, saya Tanaka.
-[["いらっしゃい","","Selamat Datang! / Ada yang bisa saya bantu? (ucapan bagi pengunjung toko/restoran)"],["どうぞおあがりください","","silahkan masuk"]]|いらっしゃい、どうぞおあがりください。|いらっしゃい、どうぞおあがりください。|Selamat datang, silakan masuk.
+[["いらっしゃい","","Selamat Datang! / Ada yang bisa saya bantu? (ucapan bagi pengunjung toko/restoran)"],["あがります","上がります","Masuk ke rumah (setelah melepas alas kaki)"]]|いらっしゃい、どうぞおあがりください。|いらっしゃい、どうぞおあがりください。|Selamat datang, silakan masuk.
 [["しつれいします","","Permisi (saat sudah dipersilahkan masuk)"]]|しつれいします、はいってもいいですか？|しつれいします、はいってもいいですか？|Permisi, boleh masuk?
-[["［～は］いかがですか","","bagaimana"],["いかがですか","","bagaimana？"]]|お茶はいかがですか？|おちゃはいかがですか？|Mau teh?
+[["いかが","","Bagaimana (sopan, saat menawarkan sesuatu)"],["いかが","","Bagaimana (bentuk sopan dari どう)"]]|お茶はいかがですか？|おちゃはいかがですか？|Mau teh?
 [["いただきます","","selamat makan"]]|いただきます、おいしそうですね。|いただきます、おいしそうですね。|Selamat makan, kelihatannya enak.
 [["いただきます","","Menerima (merendahkan diri dari もらいます)"]]|先生に本をいただきます。|せんせいにほんをいただきます。|Saya menerima buku dari guru.
 [["ごちそうさま［でした］","","Terima kasih atas hidangannya (sesudah makan)"],["ごちそうさま［でした］","","Terima kasih atas jamuannya (setelah makan)"]]|ごちそうさまでした。おいしかったです。|ごちそうさまでした。おいしかったです。|Terima kasih atas hidangannya. Enak sekali.
@@ -739,7 +745,7 @@
 [["ひま［な］","暇［な］","Senggang"]]|明日は暇ですか？|あしたはひまですか？|Besok kamu senggang?
 [["すてき［な］","","Bagus"]]|すてきなへやですね。|すてきなへやですね。|Kamarnya bagus, ya.
 [["いい（よい）","","Baik, bagus"]]|今日はいいてんきです。|きょうはいいてんきです。|Cuacanya bagus hari ini.
-[["いい（コーヒーが～）","","Lebih baik kopi"]]|コーヒーがいいです。|コーヒーがいいです。|Saya lebih suka kopi.
+[["～がいい","","Lebih memilih …"]]|コーヒーがいいです。|コーヒーがいいです。|Saya lebih suka kopi.
 [["やさしい","易しい","Mudah, gampang"]]|これは易しいもんだいです。|これはやさしいもんだいです。|Ini soal mudah.
 [["おもしろい","","Menarik"]]|このほんはおもしろいです。|このほんはおもしろいです。|Buku ini menarik.
 [["おいしい","","Enak"]]|ここのパンはおいしいです。|ここのパンはおいしいです。|Roti di sini enak.
@@ -751,16 +757,16 @@
 [["どれ","","yang mana (dari tiga atau lebih)"],["どれ","","Mana"]]|あなたのかばんはどれですか？|あなたのかばんはどれですか？|Tasmu yang mana?
 [["そして","","lalu/kemudian"]]|やすいです。そして、おいしいです。|やすいです。そして、おいしいです。|Murah dan juga enak.
 [["が","","tetapi"]]|たかいですが、べんりです。|たかいですが、べんりです。|Mahal, tetapi praktis.
-[["おげんきですか","","Apa kabar?"]]|おげんきですか？わたしはげんきです。|おげんきですか？わたしはげんきです。|Apa kabar? Saya sehat.
-[["にほんのせいかつになれましたか","","Apakah sudah terbiasa dengan kehidupan di Jepang?"]]|もう日本の生活になれましたか？|もうにほんのせいかつになれましたか？|Sudah terbiasa hidup di Jepang?
-[["もういっぱいいかがですか","","Mau tambah ~ lagi? (menawarkan minuman)"]]|コーヒーをもういっぱいいかがですか？|コーヒーをもういっぱいいかがですか？|Mau secangkir kopi lagi?
-[["いいえ、けっこうです","","[Tidak,] terima kasih, saya sudah cukup."]]|いいえ、けっこうです。|いいえ、けっこうです。|Tidak, terima kasih.
-[["もう～です［ね］","","Sudah ~ (ya)"]]|もうくじですね。|もうくじですね。|Sudah pukul sembilan, ya.
-[["そろそろしつれいします","","Maaf, saatnya kami mohon diri (pada waktu bertamu)"]]|では、そろそろしつれいします。|では、そろそろしつれいします。|Kalau begitu, saya pamit dulu.
-[["またいらっしゃってください","","silahkan datang lagi"]]|ぜひまたいらっしゃってください。|ぜひまたいらっしゃってください。|Silakan berkunjung lagi.
+[["おげんき","お元気","Sehat; baik-baik saja (sopan)"]]|おげんきですか？わたしはげんきです。|おげんきですか？わたしはげんきです。|Apa kabar? Saya sehat.
+[["なれます","慣れます","Terbiasa dengan sesuatu"]]|日本の生活にもう慣れましたか？|にほんのせいかつにもうなれましたか？|Apakah kamu sudah terbiasa hidup di Jepang?
+[["もういっぱい","もう一杯","Satu gelas atau cangkir lagi"]]|コーヒーをもういっぱいいかがですか？|コーヒーをもういっぱいいかがですか？|Mau secangkir kopi lagi?
+[["けっこう","結構","Sudah cukup (saat menolak tawaran)"]]|「お茶はいかがですか」「いいえ、けっこうです」|「おちゃはいかがですか」「いいえ、けっこうです」|“Mau teh?” “Tidak, terima kasih.”
+[["もう","","Sudah (tentang waktu)"]]|もうくじですね。|もうくじですね。|Sudah pukul sembilan, ya.
+[["そろそろ","","Sebentar lagi; sudah waktunya"]]|では、そろそろしつれいします。|では、そろそろしつれいします。|Kalau begitu, saya pamit dulu.
+[["いらっしゃる","","Datang (bentuk hormat dari 来る)"]]|ぜひまたいらっしゃってください。|ぜひまたいらっしゃってください。|Silakan berkunjung lagi.
 [["わかります","","Mengerti, paham"]]|日本語がすこしわかります。|にほんごがすこしわかります。|Saya sedikit mengerti bahasa Jepang.
 [["あります","","Ada, mempunyai"],["あります","","Ada (benda mati)"]]|時間があります。|じかんがあります。|Saya punya waktu.
-[["あります［でんわが～］","","Ada[Telepon]"]]|母から電話があります。|ははからでんわがあります。|Ada telepon dari ibu.
+[["でんわ","電話","Panggilan telepon"]]|母から電話があります。|ははからでんわがあります。|Ada telepon dari ibu.
 [["きらい［な］","嫌い［な］","Benci, tidak suka"]]|にくが嫌いです。|にくがきらいです。|Saya tidak suka daging.
 [["へた［な］","下手［な］","Tidak pandai"]]|うたが下手です。|うたがへたです。|Saya kurang pandai bernyanyi.
 [["スポーツ","","Olahraga"],["やきゅう","","Baseball"]]|スポーツではやきゅうがすきです。|スポーツではやきゅうがすきです。|Di antara olahraga saya suka bisbol.
@@ -781,19 +787,21 @@
 [["よく","","Sering"]]|よくほんを読みます。|よくほんをよみます。|Saya sering membaca buku.
 [["だいたい","","Kira-kira"]]|だいたいわかりました。|だいたいわかりました。|Saya sudah paham garis besarnya.
 [["ぜんぜん","全然","Sama sekali (tidak)"]]|全然わかりません。|ぜんぜんわかりません。|Saya sama sekali tidak paham.
-[["ざんねんです","残念です","Sayang sekali"],["ざんねんです［が］","","sayang sekali"]]|いけなくて残念です。|いけなくてざんねんです。|Sayang sekali saya tidak bisa datang.
-[["だめですか","","Tidak bisa ya?"]]|あしたではだめですか？|あしたではだめですか？|Kalau besok tidak bisa?
-[["またこんどおねがいします","","Maaf, lain kali saja"]]|今日はむりです。またこんどおねがいします。|きょうはむりです。またこんどおねがいします。|Hari ini tidak bisa. Lain kali saja, ya.
+[["ざんねん","残念","Sayang sekali; mengecewakan"]]|いけなくて残念です。|いけなくてざんねんです。|Sayang sekali saya tidak bisa datang.
+[["ざんねんながら","残念ながら","Sayangnya (saat menyampaikan kabar buruk)"]]|残念ながら、今日は行けません。|ざんねんながら、きょうはいけません。|Sayangnya, hari ini saya tidak bisa pergi.
+[["だめ","","Tidak boleh; tidak bisa"]]|あしたではだめですか？|あしたではだめですか？|Kalau besok tidak bisa?
+[["またこんど","また今度","Lain kali saja"]]|今日はむりです。またこんどおねがいします。|きょうはむりです。またこんどおねがいします。|Hari ini tidak bisa. Lain kali saja, ya.
 [["どうして","","Kenapa"]]|どうしてやすみましたか？|どうしてやすみましたか？|Mengapa kamu tidak masuk?
 [["ひらがな","","huruf hiragana"],["かたかな","","huruf katakana"]]|ひらがなとかたかなをおぼえます。|ひらがなとかたかなをおぼえます。|Saya menghafal hiragana dan katakana.
 [["ローマじ","","huruf latin"]]|ローマじでかきます。|ローマじでかきます。|Saya menulis dengan huruf Latin.
 [["たくさん","","banyak"]]|ほんがたくさんあります。|ほんがたくさんあります。|Ada banyak buku.
 [["もしもし","","halo (pada saat menelepon)"]]|もしもし、たなかさんですか？|もしもし、たなかさんですか？|Halo, apakah ini Tanaka?
 [["ああ","","Ah/oh"]]|ああ、そうですか。|ああ、そうですか。|Oh, begitu.
-[["いっしょにいかがですか","","Bagaimana kalau ~ bersama-sama? (ajakan)"]]|ひるごはんをいっしょにいかがですか？|ひるごはんをいっしょにいかがですか？|Mau makan siang bersama?
-[["かしてください","","Tolong pinjamkan"]]|ペンをかしてください。|ペンをかしてください。|Tolong pinjamkan pena.
+[["いっしょに","一緒に","Bersama (dalam ajakan)"]]|ひるごはんをいっしょにいかがですか？|ひるごはんをいっしょにいかがですか？|Mau makan siang bersama?
+[["かす","貸す","Meminjamkan (bentuk kamus)"]]|ペンをかしてください。|ペンをかしてください。|Tolong pinjamkan pena.
 [["いいですよ","","boleh"],["いいですよ","","tentu"]]|いいですよ、どうぞ。|いいですよ、どうぞ。|Boleh, silakan.
-[["います","","Ada (benda hidup)"],["います［こどもが～］","います［子供が～］","Ada (mempunyai anak)"]]|こどもがいます。|こどもがいます。|Ada anak-anak.
+[["います","","Ada (benda hidup)"]]|こどもがいます。|こどもがいます。|Ada anak-anak.
+[["こども","子供","Anak (dalam keluarga)"]]|姉には子供が二人います。|あねにはこどもがふたりいます。|Kakak perempuan saya punya dua anak.
 [["いろいろ［な］","","Berbagai macam"],["もの","物","Barang"]]|いろいろな物があります。|いろいろなものがあります。|Ada bermacam-macam barang.
 [["おとこのひと","男の人","Orang laki-laki"]]|あの男の人はだれですか？|あのおとこのひとはだれですか？|Siapa pria itu?
 [["おんなのひと","女の人","Orang perempuan"]]|女の人がひとりいます。|おんなのひとがひとりいます。|Ada seorang perempuan.
@@ -803,7 +811,7 @@
 [["スイッチ","","Sakelar (switch)"]]|スイッチをおします。|スイッチをおします。|Saya menekan sakelar.
 [["れいぞうこ","冷蔵庫","Kulkas"]]|冷蔵庫にぎゅうにゅうがあります。|れいぞうこにぎゅうにゅうがあります。|Ada susu di kulkas.
 [["テーブル","","Meja"],["おきます","","Meletakkan, menaruh (I)"]]|テーブルのうえにおきます。|テーブルのうえにおきます。|Saya meletakkannya di atas meja.
-[["おきます","","terjadi"],["おきます［じこが～］","","Terjadi [kecelakaan]"]]|ここでよくじこがおきます。|ここでよくじこがおきます。|Kecelakaan sering terjadi di sini.
+[["おきます","","terjadi"],["おきます","起きます","Terjadi (peristiwa)"]]|ここでよくじこがおきます。|ここでよくじこがおきます。|Kecelakaan sering terjadi di sini.
 [["たな","棚","Lemari, rak"],["いちばんした","一番下","Paling bawah"]]|棚の一番下にあります。|たなのいちばんしたにあります。|Letaknya di bagian paling bawah rak.
 [["ドア","","Pintu"],["あけます","開けます","Membuka (II)"]]|ドアを開けます。|ドアをあけます。|Saya membuka pintu.
 [["まど","窓","Jendela"],["しめます","閉めます","Menutup (II)"]]|窓を閉めます。|まどをしめます。|Saya menutup jendela.
@@ -854,9 +862,9 @@
 [["どのくらい","","berapa banyak"]]|みずはどのくらいいりますか。|みずはどのくらいいりますか。|Berapa banyak air yang diperlukan.
 [["～だけ","","Hanya~, ~Saja"]]|ひとつだけください。|ひとつだけください。|Satu saja, tolong.
 [["いらっしゃいませ","","selamat datang"]]|いらっしゃいませ、こちらへどうぞ。|いらっしゃいませ、こちらへどうぞ。|Selamat datang, silakan lewat sini.
-[["いい［お］てんきですね。","","Cuacanya bagus, ya?"]]|今日はいいおてんきですね。|きょうはいいおてんきですね。|Cuacanya bagus hari ini, ya.
-[["おでかけですか","","mau keluar?"]]|これからおでかけですか？|これからおでかけですか？|Mau pergi sekarang?
-[["ちょっと～まで。","","Ke~"]]|ちょっとえきまで。|ちょっとえきまで。|Saya ke stasiun sebentar.
+[["いいてんき","いい天気","Cuaca cerah"]]|いい天気なので、公園でお弁当を食べます。|いいてんきなので、こうえんでおべんとうをたべます。|Karena cuacanya cerah, saya akan makan bekal di taman.
+[["おでかけ","お出かけ","Bepergian; pergi keluar"]]|これからおでかけですか？|これからおでかけですか？|Mau pergi sekarang?
+[["～まで","","Sampai ke … (tujuan)"]]|ちょっとえきまで。|ちょっとえきまで。|Saya ke stasiun sebentar.
 [["いってらっしゃい","","Hati-hati, Segera kembali, ya."]]|きをつけていってらっしゃい。|きをつけていってらっしゃい。|Selamat jalan, hati-hati.
 [["いってきます","","Saya segera kembali"]]|学校へいってきます。|がっこうへいってきます。|Saya berangkat ke sekolah.
 [["クラス","","kelas"]]|クラスのみんなとなかがいいです。|クラスのみんなとなかがいいです。|Saya akrab dengan semua teman sekelas.
@@ -877,12 +885,13 @@
 [["はじめて","","Untuk pertama kali"]]|はじめて日本にきました。|はじめてにほんにきました。|Ini pertama kalinya saya datang ke Jepang.
 [["ただいま","","Saya pulang"]]|ただいま、かえったよ。|ただいま、かえったよ。|Aku pulang!
 [["おかえりなさい","","Sudah pulang ya"]]|おかえりなさい、ごはんですよ。|おかえりなさい、ごはんですよ。|Selamat pulang, waktunya makan.
-[["わあ、すごいひとですね","わあ、すごい人ですね","Wah, banyak orang"]]|わあ、すごい人ですね。|わあ、すごいひとですね。|Wah, ramai sekali.
-[["つかれました","疲れました","Lelah"]]|たくさんあるいて疲れました。|たくさんあるいてつかれました。|Saya lelah setelah banyak berjalan.
+[["すごいひと","すごい人","Banyak sekali orang (di tempat ramai)"]]|お祭りで、駅の前はすごい人でした。|おまつりで、えきのまえはすごいひとでした。|Karena ada festival, depan stasiun ramai sekali.
+[["つかれます","疲れます","Merasa lelah"]]|たくさんあるいて疲れました。|たくさんあるいてつかれました。|Saya lelah setelah banyak berjalan.
 [["すきやき","","semur daging sapi"]]|ばんごはんはすきやきです。|ばんごはんはすきやきです。|Makan malamnya sukiyaki.
 [["さしみ","","sashimi (makanan ikan mentah)"],["［お］すし","","nasi ikan mentah yang di campur dengan cuka"]]|さしみとすしを食べます。|さしみとすしをたべます。|Saya makan sashimi dan sushi.
 [["てんぷら","","gorengan cumi-cumi, udang, sayur"]]|えびのてんぷらをください。|えびのてんぷらをください。|Saya pesan tempura udang.
-[["すごいですね","","hebat ya"],["すごいですね","","Hebat ya"]]|すごいですね、じょうずです。|すごいですね、じょうずです。|Hebat, kamu mahir sekali.
+[["すごい","","Hebat; luar biasa"]]|すごいですね、じょうずです。|すごいですね、じょうずです。|Hebat, kamu mahir sekali.
+[["すごい","","Luar biasa (untuk memuji kemampuan)"]]|日本語で手紙を書いたんですか。すごいですね。|にほんごでてがみをかいたんですか。すごいですね。|Kamu menulis surat dalam bahasa Jepang? Hebat sekali.
 [["でも","","tetapi"]]|いきたいです。でも、いそがしいです。|いきたいです。でも、いそがしいです。|Saya ingin pergi. Tapi saya sibuk.
 [["レモン","","Lemon"]]|レモンはすっぱいです。|レモンはすっぱいです。|Lemon rasanya asam.
 [["むかえます","迎えます","Menjemput"]]|えきで友達を迎えます。|えきでともだちをむかえます。|Saya menjemput teman di stasiun.
@@ -901,12 +910,12 @@
 [["～ごろ","","Kira-kira (waktu)"]]|くじごろつきます。|くじごろつきます。|Saya tiba sekitar pukul sembilan.
 [["なにか","何か","Sesuatu"]]|何かのみたいです。|なにかのみたいです。|Saya ingin minum sesuatu.
 [["どこか","","Suatu tempat"]]|どこかへいきませんか？|どこかへいきませんか？|Mau pergi ke suatu tempat?
-[["のどがかわきます","","Haus (saat menyatakan haus pakai bentuk た)"]]|はしるとのどがかわきます。|はしるとのどがかわきます。|Saya haus kalau berlari.
-[["おなかがすきます","","Lapar (saat menyatakan lapar pakai bentuk た)"]]|ひるになるとおなかがすきます。|ひるになるとおなかがすきます。|Saya lapar saat siang.
-[["そうしましょう","","Ya, mari"]]|ええ、そうしましょう。|ええ、そうしましょう。|Ya, mari kita lakukan itu.
-[["ごちゅうもんは？","ご注文は？","Mau pesan apa?"]]|おきゃくさま、ごちゅうもんは？|おきゃくさま、ごちゅうもんは？|Anda mau pesan apa?
+[["のどがかわきます","喉が渇きます","Menjadi haus"]]|はしるとのどがかわきます。|はしるとのどがかわきます。|Saya haus kalau berlari.
+[["おなかがすきます","お腹がすきます","Mulai merasa lapar"]]|ひるになるとおなかがすきます。|ひるになるとおなかがすきます。|Saya lapar saat siang.
+[["そうする","","Melakukan hal itu"]]|ええ、そうしましょう。|ええ、そうしましょう。|Ya, mari kita lakukan itu.
+[["ごちゅうもん","ご注文","Pesanan (sopan)"]]|おきゃくさま、ごちゅうもんは？|おきゃくさま、ごちゅうもんは？|Anda mau pesan apa?
 [["ぎゅうどん","牛どん","Gyudon (nasi daging sapi)"]]|牛どんをください。|ぎゅうどんをください。|Saya pesan semangkuk nasi daging sapi.
-[["［しょうしょう］おまちください","［少々］お待ちください","Tunggu sebentar"]]|すこしお待ちください。|すこしおまちください。|Mohon tunggu sebentar.
+[["しょうしょう","少々","Sebentar; sedikit"]]|こちらで少々お待ちください。|こちらでしょうしょうおまちください。|Silakan tunggu sebentar di sini.
 [["べつべつに","別々に","Masing-masing"]]|別々にはらいます。|べつべつにはらいます。|Kami membayar sendiri-sendiri.
 [["モスク","","Masjid"]]|モスクでおいのりをします。|モスクでおいのりをします。|Saya beribadah di masjid.
 [["やおや","八百屋","Penjual sayuran"]]|八百屋でやさいを買います。|やおやでやさいをかいます。|Saya membeli sayur di toko sayuran.
@@ -916,21 +925,23 @@
 [["だします","","mengirim"]]|手紙をだします。|てがみをだします。|Saya mengirim surat.
 [["だします","","menyerahkan"]]|レポートをだします。|レポートをだします。|Saya menyerahkan laporan.
 [["だします","","Membuang, mengeluarkan"]]|あさ、ごみをだします。|あさ、ごみをだします。|Saya membuang sampah pada pagi hari.
-[["だします［ねつを～］","","Menjadi (demam)"]]|こどもがねつをだします。|こどもがねつをだします。|Anak mengalami demam.
+[["ねつをだします","熱を出します","Mengalami demam"]]|こどもがねつをだします。|こどもがねつをだします。|Anak mengalami demam.
 [["はいります","","masuk"]]|へやにはいります。|へやにはいります。|Saya masuk kamar.
 [["でます","","keluar"]]|はちじにいえをでます。|はちじにいえをでます。|Saya keluar rumah pukul delapan.
 [["でます","","Mengikut sertakan, menghadiri"],["かいぎ","","rapat"]]|かいぎにでます。|かいぎにでます。|Saya menghadiri rapat.
-[["でます［もんだいが～］","","Diberikan [soal ujian]"],["でます［ボーナスが～］","","Diberi [bonus]"],["ボーナス","","tambahan, ekstra, bonus"]]|ふゆにボーナスがでます。|ふゆにボーナスがでます。|Bonus cair pada musim dingin.
-[["でます［バスが～］","","[Bus] Berangkat"]]|バスがくじにでます。|バスがくじにでます。|Bus berangkat pukul sembilan.
+[["もんだいがでます","問題が出ます","Soal muncul dalam ujian"]]|試験にはどんな問題が出ますか？|しけんにはどんなもんだいがでますか？|Soal seperti apa yang akan keluar dalam ujian?
+[["ボーナスがでます","ボーナスが出ます","Bonus dibayarkan"],["ボーナス","","tambahan, ekstra, bonus"]]|ふゆにボーナスがでます。|ふゆにボーナスがでます。|Bonus cair pada musim dingin.
+[["でます","出ます","Berangkat (kendaraan)"]]|バスがくじにでます。|バスがくじにでます。|Bus berangkat pukul sembilan.
 [["さびしい","","sepi, sunyi"]]|ひとりでさびしいです。|ひとりでさびしいです。|Saya kesepian sendirian.
 [["しやくしょ","","kantor walikota"],["とうろく","","pendaftaran, registrasi"]]|しやくしょでとうろくします。|しやくしょでとうろくします。|Saya mendaftar di kantor pemerintah kota.
 [["けいざい","","ekonomi"]]|けいざいを勉強します。|けいざいをべんきょうします。|Saya belajar ekonomi.
-[["おなかがすきました","","Saya lapar"]]|おなかがすきました。たべましょう。|おなかがすきました。たべましょう。|Saya lapar. Ayo makan.
-[["おなかがいっぱいです","","sudah kenyang"]]|もうおなかがいっぱいです。|もうおなかがいっぱいです。|Saya sudah kenyang.
-[["のどがかわきました","","saya haus"]]|のどがかわきました。みずをください。|のどがかわきました。みずをください。|Saya haus. Tolong beri saya air.
+[["おなかがすく","お腹がすく","Merasa lapar (bentuk kamus)"]]|朝ご飯を食べなかったので、お腹がすきました。|あさごはんをたべなかったので、おなかがすきました。|Saya lapar karena tadi tidak sarapan.
+[["おなかいっぱい","お腹いっぱい","Kenyang; sampai kenyang"]]|カレーをお腹いっぱい食べました。|カレーをおなかいっぱいたべました。|Saya makan kari sampai kenyang.
+[["おなかがいっぱい","お腹がいっぱい","Sudah kenyang (santai)"]]|お腹がいっぱいだから、ケーキはあとで食べるよ。|おなかがいっぱいだから、ケーキはあとでたべるよ。|Aku sudah kenyang, jadi kuenya kumakan nanti saja.
+[["のどがかわく","喉が渇く","Merasa haus (bentuk kamus)"]]|たくさん歩いたので、喉が渇きました。|たくさんあるいたので、のどがかわきました。|Saya haus karena sudah banyak berjalan.
 [["エアコン","","AC"],["つけます","","Menyalakan, memasang, menghidupkan (II)"],["つけます","","memasang"]]|エアコンをつけます。|エアコンをつけます。|Saya menyalakan AC.
-[["［しょうゆを～］つけます","","Membubuhkan kecap asin"]]|さしみにしょうゆをつけます。|さしみにしょうゆをつけます。|Saya mencelupkan sashimi ke kecap asin.
-[["つけます［まるを～］","","Memberikan, membubuhi [tanda(benar)]"],["まる","","bulat"]]|こたえにまるをつけます。|こたえにまるをつけます。|Saya melingkari jawaban.
+[["つけます","","Membubuhkan atau mencelupkan ke dalam saus"]]|さしみにしょうゆをつけます。|さしみにしょうゆをつけます。|Saya mencelupkan sashimi ke kecap asin.
+[["まるをつけます","丸をつけます","Memberi tanda lingkaran"],["まる","","bulat"]]|こたえにまるをつけます。|こたえにまるをつけます。|Saya melingkari jawaban.
 [["もちます","持ちます","Membawa (I)"]]|にもつを持ちます。|にもつをもちます。|Saya membawa barang.
 [["てつだいます","手伝います","Membantu (I)"]]|りょうりを手伝います。|りょうりをてつだいます。|Saya membantu memasak.
 [["よびます","呼びます","Memanggil (I)"]]|タクシーを呼びます。|タクシーをよびます。|Saya memanggil taksi.
@@ -948,14 +959,15 @@
 [["また","","dan, lalu"],["また","","Dan, lalu"]]|また、あしたもあいています。|また、あしたもあいています。|Selain itu, besok juga buka.
 [["あとで","後で","Nanti"]]|後で電話します。|あとででんわします。|Nanti saya telepon.
 [["もうすこし","もう少し","Sedikit lagi"]]|もう少しまってください。|もうすこしまってください。|Tunggu sebentar lagi.
-[["これでおねがいします","これでお願いします","Minta dengan ini"]]|これでお願いします。カードです。|これでおねがいします。カードです。|Saya bayar dengan ini. Ini kartu saya.
+[["これで","","Dengan ini (saat memilih atau membayar)"]]|赤いのが好きです。これでお願いします。|あかいのがすきです。これでおねがいします。|Saya suka yang merah. Saya pilih yang ini, ya.
 [["おつり","お釣り","Uang kembalian"]]|お釣りをもらいます。|おつりをもらいます。|Saya menerima uang kembalian.
-[["まがります","","belok"]]|みぎへまがります。|みぎへまがります。|Saya belok kanan.
+[["まがります","曲がります","Berbelok"]]|道が左に曲がっています。|みちがひだりにまがっています。|Jalannya berbelok ke kiri.
+[["かどをまがります","角を曲がります","Berbelok di tikungan"]]|あの角を曲がると、郵便局があります。|あのかどをまがると、ゆうびんきょくがあります。|Setelah berbelok di tikungan itu, ada kantor pos.
 [["はじめます","","mulai"]]|授業をはじめます。|じゅぎょうをはじめます。|Saya memulai kelas.
 [["さあ","","mari/ayo"]]|さあ、いきましょう。|さあ、いきましょう。|Nah, ayo berangkat.
 [["さあ","","Ya...(ketika kurang mengerti suatu hal)"]]|さあ、わかりません。|さあ、わかりません。|Entahlah, saya tidak tahu.
-[["あれ？","","ah?/ara? (digunakan ketika menemukan hal-hal aneh atau mengejutkan)"]]|あれ？かぎがない。|あれ？かぎがない。|Lho, kuncinya hilang.
-[["しんごうをみぎへまがってください","","Tolong belok kanan di lampu lalu lintas"]]|つぎのしんごうをみぎへまがってください。|つぎのしんごうをみぎへまがってください。|Belok kanan di lampu lalu lintas berikutnya.
+[["あれ","","Lho (seruan saat terkejut atau heran)"]]|あれ？かぎがない。|あれ？かぎがない。|Lho, kuncinya hilang.
+[["みぎへまがります","右へ曲がります","Belok kanan"]]|次の信号を右へ曲がってください。|つぎのしんごうをみぎへまがってください。|Tolong belok kanan di lampu lalu lintas berikutnya.
 [["すみます","","Tinggal (I)"]]|来年からここにすみます。|らいねんからここにすみます。|Saya tinggal di sini mulai tahun depan.
 [["けいざい","経済","Ekonomi"],["けんきゅうします","研究します","Meneliti (III)"]]|経済を研究します。|けいざいをけんきゅうします。|Saya meneliti ekonomi.
 [["しりょう","資料","Data, dokumen"]]|資料をあつめます。|しりょうをあつめます。|Saya mengumpulkan bahan.
@@ -988,8 +1000,8 @@
 [["みどり","緑","Hijau"]]|緑がおおいまちです。|みどりがおおいまちです。|Kota ini penuh pepohonan hijau.
 [["どうやって","","Dengan cara bagaimana"]]|どうやっていきますか？|どうやっていきますか？|Bagaimana cara ke sana?
 [["どの～","","Yang mana"]]|どのバスですか？|どのバスですか？|Bus yang mana?
-[["いいえ、まだまだです","","Tidak, belum memuaskan"]]|いいえ、まだまだです。|いいえ、まだまだです。|Ah, saya masih harus banyak belajar.
-[["おひきだしですか","お引き出しですか","Mau menarik uang?"]]|今日はお引き出しですか？|きょうはおひきだしですか？|Hari ini ingin menarik uang?
+[["まだまだ","","Masih jauh dari cukup"]]|「日本語が上手ですね」「いいえ、まだまだです」|「にほんごがじょうずですね」「いいえ、まだまだです」|“Bahasa Jepangmu bagus, ya.” “Ah, saya masih harus banyak belajar.”
+[["おひきだし","お引き出し","Penarikan uang (sopan)"]]|お引き出しはこちらの機械でできます。|おひきだしはこちらのきかいでできます。|Anda bisa menarik uang di mesin ini.
 [["まず","","Pertama-tama"],["キャッシュカード","","Kartu ATM"]]|まずキャッシュカードをいれます。|まずキャッシュカードをいれます。|Pertama masukkan kartu ATM.
 [["つぎに","次に","Selanjutnya"],["あんしょうばんごう","暗証番号","Nomor PIN"]]|次に暗証番号をおします。|つぎにあんしょうばんごうをおします。|Berikutnya tekan nomor PIN.
 [["きんがく","金額","Jumlah uang"],["かくにん","確認","Memastikan"]]|金額の確認をします。|きんがくのかくにんをします。|Saya memeriksa jumlah uang.
@@ -1019,8 +1031,8 @@
 [["したぎ","下着","Pakaian dalam"]]|下着をあらいます。|したぎをあらいます。|Saya mencuci pakaian dalam.
 [["～までに","","Sampai dengan (batas waktu)"]]|ごじまでに帰ります。|ごじまでにかえります。|Saya pulang paling lambat pukul lima.
 [["ですから","","Oleh karena itu"]]|あめです。ですから、いきません。|あめです。ですから、いきません。|Hujan. Karena itu saya tidak pergi.
-[["どうしましたか","","Kenapa? Ada masalah?"]]|どうしましたか？かおがあかいですよ。|どうしましたか？かおがあかいですよ。|Ada apa? Wajahmu merah.
-[["のど","","Kerongkongan"],["［～が］いたいです","［～が］痛いです","... sakit"]]|のどが痛いです。|のどがいたいです。|Tenggorokan saya sakit.
+[["どうした","","Ada apa (ungkapan akrab)"]]|どうしたの？顔が赤いよ。|どうしたの？かおがあかいよ。|Ada apa? Wajahmu merah.
+[["のど","","Kerongkongan"],["いたい","痛い","Sakit; nyeri"]]|のどが痛いです。|のどがいたいです。|Tenggorokan saya sakit.
 [["かぜ","風邪","Flu, masuk angin"]]|風邪をひきました。|かぜをひきました。|Saya masuk angin.
 [["おだいじに","","Semoga lekas sembuh"]]|どうぞおだいじに。|どうぞおだいじに。|Semoga lekas sembuh.
 [["のみます","","minum"]]|くすりを飲みます。|くすりをのみます。|Saya minum obat.
@@ -1042,9 +1054,10 @@
 [["しゃちょう","社長","Direktur utama"]]|社長にあいました。|しゃちょうにあいました。|Saya bertemu direktur utama.
 [["ぼくじょう","","padang rumput ternak"],["うま","馬","Kuda"]]|ぼくじょうで馬にのります。|ぼくじょうでうまにのります。|Saya menunggang kuda di peternakan.
 [["インターネット","","Internet"]]|インターネットでしらべます。|インターネットでしらべます。|Saya mencari di internet.
-[["へえ","","Masa? (saat kagum atau terkejut)"],["それはおもしろいですね","それは面白いですね","Itu menarik ya"]]|へえ、それは面白いですね。|へえ、それはおもしろいですね。|Wah, itu menarik, ya.
+[["へえ","","Masa? (saat kagum atau terkejut)"]]|へえ、それは面白いですね。|へえ、それはおもしろいですね。|Wah, itu menarik, ya.
+[["おもしろい","面白い","Menarik; lucu"]]|「魚も寝るんですよ」「それは面白いですね」|「さかなもねるんですよ」「それはおもしろいですね」|“Ikan juga tidur, lho.” “Wah, menarik juga, ya.”
 [["なかなか","","Tidak mudah (diikuti bentuk negatif)"]]|なかなかおぼえられません。|なかなかおぼえられません。|Saya sulit menghafalnya.
-[["ほんとうですか","本当ですか","Benarkah?"]]|本当ですか？すごいですね。|ほんとうですか？すごいですね。|Benarkah? Hebat sekali.
+[["ほんとう","本当","Benar; sungguh"]]|本当ですか？すごいですね。|ほんとうですか？すごいですね。|Benarkah? Hebat sekali.
 [["ぜひ","","Benar-benar, mesti"],["ふるさと","故郷","Kampung halaman"]]|ぜひ故郷にきてください。|ぜひふるさとにきてください。|Silakan datang ke kampung halaman saya.
 [["けんがくします","","meninjau"]]|学校をけんがくします。|がっこうをけんがくします。|Saya meninjau sekolah.
 [["こくさい","","～internasional"]]|こくさい空港であいます。|こくさいくうこうであいます。|Kami bertemu di bandara internasional.
@@ -1069,7 +1082,7 @@
 [["しかし","","Tapi, melainkan"],["しかし","","tetapi"],["むり［な］","無理［な］","Mustahil, tidak mungkin"],["むり","","mustahil"]]|やすいです。しかし、無理です。|やすいです。しかし、むりです。|Murah. Namun, itu tidak memungkinkan.
 [["からだにいい","体にいい","Baik untuk kesehatan"]]|うんどうは体にいいです。|うんどうはからだにいいです。|Olahraga baik untuk tubuh.
 [["ケーキ","","Kue"],["ケーキ","","kue"]]|ケーキをつくりました。|ケーキをつくりました。|Saya membuat kue.
-[["いります［ビザが～］","要る","Butuh, memerlukan [visa] (I)"]]|ビザがいります。|ビザがいります。|Saya perlu visa.
+[["いります","要ります","Memerlukan (I)"]]|この国に入るにはビザが要ります。|このくににはいるにはビザがいります。|Untuk masuk ke negara ini diperlukan visa.
 [["なおします","直す","Memperbaiki"]]|まちがいをなおします。|まちがいをなおします。|Saya memperbaiki kesalahan.
 [["しゅうりします","修理する","Perbaikan, servis"]]|くるまをしゅうりします。|くるまをしゅうりします。|Saya memperbaiki mobil.
 [["でんわします","電話する","Menelepon"]]|あとで電話するね。|あとででんわするね。|Nanti kutelepon, ya.
@@ -1091,9 +1104,9 @@
 [["あのあいだ","あの間","Ketika itu, saat itu"]]|あの間、なにをしていたの？|あのあいだ、なにをしていたの？|Apa yang kamu lakukan waktu itu?
 [["みんなで","皆で","Bersama"]]|皆でたべよう。|みんなでたべよう。|Ayo makan bersama.
 [["～けど","","..., tapi (informal dari が)"]]|たかいけど、おいしいよ。|たかいけど、おいしいよ。|Mahal tapi enak.
-[["くにへかえるの？","国へ帰るの？","Apakah Anda akan kembali ke negara Anda?"]]|いつ国へ帰るの？|いつくにへかえるの？|Kapan kamu pulang ke negaramu?
-[["どうするの？","","Apa yang akan kamu lakukan?"]]|明日はどうするの？|あしたはどうするの？|Besok kamu mau bagaimana?
-[["どうしようかな","","Apa yang harus saya lakukan?"]]|どうしようかな、まような。|どうしようかな、まような。|Bagaimana, ya? Aku ragu.
+[["くにへかえる","国へ帰る","Pulang ke negara asal (bentuk biasa)"]]|国へ帰る前に、友達に会います。|くにへかえるまえに、ともだちにあいます。|Sebelum pulang ke negara asal, saya akan menemui teman.
+[["どうする","","Berbuat apa; bagaimana menanganinya (bentuk biasa)"]]|明日、雨が降ったらどうする？|あした、あめがふったらどうする？|Kalau besok hujan, kita mau bagaimana?
+[["～かな","","Kira-kira … (saat bertanya pada diri sendiri)"]]|どうしようかな、まような。|どうしようかな、まような。|Bagaimana, ya? Aku ragu.
 [["よかったら","","Jika berkenan"]]|よかったら、いっしょにいこう。|よかったら、いっしょにいこう。|Kalau mau, ayo pergi bersama.
 [["いろいろ","色々","Berbagai"]]|色々なほんがあります。|いろいろなほんがあります。|Ada beragam buku.
 [["このあいだ","","tempo hari, beberapa hari yang lalu"]]|このあいだ、えきであったね。|このあいだ、えきであったね。|Waktu itu kita bertemu di stasiun, ya.
@@ -1114,10 +1127,10 @@
 [["ほんとうに","本当に","Benar-benar, sungguh"]]|本当にありがとう。|ほんとうにありがとう。|Terima kasih banyak.
 [["そんなに","","Tidak begitu (dipakai dengan negatif)"],["そんなに","","begitu"]]|そんなにたかくないです。|そんなにたかくないです。|Tidak semahal itu.
 [["～について","","Tentang ~, mengenai ~"]]|日本についてはなします。|にほんについてはなします。|Saya berbicara tentang Jepang.
-[["しかたがありません","","Apa boleh buat, tidak ada pilihan"]]|あめならしかたがありません。|あめならしかたがありません。|Kalau hujan, apa boleh buat.
-[["しばらくですね","暫くですね","Lama tidak berjumpa"]]|暫くですね。おげんきですか？|しばらくですね。おげんきですか？|Lama tak bertemu. Apa kabar?
-[["～でものみませんか","～でも飲みませんか","Bagaimana kalau minum ~ atau sesuatu?"]]|お茶でも飲みませんか？|おちゃでものみませんか？|Mau minum teh atau yang lain?
-[["みないと．．．","見ないと．．．","Aku harus menontonnya"]]|ニュースをみないと。|ニュースをみないと。|Aku harus menonton berita.
+[["しかたがない","仕方がない","Tidak ada pilihan lain; apa boleh buat"]]|あめならしかたがありません。|あめならしかたがありません。|Kalau hujan, apa boleh buat.
+[["しばらく","","Beberapa waktu; cukup lama"]]|しばらく会っていませんね。|しばらくあっていませんね。|Sudah cukup lama kita tidak bertemu, ya.
+[["～でも","","Misalnya … (saat mengusulkan sesuatu)"]]|お茶でも飲みませんか？|おちゃでものみませんか？|Mau minum teh atau yang lain?
+[["みる","見る","Menonton (bentuk kamus)"]]|ニュースをみないと。|ニュースをみないと。|Aku harus menonton berita.
 [["もちろん","勿論","Tentu saja"]]|勿論、いきます。|もちろん、いきます。|Tentu saja saya pergi.
 [["きをつけます","","berhati-hati"]]|くるまにきをつけます。|くるまにきをつけます。|Saya berhati-hati terhadap mobil.
 [["りゅうがくします","","studi di luar negeri"]]|日本へりゅうがくします。|にほんへりゅうがくします。|Saya belajar di Jepang.
@@ -1127,29 +1140,30 @@
 [["アニメ","","animasi"],["マンガ","","manga, komik"]]|アニメとマンガがすきです。|アニメとマンガがすきです。|Saya suka anime dan manga.
 [["ゆめ","","mimpi"],["てんさい","","jenius"]]|天才ピアニストになるのが夢です。|てんさいピアニストになるのがゆめです。|Impian saya menjadi pianis genius.
 [["ちきゅう","","bumi"],["つき","","Bulan"]]|ちきゅうからつきがみえます。|ちきゅうからつきがみえます。|Bulan terlihat dari bumi.
-[["はきます［くつを～］","","Memakai [sepatu, celana, dll.] (I)"]]|くつをはきます。|くつをはきます。|Saya mengenakan sepatu.
-[["ぼうし","帽子","Topi"],["かぶります［ぼうしを～］","","Mengenakan [topi, dll.] (I)"]]|帽子をかぶります。|ぼうしをかぶります。|Saya memakai topi.
-[["めがね","眼鏡","Kacamata"],["かけます［めがねを～］","","Memakai [kacamata] (II)"]]|眼鏡をかけます。|めがねをかけます。|Saya mengenakan kacamata.
+[["はきます","","Memakai alas kaki atau pakaian bagian bawah (I)"]]|くつをはきます。|くつをはきます。|Saya mengenakan sepatu.
+[["ぼうし","帽子","Topi"],["かぶります","","Mengenakan sesuatu di kepala (I)"]]|帽子をかぶります。|ぼうしをかぶります。|Saya memakai topi.
+[["めがね","眼鏡","Kacamata"]]|眼鏡をかけます。|めがねをかけます。|Saya mengenakan kacamata.
+[["めがねをかけます","眼鏡をかけます","Memakai kacamata (II)"]]|本を読むときだけ眼鏡をかけます。|ほんをよむときだけめがねをかけます。|Saya memakai kacamata hanya saat membaca buku.
 [["かけます","","menggantungkan"]]|かべにえをかけます。|かべにえをかけます。|Saya menggantung lukisan di dinding.
-[["かけます［かぎを～］","","Mengunci"]]|かぎをかけます。|かぎをかけます。|Saya mengunci pintu.
-[["かけます［いすに～］","","Duduk [di kursi]"]]|いすにかけます。|いすにかけます。|Saya duduk di kursi.
+[["かぎをかけます","鍵をかけます","Mengunci"]]|出かける前に、玄関の鍵をかけます。|でかけるまえに、げんかんのかぎをかけます。|Sebelum pergi, saya mengunci pintu depan.
+[["いすにかけます","椅子に掛けます","Duduk di kursi"]]|どうぞ、こちらの椅子にお掛けください。|どうぞ、こちらのいすにおかけください。|Silakan duduk di kursi ini.
 [["コート","","Mantel"]]|コートをきます。|コートをきます。|Saya mengenakan mantel.
 [["スーツ","","Setelan jas"]]|スーツを買います。|スーツをかいます。|Saya membeli setelan jas.
 [["セーター","","Sweter"]]|セーターをあみます。|セーターをあみます。|Saya merajut sweter.
-[["おめでとうございます","","Selamat (ulang tahun, pernikahan, Tahun Baru, dll.)"]]|ごけっこんおめでとうございます。|ごけっこんおめでとうございます。|Selamat menikah.
+[["おめでとう","","Selamat (atas keberhasilan atau peristiwa bahagia)"]]|ごけっこんおめでとうございます。|ごけっこんおめでとうございます。|Selamat menikah.
 [["うーん","","Hmmm..."],["うーん","","Mmm..."]]|うーん、むずかしいな。|うーん、むずかしいな。|Hmm, sulit juga.
 [["ダイニングキッチン","","Dapur dengan area makan"]]|ダイニングキッチンがあります。|ダイニングキッチンがあります。|Ada dapur sekaligus ruang makan.
 [["わしつ","和室","Kamar bergaya Jepang"],["おしいれ","押し入れ","Lemari gaya Jepang"],["ふとん","布団","Futon (kasur dan selimut Jepang)"]]|和室の押し入れに布団があります。|わしつのおしいれにふとんがあります。|Ada futon di lemari kamar bergaya Jepang.
 [["アパート","","Apartemen"],["アパート","","apartemen"]]|アパートをさがします。|アパートをさがします。|Saya mencari apartemen.
 [["［お］べんとう","","Bekal"]]|おべんとうをつくります。|おべんとうをつくります。|Saya membuat bekal.
 [["ロボット","","Robot"]]|ロボットがうごきます。|ロボットがうごきます。|Robotnya bergerak.
-[["おさがしですか","","Mencari apa?"]]|なにをおさがしですか？|なにをおさがしですか？|Apa yang Anda cari?
+[["さがします","探します","Mencari"]]|なにをおさがしですか？|なにをおさがしですか？|Apa yang Anda cari?
 [["では","","kalau begitu"]]|では、はじめましょう。|では、はじめましょう。|Kalau begitu, mari mulai.
 [["つまみ","","Kenop, pegangan"],["まわします","回します","Memutar (I)"]]|つまみを回します。|つまみをまわします。|Saya memutar kenop.
 [["サイズ","","Ukuran"],["かえます","変えます","Mengubah, mengganti (II)"]]|サイズを変えます。|サイズをかえます。|Saya mengganti ukuran.
 [["きかい","機械","Mesin"],["さわります","触ります","Menyentuh (I)"]]|機械に触ります。|きかいにさわります。|Saya menyentuh mesin.
-[["はし","橋","Jembatan"],["わたります［はしを～］","渡ります","Menyeberangi [jembatan] (I)"]]|橋を渡ります。|はしをわたります。|Saya menyeberangi jembatan.
-[["こうさてん","交差点","Perempatan"],["きをつけます［くるまに～］","気をつけます","Hati-hati [awas mobil], perhatikan (II)"]]|交差点で気をつけます。|こうさてんできをつけます。|Saya berhati-hati di persimpangan.
+[["はし","橋","Jembatan"],["わたります","渡ります","Menyeberang (I)"]]|橋を渡ります。|はしをわたります。|Saya menyeberangi jembatan.
+[["こうさてん","交差点","Perempatan"],["きをつけます","気をつけます","Berhati-hati; memperhatikan (II)"]]|交差点で気をつけます。|こうさてんできをつけます。|Saya berhati-hati di persimpangan.
 [["ひっこしします","引っ越しします","Pindah rumah (III)"]]|らいしゅう引っ越しします。|らいしゅうひっこしします。|Saya pindah rumah minggu depan.
 [["でんきや","電気屋","Toko elektronik"]]|電気屋でテレビを買います。|でんきやでテレビをかいます。|Saya membeli TV di toko elektronik.
 [["しんごう","信号","Lampu lalu lintas"]]|信号があかです。|しんごうがあかです。|Lampu lalu lintas berwarna merah.
@@ -1174,7 +1188,7 @@
 [["ひっこし","","pindah rumah"]]|ひっこしをてつだいます。|ひっこしをてつだいます。|Saya membantu pindahan.
 [["ホームステイ","","Homestay"]]|ホームステイをしました。|ホームステイをしました。|Saya pernah tinggal dengan keluarga angkat.
 [["ははのひ","","Hari ibu"]]|母の日にはなをおくります。|ははのひにはなをおくります。|Saya mengirim bunga pada Hari Ibu.
-[["つきます［えきに～］","着きます","Tiba [di stasiun] (I)"]]|くじに着きます。|くじにつきます。|Saya tiba pukul sembilan.
+[["つきます","着きます","Tiba di tujuan (I)"]]|くじに着きます。|くじにつきます。|Saya tiba pukul sembilan.
 [["りゅうがくします","留学します","Belajar di luar negeri (III)"]]|アメリカに留学します。|アメリカにりゅうがくします。|Saya belajar di Amerika.
 [["いなか","田舎","Pedesaan, kampung halaman"]]|田舎に帰ります。|いなかにかえります。|Saya pulang ke desa.
 [["グループ","","Kelompok, grup"]]|グループではなします。|グループではなします。|Kami berbicara dalam kelompok.
@@ -1183,10 +1197,10 @@
 [["もし［～たら］","","Jika ~"]]|もしあめなら、やすみます。|もしあめなら、やすみます。|Kalau hujan, saya istirahat.
 [["てんきん","転勤","Pindah tugas (～します: ditransfer ke kantor lain)"]]|おおさかに転勤します。|おおさかにてんきんします。|Saya dipindahtugaskan ke Osaka.
 [["こと","","Hal (～のこと: hal tentang ~)"],["こと","","Tentang"]]|家族のことをはなします。|かぞくのことをはなします。|Saya bercerita tentang keluarga.
-[["いっぱいのみましょう","一杯飲みましょう","Mari kita minum bersama"]]|仕事のあとで一杯飲みましょう。|しごとのあとでいっぱいのみましょう。|Mari minum bersama sepulang kerja.
-[["［いろいろ］おせわになりました","［いろいろ］お世話になりました","Terima kasih atas segala bantuannya; maaf sudah merepotkan"]]|いろいろお世話になりました。|いろいろおせわになりました。|Terima kasih atas segala bantuan Anda.
+[["いっぱいのみます","一杯飲みます","Minum segelas"]]|仕事のあとで一杯飲みましょう。|しごとのあとでいっぱいのみましょう。|Mari minum bersama sepulang kerja.
+[["おせわになる","お世話になる","Menerima bantuan atau bimbingan seseorang"]]|いろいろお世話になりました。|いろいろおせわになりました。|Terima kasih atas segala bantuan Anda.
 [["がんばります","頑張ります","Semangat, berjuang (I)"]]|あしたも頑張ります。|あしたもがんばります。|Besok saya akan berusaha lagi.
-[["どうぞおげんきで","どうぞお元気で","Semoga sehat selalu (perpisahan lama)"]]|それでは、どうぞお元気で。|それでは、どうぞおげんきで。|Kalau begitu, jaga diri baik-baik.
+[["おげんきで","お元気で","Jaga kesehatan (saat berpisah)"]]|それでは、どうぞお元気で。|それでは、どうぞおげんきで。|Kalau begitu, jaga diri baik-baik.
 [["たります","","cukup"]]|お金はたります。|おかねはたります。|Uangnya cukup.
 [["ひま","","waktu luang"]]|明日はひまです。|あしたはひまです。|Saya senggang besok.
 [["みます","","melihat, memeriksa"]]|いしゃがのどを見ます。|いしゃがのどをみます。|Dokter memeriksa tenggorokan.
@@ -1216,7 +1230,7 @@
 [["あんな～","","～begitu ( jauh dari si pembicara dan lawan bicara )"]]|あんないえにすみたいです。|あんないえにすみたいです。|Saya ingin tinggal di rumah seperti itu.
 [["かたづけます","","membereskan"]]|へやをかたづけます。|へやをかたづけます。|Saya membereskan kamar.
 [["もえるごみ","","sampah yang bisa dibakar"],["おきば","","tempat meletakkan sampah"]]|もえるごみのおきばはここです。|もえるごみのおきばはここです。|Tempat sampah yang bisa dibakar di sini.
-[["びん","","botol"],["［～］びん","","[-] Botol"],["かん","","kaleng"]]|びんとかんをわけます。|びんとかんをわけます。|Saya memisahkan botol dan kaleng.
+[["びん","","botol"],["びん","瓶","Botol"],["かん","","kaleng"]]|びんとかんをわけます。|びんとかんをわけます。|Saya memisahkan botol dan kaleng.
 [["ガス","","Gas"],["～がいしゃ","","Perusahaan~"]]|ガスがいしゃに電話します。|ガスがいしゃにでんわします。|Saya menelepon perusahaan gas.
 [["うちゅうせん","","wahana antariksa"],["うちゅう","","angkasa"]]|宇宙せんで宇宙へ行きます。|うちゅうせんでうちゅうへいきます。|Saya pergi ke luar angkasa dengan pesawat antariksa.
 [["こわい","","takut, menakutkan"]]|くらいみちがこわいです。|くらいみちがこわいです。|Saya takut jalanan gelap.
@@ -1269,12 +1283,12 @@
 [["たいてい","","biasanya / kebanyakan"]]|たいていうちで食べます。|たいていうちでたべます。|Biasanya saya makan di rumah.
 [["それに","","dan juga"]]|やすいし、それにべんりです。|やすいし、それにべんりです。|Murah dan juga praktis.
 [["それで","","dan, lalu"]]|あめでした。それで、タクシーにのりました。|あめでした。それで、タクシーにのりました。|Hujan. Karena itu saya naik taksi.
-[["［ちょっと］おねがいがあるんですが","","Minta sesuatu[sebentar]"]]|ちょっとおねがいがあるんですが、いいですか？|ちょっとおねがいがあるんですが、いいですか？|Saya ingin minta bantuan, boleh?
+[["おねがい","お願い","Permintaan; permohonan"]]|ちょっとおねがいがあるんですが、いいですか？|ちょっとおねがいがあるんですが、いいですか？|Saya ingin minta bantuan, boleh?
 [["ひにち","","tanggal"]]|ひにちをきめましょう。|ひにちをきめましょう。|Mari tentukan tanggalnya.
 [["たいいくかん","","gedung olahraga"]]|たいいくかんでうんどうします。|たいいくかんでうんどうします。|Saya berolahraga di gedung olahraga.
 [["さそいます","","mengajak"]]|友達を映画にさそいます。|ともだちをえいがにさそいます。|Saya mengajak teman menonton film.
 [["つきます","","menyala"]]|でんきがつきます。|でんきがつきます。|Lampunya menyala.
-[["つきます［うそを～］","","Berbohong"]]|かれはときどきうそをつきます。|かれはときどきうそをつきます。|Dia terkadang berbohong.
+[["うそをつきます","","Berbohong"]]|かれはときどきうそをつきます。|かれはときどきうそをつきます。|Dia terkadang berbohong.
 [["きえます","","terpadam"]]|あかりがきえます。|あかりがきえます。|Lampunya padam.
 [["こわれます","","rusak"]]|むりにおすとこわれます。|むりにおすとこわれます。|Kalau dipaksa tekan, benda ini rusak.
 [["コップ","","gelas"],["われます","","pecah"]]|コップがおちるとわれます。|コップがおちるとわれます。|Gelas pecah kalau jatuh.
@@ -1287,24 +1301,24 @@
 [["おとします","","menjatuhkan, kehilangan"]]|ときどきかぎをおとします。|ときどきかぎをおとします。|Saya kadang menjatuhkan kunci.
 [["かかります","掛かります","terkunci"]]|じどうでかぎが掛かります。|じどうでかぎがかかります。|Pintu terkunci otomatis.
 [["ふきます","","mengelap"]]|テーブルをふきます。|テーブルをふきます。|Saya mengelap meja.
-[["ふきます［かぜが～］","","[angin] bertiup"]]|つよいかぜがふきます。|つよいかぜがふきます。|Angin kencang bertiup.
+[["ふきます","吹きます","Bertiup"]]|つよいかぜがふきます。|つよいかぜがふきます。|Angin kencang bertiup.
 [["とりかえます","","mengganti"]]|でんちをとりかえます。|でんちをとりかえます。|Saya mengganti baterai.
 [["［お］ちゃわん","","mangkuk"]]|お茶わんをあらいます。|おちゃわんをあらいます。|Saya mencuci mangkuk nasi.
 [["ガラス","","kaca"]]|まどのガラスがわれました。|まどのガラスがわれました。|Kaca jendela pecah.
 [["しょるい","","Dokumen"]]|しょるいをまとめます。|しょるいをまとめます。|Saya merapikan dokumen.
 [["えきいん","","petugas stasiun"]]|えきいんにききました。|えきいんにききました。|Saya bertanya kepada petugas stasiun.
 [["へんじ","","jawaban"]]|すぐにへんじをします。|すぐにへんじをします。|Saya segera membalas.
-[["おさきにどうぞ","","silahkan duluan"]]|おさきにどうぞ、わたしはまちます。|おさきにどうぞ、わたしはまちます。|Silakan duluan, saya akan menunggu.
+[["おさきに","お先に","Lebih dahulu (sopan)"]]|おさきにどうぞ、わたしはまちます。|おさきにどうぞ、わたしはまちます。|Silakan duluan, saya akan menunggu.
 [["いまのでんしゃ","","Kereta tadi"]]|いまの電車にかばんをわすれました。|いまのでんしゃにかばんをわすれました。|Saya meninggalkan tas di kereta tadi.
 [["このくらい","","segini"]]|このくらいでいいですか？|このくらいでいいですか？|Sebanyak ini cukup?
 [["～がわ","","Sebelah~"]]|みぎがわをあるきます。|みぎがわをあるきます。|Saya berjalan di sisi kanan.
 [["～へん","","Sekitar~"]]|このへんにすんでいます。|このへんにすんでいます。|Saya tinggal di sekitar sini.
-[["おぼえていません","","saya tidak ingat"]]|なまえをおぼえていません。|なまえをおぼえていません。|Saya tidak ingat namanya.
+[["おぼえています","覚えています","Masih ingat"]]|なまえをおぼえていません。|なまえをおぼえていません。|Saya tidak ingat namanya.
 [["たしか","","kalau tidak salah"],["あみだな","","rak bagasi"]]|たしかあみだなにおきました。|たしかあみだなにおきました。|Seingat saya, saya menaruhnya di rak bagasi.
 [["［ああ］よかった","","[O]Syukur (dipakai ketikata merasa lega)"]]|ああ、よかった！|ああ、よかった！|Syukurlah!
 [["じしん","","gempa bumi"],["かべ","","dinding"],["たおれます","","jatuh, roboh"]]|じしんでかべがたおれます。|じしんでかべがたおれます。|Dinding runtuh akibat gempa.
 [["はり","","jarum"],["さします","","menunjuk"]]|とけいのはりがさんじをさします。|とけいのはりがさんじをさします。|Jarum jam menunjuk pukul tiga.
-[["［かさを～］さします","","memakai (payung)"]]|あめのひはかさをさします。|あめのひはかさをさします。|Saat hujan saya memakai payung.
+[["かさをさします","傘をさします","Memakai payung"]]|あめのひはかさをさします。|あめのひはかさをさします。|Saat hujan saya memakai payung.
 [["えきまえ","","depan stasiun"]]|えきまえであいましょう。|えきまえであいましょう。|Mari bertemu di depan stasiun.
 [["～のほう","","Sebelah~"]]|きたのほうへ行きます。|きたのほうへいきます。|Saya menuju ke arah utara.
 [["ポスター","","Poster, plakat"],["はります","","menempelkan"]]|ポスターをかべにはります。|ポスターをかべにはります。|Saya menempel poster di dinding.
@@ -1356,7 +1370,7 @@
 [["のこります","","tinggal"]]|ひとりだけのこります。|ひとりだけのこります。|Hanya satu orang yang tinggal.
 [["つきに","","dalam sebulan"]]|つきににかいあいます。|つきににかいあいます。|Kami bertemu dua kali sebulan.
 [["むら","","desa, kampung"]]|このむらはしずかです。|このむらはしずかです。|Desa ini tenang.
-[["そつぎょうします","","lulus, tamat"],["そつぎょうします［だいがくを～］","","Lulus/tamat [dari universitas]"]]|さんがつに大学をそつぎょうします。|さんがつにだいがくをそつぎょうします。|Saya lulus kuliah bulan Maret.
+[["そつぎょうします","","lulus, tamat"],["そつぎょうします","卒業します","Lulus dari sekolah atau perguruan tinggi"]]|さんがつに大学をそつぎょうします。|さんがつにだいがくをそつぎょうします。|Saya lulus kuliah bulan Maret.
 [["えいがかん","","gedung bioskop"]]|映画館がみえます。|えいがかんがみえます。|Bioskop terlihat dari sini.
 [["とじます","","tutup"]]|ほんをとじます。|ほんをとじます。|Saya menutup buku.
 [["とかい","","kota besar"]]|とかいにすみたいです。|とかいにすみたいです。|Saya ingin tinggal di kota besar.
@@ -1368,7 +1382,7 @@
 [["はれます","","cerah"]]|明日は晴れます。|あしたははれます。|Besok cerah.
 [["くもります","","mendung"]]|ごごからくもります。|ごごからくもります。|Mulai siang akan mendung.
 [["つづきます","","berlangsung"]]|あついひがつづきます。|あついひがつづきます。|Hari-hari panas berlanjut.
-[["ひきます［かぜを～］","","masuk angin"]]|かぜをひきます。|かぜをひきます。|Saya terkena flu.
+[["かぜをひきます","風邪をひきます","Terserang flu"]]|風邪をひいたので、今日は休みます。|かぜをひいたので、きょうはやすみます。|Saya akan beristirahat hari ini karena terkena flu.
 [["ひやします","","mendinginkan"]]|みずをひやします。|みずをひやします。|Saya mendinginkan air.
 [["こみます","","Padat,penuh,macet"]]|あさはみちがこみます。|あさはみちがこみます。|Jalanan macet pada pagi hari.
 [["すきます","","sepi"]]|ひるすぎにみせがすきます。|ひるすぎにみせがすきます。|Toko mulai sepi selepas siang.
@@ -1388,7 +1402,7 @@
 [["こんなに","","begini"]]|こんなにやすいんですか？|こんなにやすいんですか？|Semurah ini?
 [["あんなに","","begitu"]]|あんなにとおいとはおもいませんでした。|あんなにとおいとはおもいませんでした。|Saya tidak menyangka sejauh itu.
 [["ストレス","","stress, tegang"],["い","","lambung"]]|ストレスでいがいたいです。|ストレスでいがいたいです。|Lambung saya sakit karena stres.
-[["それはいけませんね","","kurang bagus"]]|ねつですか。それはいけませんね。|ねつですか。それはいけませんね。|Demam? Wah, gawat.
+[["いけない","","Tidak baik; tidak semestinya"]]|ねつですか。それはいけませんね。|ねつですか。それはいけませんね。|Demam? Wah, gawat.
 [["ほしうらない","","Horoskop"]]|ほしうらないを読みます。|ほしうらないをよみます。|Saya membaca ramalan bintang.
 [["おうしざ","","Taurus"]]|わたしはおうしざです。|わたしはおうしざです。|Zodiak saya Taurus.
 [["はたらきすぎ","","terlalu banyak pekerjaan"]]|はたらきすぎにちゅういしましょう。|はたらきすぎにちゅういしましょう。|Jangan bekerja berlebihan.
@@ -1426,11 +1440,11 @@
 [["もっと","","lebih"]]|もっと勉強したいです。|もっとべんきょうしたいです。|Saya ingin belajar lebih banyak.
 [["あいさつ","","Salam"]]|あさのあいさつをします。|あさのあいさつをします。|Saya mengucapkan salam pagi.
 [["いない","","dalam jangka waktu"]]|みっかいないにかえします。|みっかいないにかえします。|Saya mengembalikannya dalam tiga hari.
-[["［はを］みがきます","","Menggosok (gigi)"]]|歯を磨きます。|はをみがきます。|Saya menyikat gigi.
+[["みがきます","磨きます","Menggosok; menyikat"]]|歯を磨きます。|はをみがきます。|Saya menyikat gigi.
 [["くみたてます","","memasang"]]|いすをくみたてます。|いすをくみたてます。|Saya merakit kursi.
 [["おります","","melipat"]]|かみをおります。|かみをおります。|Saya melipat kertas.
-[["［わすれものに～］きがつきます","","Teringat, menyadari(barang tertinggal)"]]|わすれものにきがつきます。|わすれものにきがつきます。|Saya menyadari ada barang tertinggal.
-[["［かぎが～］みつかります","","(Kunci) ditemukan"]]|かぎがみつかります。|かぎがみつかります。|Kuncinya ditemukan.
+[["きがつきます","気がつきます","Menyadari; memperhatikan"]]|駅で財布を忘れたことに気がつきました。|えきでさいふをわすれたことにきがつきました。|Di stasiun saya baru sadar dompet saya tertinggal.
+[["みつかります","見つかります","Ditemukan"]]|机の下で鍵が見つかりました。|つくえのしたでかぎがみつかりました。|Kuncinya ditemukan di bawah meja.
 [["しつもんします","","bertanya"]]|先生にしつもんします。|せんせいにしつもんします。|Saya bertanya kepada guru.
 [["スポーツクラブ","","klub olahraga"]]|スポーツクラブにかよいます。|スポーツクラブにかよいます。|Saya rutin pergi ke klub olahraga.
 [["［お］しろ","","istana"]]|おしろをけんがくします。|おしろをけんがくします。|Saya mengunjungi kastel.
@@ -1447,7 +1461,7 @@
 [["おちゃをたてます","","Membuat teh pada upacara teh"]]|おきゃくさんにお茶をたてます。|おきゃくさんにおちゃをたてます。|Saya menyiapkan teh untuk tamu.
 [["さきに","","duluan"]]|さきにたべてください。|さきにたべてください。|Silakan makan dulu.
 [["のせます","","memuatkan"]]|ごはんのうえにのせます。|ごはんのうえにのせます。|Saya meletakkannya di atas nasi.
-[["これでいいですか","","boleh begini?"]]|先生、これでいいですか？|せんせい、これでいいですか？|Bu Guru, apakah begini sudah benar?
+[["これで","","Dengan cara ini; seperti ini"]]|先生、これでいいですか？|せんせい、これでいいですか？|Bu Guru, apakah begini sudah benar?
 [["にがい","","pahit"]]|このお茶はにがいです。|このおちゃはにがいです。|Teh ini pahit.
 [["おやこどんぶり","","Nasi dengan ayam dan telur (oyakodon)"]]|おやこどんぶりをつくります。|おやこどんぶりをつくります。|Saya membuat nasi ayam dan telur.
 [["～ぶん","","Untuk-(menyatakan jumlah) porsi"]]|ふたりぶんのざいりょうです。|ふたりぶんのざいりょうです。|Ini bahan untuk dua orang.
@@ -1456,14 +1470,14 @@
 [["たまねぎ","","bawang bombai"]]|たまねぎを四分の一つかいます。|たまねぎをよんぶんのいちつかいます。|Saya menggunakan seperempat bawang bombai.
 [["よんぶんのいち","４分の１","Seperempat(1/4)"]]|りんごの四分の一です。|りんごのよんぶんのいちです。|Ini seperempat apel.
 [["ちょうみりょう","","bumbu"]]|ちょうみりょうをくわえます。|ちょうみりょうをくわえます。|Saya menambahkan bumbu.
-[["てきとうなおおきさに","","ukuran sedang"]]|てきとうなおおきさにきります。|てきとうなおおきさにきります。|Saya memotongnya seukuran yang sesuai.
+[["てきとうな","適当な","Yang sesuai; yang pas"]]|てきとうなおおきさにきります。|てきとうなおおきさにきります。|Saya memotongnya seukuran yang sesuai.
 [["なべ","","panci"],["ひにかけます","","Memasak, memanaskan, menaruh diatas api"]]|なべをひにかけます。|なべをひにかけます。|Saya memanaskan panci di atas api.
 [["ひ","","Api"]]|ひをとめます。|ひをとめます。|Saya mematikan api.
 [["にます","","merebus"]]|やさいをにます。|やさいをにます。|Saya merebus sayuran.
 [["にえます","","telah matang"]]|いもがにえます。|いもがにえます。|Kentangnya matang.
 [["どんぶり","","mangkuk"]]|どんぶりにごはんをいれます。|どんぶりにごはんをいれます。|Saya mengisi mangkuk besar dengan nasi.
-[["さきます［はなが～］","","Mekar (bunga)"]]|はるにはながさきます。|はるにはながさきます。|Bunga mekar pada musim semi.
-[["かわります［いろが～］","","Berubah(warna)"]]|いろがかわります。|いろがかわります。|Warnanya berubah.
+[["さきます","咲きます","Mekar"]]|はるにはながさきます。|はるにはながさきます。|Bunga mekar pada musim semi.
+[["かわります","変わります","Berubah"]]|秋になると、葉の色が変わります。|あきになると、はのいろがかわります。|Saat musim gugur tiba, warna daun berubah.
 [["なおります","","Sembuh, membaik"]]|かぜがなおります。|かぜがなおります。|Flu saya sembuh.
 [["クリックします","","Klik"]]|ここをクリックします。|ここをクリックします。|Saya mengeklik di sini.
 [["にゅうりょくします","","mengisi"]]|なまえをにゅうりょくします。|なまえをにゅうりょくします。|Saya memasukkan nama.
@@ -1481,7 +1495,7 @@
 [["ひも","","Tali"]]|ひもをむすびます。|ひもをむすびます。|Saya mengikat tali.
 [["すいはんき","","mesin penanak nasi"]]|すいはんきでごはんをたきます。|すいはんきでごはんをたきます。|Saya menanak nasi dengan penanak nasi.
 [["は","","Daun"]]|木から葉が落ちます。|きからはがおちます。|Daun berguguran dari pohon.
-[["これでおわりましょう","","Mari kita selesai sampai disini"]]|今日はこれでおわりましょう。|きょうはこれでおわりましょう。|Hari ini mari kita akhiri sampai di sini.
+[["おわります","終わります","Selesai; berakhir"]]|今日はこれでおわりましょう。|きょうはこれでおわりましょう。|Hari ini mari kita akhiri sampai di sini.
 [["それなら","","kalau begitu"],["やこうバス","","bus malam"]]|それなら、やこうバスがべんりです。|それなら、やこうバスがべんりです。|Kalau begitu, bus malam praktis.
 [["りょこうしゃ","","agen perjalanan"]]|旅行しゃにききます。|りょこうしゃにききます。|Saya bertanya ke agen perjalanan.
 [["くわしい","","Rinci, detail, teliti"]]|かれはちずにくわしいです。|かれはちずにくわしいです。|Dia paham betul tentang peta.
@@ -1490,11 +1504,11 @@
 [["ことわざ","","Peribahasa, pepatah"]]|日本のことわざです。|にほんのことわざです。|Ini peribahasa Jepang.
 [["かんけい","","hubungan"]]|ふたりはどんなかんけいですか？|ふたりはどんなかんけいですか？|Apa hubungan mereka berdua?
 [["なかよくします","","bergaul dengan akrab"]]|となりのひととなかよくします。|となりのひととなかよくします。|Saya bergaul akrab dengan tetangga.
-[["あいます［じこに～］","","Tertimpa (kecelakaan)"]]|じこにあいます。|じこにあいます。|Saya mengalami kecelakaan.
-[["あいます","","cocok"],["あいます［サイズが～］","","Cocok [ukurannya]"]]|このサイズがあいます。|このサイズがあいます。|Ukuran ini cocok.
+[["じこにあいます","事故に遭います","Mengalami kecelakaan"]]|兄は通勤中に事故に遭いました。|あにはつうきんちゅうにじこにあいました。|Kakak laki-laki saya mengalami kecelakaan dalam perjalanan ke tempat kerja.
+[["あいます","","cocok"],["あいます","合います","Pas; cocok ukurannya"]]|このサイズがあいます。|このサイズがあいます。|Ukuran ini cocok.
 [["まいつき","","setiap bulan"],["ちょきんします","","menabung"]]|まいつきちょきんします。|まいつきちょきんします。|Saya menabung setiap bulan.
 [["すぎます","","Lewat,terlalu/melampaui"]]|時間がすぐすぎます。|じかんがすぐすぎます。|Waktu cepat berlalu.
-[["くさります［たべものが～］","","Busuk (makanan)"]]|たべものがくさります。|たべものがくさります。|Makanan membusuk.
+[["くさります","腐ります","Membusuk"]]|暑い日は食べ物がすぐ腐ります。|あついひはたべものがすぐくさります。|Saat cuaca panas, makanan cepat basi.
 [["けんどう","","kendo (anggar gaya jepang)"],["じゅうどう","","Judo"]]|けんどうとじゅうどうをならいます。|けんどうとじゅうどうをならいます。|Saya belajar kendo dan judo.
 [["きょく","","Lagu, musik"]]|このきょくがすきです。|このきょくがすきです。|Saya suka lagu ini.
 [["まいしゅう","","setiap minggu"]]|まいしゅうおよぎます。|まいしゅうおよぎます。|Saya berenang setiap minggu.
@@ -1507,7 +1521,7 @@
 [["できるだけ","","sedapat mungkin, sebisanya"]]|できるだけあるきます。|できるだけあるきます。|Sebisa mungkin saya berjalan kaki.
 [["ほとんど","","sebagian besar"]]|ほとんどたべません。|ほとんどたべません。|Saya hampir tidak pernah memakannya.
 [["すいえい","","renang"],["していらっしゃいます","","Melakukan (Kata Hormat dari しています)"]]|先生はすいえいをしていらっしゃいます。|せんせいはすいえいをしていらっしゃいます。|Guru rutin berenang.
-[["つかっていらっしゃるんですね","","Menggunakan~, ya./Memakai~, ya. (Kata hormat dari つかっているんですね)"]]|このペンをつかっていらっしゃるんですね。|このペンをつかっていらっしゃるんですね。|Anda memakai pena ini, ya.
+[["つかっていらっしゃいます","使っていらっしゃいます","Sedang menggunakan (bentuk hormat dari 使っています)"]]|先生は授業でどんな本を使っていらっしゃいますか？|せんせいはじゅぎょうでどんなほんをつかっていらっしゃいますか？|Buku seperti apa yang Bapak atau Ibu Guru gunakan di kelas?
 [["チャレンジします","","menantang"]]|マラソンにチャレンジします。|マラソンにチャレンジします。|Saya mencoba tantangan maraton.
 [["のりもの","","kendaraan"]]|どんなのりものがすきですか？|どんなのりものがすきですか？|Kendaraan apa yang kamu sukai?
 [["とおく","","jauh"]]|とおくにやまがみえます。|とおくにやまがみえます。|Gunung terlihat di kejauhan.
@@ -1536,10 +1550,10 @@
 [["～じゅう","","Seluruh"]]|いちにちじゅうあめでした。|いちにちじゅうあめでした。|Hujan turun sepanjang hari.
 [["なにご","","bahasa apa"]]|これはなにごですか？|これはなにごですか？|Ini bahasa apa?
 [["だれか","","siapa"]]|だれかいますか？|だれかいますか？|Ada orang?
-[["よかったですね","","bagus ya"]]|ごうかくできてよかったですね。|ごうかくできてよかったですね。|Syukurlah kamu lulus.
+[["よかった","","Syukurlah (ungkapan lega)"]]|ごうかくできてよかったですね。|ごうかくできてよかったですね。|Syukurlah kamu lulus.
 [["みなさま","","Semuamya (K. hormat dari みなさん)"]]|みなさま、おはようございます。|みなさま、おはようございます。|Selamat pagi semuanya.
-[["やけます［うちが～］","","[rumah] terbakar"]]|かじでうちがやけます。|かじでうちがやけます。|Rumah terbakar dalam kebakaran.
-[["やけます［パンが～］","","[Roti] dibakar"]]|もうすぐパンがやけます。|もうすぐパンがやけます。|Rotinya sebentar lagi matang.
+[["やけます","焼けます","Terbakar (bangunan)"]]|かじでうちがやけます。|かじでうちがやけます。|Rumah terbakar dalam kebakaran.
+[["やけます","焼けます","Matang dipanggang"]]|もうすぐパンがやけます。|もうすぐパンがやけます。|Rotinya sebentar lagi matang.
 [["そのご","","setelah, sesudah"]]|そのごどうなりましたか？|そのごどうなりましたか？|Apa yang terjadi setelah itu?
 [["せかいいさん","","Situs warisan dunia UNESCO"],["～のひとつ","","Salah satu~"]]|ここはせかいいさんのひとつです。|ここはせかいいさんのひとつです。|Ini salah satu situs warisan dunia.
 [["きんいろ","","warna emas"]]|きんいろのゆびわです。|きんいろのゆびわです。|Ini cincin berwarna emas.
@@ -1552,9 +1566,10 @@
 [["ねむります","","tidur"]]|よるはぐっすりねむります。|よるはぐっすりねむります。|Saya tidur nyenyak pada malam hari.
 [["なかま","","teman"],["いっしょうけんめい","","sungguh-sungguh"]]|なかまといっしょうけんめいはたらきます。|なかまといっしょうけんめいはたらきます。|Saya bekerja keras bersama rekan.
 [["そのあと","","setelah itu, sesudah itu"]]|そのあと、うちにかえりました。|そのあと、うちにかえりました。|Setelah itu saya pulang.
-[["ねずみ","","tikus"],["いっぴきもいません","","Tidak ada seekor pun"]]|ねずみはいっぴきもいません。|ねずみはいっぴきもいません。|Tidak ada seekor tikus pun.
+[["ねずみ","","tikus"],["いっぴき","一匹","Seekor (hewan kecil)"]]|ねずみはいっぴきもいません。|ねずみはいっぴきもいません。|Tidak ada seekor tikus pun.
 [["そだてます","","memelihara"]]|やさいをそだてます。|やさいをそだてます。|Saya menanam sayur.
-[["でんげん","","Power suply, aliran listrik"],["きります［でんげんを～］","","Mematikan [power suply]"]]|でんげんをきります。|でんげんをきります。|Saya mematikan daya.
+[["でんげん","","Power suply, aliran listrik"]]|でんげんをきります。|でんげんをきります。|Saya mematikan daya.
+[["でんげんをきります","電源を切ります","Mematikan perangkat"]]|映画が始まる前に、携帯の電源を切ってください。|えいががはじまるまえに、けいたいのでんげんをきってください。|Tolong matikan ponsel sebelum film dimulai.
 [["きもちがいい","","Rasa enak"]]|うみかぜがきもちがいいです。|うみかぜがきもちがいいです。|Angin laut terasa nyaman.
 [["きもちがわるい","","Rasa tidak enak, jijik"]]|すこしきもちがわるいです。|すこしきもちがわるいです。|Saya agak mual.
 [["おおきな～","","Besar~"]]|おおきないえにすんでいます。|おおきないえにすんでいます。|Saya tinggal di rumah besar.
@@ -1566,13 +1581,14 @@
 [["～せい","","Buatan~"]]|日本製のカメラです。|にほんせいのカメラです。|Ini kamera buatan Jepang.
 [["おととし","","2 tahun lalu"]]|おととし日本にきました。|おととしにほんにきました。|Saya datang ke Jepang dua tahun lalu.
 [["［あ］いけない","","[Ah] Salah! (ketika bersalah atau gagal)"]]|あ、いけない！わすれた。|あ、いけない！わすれた。|Aduh, gawat! Saya lupa.
-[["おさきに［しつれいします］","","[Permisi] duluan"]]|おさきにしつれいします。|おさきにしつれいします。|Permisi, saya pulang dulu.
+[["しつれいします","失礼します","Permisi (saat pamit)"]]|おさきにしつれいします。|おさきにしつれいします。|Permisi, saya pulang dulu.
 [["かいらん","","edaran"]]|かいらんをよみました。|かいらんをよみました。|Saya membaca edaran.
 [["けんきゅうしつ","","Laboratorium/ruang penelitian"]]|けんきゅうしつでじっけんします。|けんきゅうしつでじっけんします。|Saya bereksperimen di laboratorium.
 [["きちんと","","dengan rapi"],["せいりします","","mengatur"]]|しょるいをきちんとせいりします。|しょるいをきちんとせいりします。|Saya menata dokumen dengan rapi.
 [["～という","","Dengan judul~"]]|さくらというみせです。|さくらというみせです。|Ini toko bernama Sakura.
 [["～さつ","","ーBuah (kata bantu bilangan untuk menghitung buku, dll.)"]]|ほんをにさつかいました。|ほんをにさつかいました。|Saya membeli dua buku.
-[["はんこ","","Cap"],["おします［はんこを～］","","Mengecap, menstempel"]]|はんこをおします。|はんこをおします。|Saya membubuhkan stempel.
+[["はんこ","","Cap"]]|はんこをおします。|はんこをおします。|Saya membubuhkan stempel.
+[["はんこをおします","はんこを押します","Membubuhkan stempel"]]|ここに名前を書いて、はんこを押してください。|ここになまえをかいて、はんこをおしてください。|Tolong tulis nama di sini dan bubuhkan stempel.
 [["ふたご","","anak kembar"],["しまい","","saudara perempuan"],["にています","","Mirip"]]|ふたごのしまいはよくにています。|ふたごのしまいはよくにています。|Kakak beradik kembar itu sangat mirip.
 [["ごねんせい","５年生","Kelas 5"]]|むすこは五年生です。|むすこはごねんせいです。|Anak laki-laki saya kelas lima.
 [["おとなしい","","pendiam"],["せいかく","","Sifat"]]|おとなしいせいかくです。|おとなしいせいかくです。|Sifatnya pendiam.
@@ -1607,7 +1623,8 @@
 [["～ごうしつ","","Kamar nomor-"]]|にひゃくいちごうしつです。|にひゃくいちごうしつです。|Kamar nomor 201.
 [["タオル","","handuk"],["せっけん","","sabun mandi"]]|タオルとせっけんをください。|タオルとせっけんをください。|Tolong beri saya handuk dan sabun.
 [["おおぜい","","banyak"]]|ひとがおおぜいいます。|ひとがおおぜいいます。|Ada banyak orang.
-[["おつかれさまでした","","Terimakasih atas kerja samanya. (untuk rekan atau bawahan untuk menghargai tenaga kerja mereka)"],["［どうも］おつかれさまでした。","","Sudah selesai. (diucapkan kepada tamu)"]]|きょうもおつかれさまでした。|きょうもおつかれさまでした。|Terima kasih atas kerja keras hari ini.
+[["おつかれさま","お疲れさま","Terima kasih atas kerja kerasnya"]]|きょうもおつかれさまでした。|きょうもおつかれさまでした。|Terima kasih atas kerja keras hari ini.
+[["おつかれさま","お疲れさま","Terima kasih atas waktu dan usaha Anda (setelah layanan selesai)"]]|検査はこれで終わりです。お疲れさまでした。|けんさはこれでおわりです。おつかれさまでした。|Pemeriksaannya sudah selesai. Terima kasih atas waktu Anda.
 [["うかがいます","","Pergi (Merendahkan diri daari いきます)"]]|あしたおたくにうかがいます。|あしたおたくにうかがいます。|Besok saya akan berkunjung ke rumah Anda.
 [["とちゅうで","","Ditengah"]]|とちゅうであめがふりました。|とちゅうであめがふりました。|Hujan turun di tengah perjalanan.
 [["トラック","","truk"],["ぶつかります","","menabrak"]]|トラックがかべにぶつかります。|トラックがかべにぶつかります。|Truk menabrak dinding.
@@ -1640,7 +1657,7 @@
 [["～はい（ぱい、ばい）","","ーCangkir, -gelas (Untuk menghitung cangkir atau gelas, dll)"]]|みずをにはい飲みます。|みずをにはいのみます。|Saya minum dua gelas air.
 [["～センチ","","ーSenti"]]|ながさはごセンチです。|ながさはごセンチです。|Panjangnya lima sentimeter.
 [["～ミリ","","ーMili"]]|あつさはにミリです。|あつさはにミリです。|Tebalnya dua milimeter.
-[["どうでしょうか","","Bagaimana? (sopan dari どうですか)"]]|明日はどうでしょうか？|あしたはどうでしょうか？|Bagaimana kalau besok?
+[["どう","","Bagaimana (saat meminta pendapat)"]]|明日はどうでしょうか？|あしたはどうでしょうか？|Bagaimana kalau besok?
 [["テスト","","tes/ujian"],["せいせき","","nilai"]]|テストのせいせきがあがりました。|テストのせいせきがあがりました。|Nilai ujian saya naik.
 [["ところで","","ngomong-ngomong"]]|ところで、げんきですか？|ところで、げんきですか？|Omong-omong, apa kabar?
 [["ようす","","kondisi, suasana"]]|こどものようすを見ます。|こどものようすをみます。|Saya melihat keadaan anak.
@@ -1683,7 +1700,7 @@
 [["ひとこと","","sepatah kata"]]|ひとことおねがいします。|ひとことおねがいします。|Mohon sepatah kata.
 [["～ずつ","","Setiap~(ex: setiap sepatah kata, setiap 2 orang, setiap 3 lembar)"]]|ひとりひとつずつどうぞ。|ひとりひとつずつどうぞ。|Silakan ambil satu per orang.
 [["おたく","","Rumah (Kata hormat dari うち atau いえ)"]]|おたくにうかがいます。|おたくにうかがいます。|Saya akan mengunjungi rumah Anda.
-[["どうぞおしあわせに","","Selamat berbahagia!"]]|おふたりとも、どうぞおしあわせに。|おふたりとも、どうぞおしあわせに。|Semoga kalian berdua bahagia.
+[["おしあわせに","お幸せに","Semoga berbahagia (untuk pasangan pengantin)"]]|おふたりとも、どうぞおしあわせに。|おふたりとも、どうぞおしあわせに。|Semoga kalian berdua bahagia.
 [["むかしばなし","","Cerita dongeng"]]|むかしばなしをききます。|むかしばなしをききます。|Saya mendengarkan dongeng.
 [["いじめます","","menyakiti, menyiksa"]]|ねこがかめをいじめます。|ねこがかめをいじめます。|Kucing mengganggu kura-kura.
 [["かめ","","kura-kura"]]|かめをたすけました。|かめをたすけました。|Saya menolong kura-kura.
@@ -1721,14 +1738,14 @@
 [["しじょうちょうさ","","riset pemasaran"]]|しじょうちょうさをします。|しじょうちょうさをします。|Saya melakukan riset pasar.
 [["わります","","Membagi"]]|たまごをわります。|たまごをわります。|Saya memecahkan telur.
 [["そそぎます","","menyiram"]]|カップにお茶をそそぎます。|カップにおちゃをそそぎます。|Saya menuang teh ke cangkir.
-[["ふえます［ゆしゅつが～］","","[Ekspor] Bertambah"]]|ゆしゅつがふえます。|ゆしゅつがふえます。|Ekspor meningkat.
-[["へります［ゆしゅつが～］","","[Ekspor] Berkurang"]]|ゆにゅうがへります。|ゆにゅうがへります。|Impor menurun.
-[["あがります［ねだんが～］","","[Harga] Meningkat"]]|ねだんがあがります。|ねだんがあがります。|Harga naik.
-[["さがります［ねだんが～］","","[Harga] Menurun"]]|きおんがさがります。|きおんがさがります。|Suhu udara turun.
-[["きれます［ひもが～］","","[Tali] Terputus"]]|ひもがきれます。|ひもがきれます。|Talinya putus.
-[["とれます［ボタンが～］","","[Kancing] Terlepas"]]|ボタンがとれます。|ボタンがとれます。|Kancingnya copot.
-[["おちます［にもつが～］","","[Barang] terjatuh"]]|葉が落ちます。|はがおちます。|Daun jatuh.
-[["ガソリン","","Bensin"],["なくなります［ガソリンが～］","","[Bensin] Habis"]]|ガソリンがなくなります。|ガソリンがなくなります。|Bensinnya habis.
+[["ふえます","増えます","Bertambah"]]|ゆしゅつがふえます。|ゆしゅつがふえます。|Ekspor meningkat.
+[["へります","減ります","Berkurang"]]|去年は車の輸出が減りました。|きょねんはくるまのゆしゅつがへりました。|Tahun lalu ekspor mobil berkurang.
+[["あがります","上がります","Naik; meningkat"]]|ねだんがあがります。|ねだんがあがります。|Harga naik.
+[["さがります","下がります","Turun; menurun"]]|夕方になると、野菜の値段が下がります。|ゆうがたになると、やさいのねだんがさがります。|Menjelang sore, harga sayuran turun.
+[["きれます","切れます","Putus (tali dan sejenisnya)"]]|靴のひもが切れました。|くつのひもがきれました。|Tali sepatu saya putus.
+[["とれます","取れます","Terlepas"]]|シャツのボタンが一つ取れました。|シャツのボタンがひとつとれました。|Satu kancing kemeja saya terlepas.
+[["おちます","落ちます","Jatuh"]]|棚から荷物が落ちました。|たなからにもつがおちました。|Barang jatuh dari rak.
+[["ガソリン","","Bensin"],["なくなります","","Habis (persediaan)"]]|ガソリンがなくなります。|ガソリンがなくなります。|Bensinnya habis.
 [["なくなります","","Meninggal dunia (kata tidak langsung untuk しにます)"]]|ものがたりのさいごにおうさまがなくなります。|ものがたりのさいごにおうさまがなくなります。|Sang raja wafat pada akhir cerita.
 [["へん［な］","","Aneh"]]|へんなおとがします。|へんなおとがします。|Terdengar suara aneh.
 [["らく［な］","","Ringan"]]|このいすはらくです。|このいすはらくです。|Kursi ini nyaman.
@@ -1740,8 +1757,9 @@
 [["わあ","","Wah!"],["ばら","","bunga mawar"]]|わあ、きれいなばらですね。|わあ、きれいなばらですね。|Wah, indah sekali mawarnya.
 [["ドライブ","","berjalan - jalan dengan mobil"]]|ドライブにいきましょう。|ドライブにいきましょう。|Mari berkendara untuk bersenang-senang.
 [["あやまります","","memohon maaf"]]|友達にあやまります。|ともだちにあやまります。|Saya meminta maaf kepada teman.
-[["せんたくもの","","cucian"],["かわきます［シャツが～］","","[kemeja] Mengering"]]|せんたくものがすぐかわきます。|せんたくものがすぐかわきます。|Cucian cepat kering.
-[["ぬれます［シャツが～］","","[kemeja] Basah"]]|あめでくつがぬれます。|あめでくつがぬれます。|Sepatu basah karena hujan.
+[["せんたくもの","","cucian"]]|せんたくものがすぐかわきます。|せんたくものがすぐかわきます。|Cucian cepat kering.
+[["かわきます","乾きます","Menjadi kering"]]|このシャツはすぐ乾きます。|このシャツはすぐかわきます。|Kemeja ini cepat kering.
+[["ぬれます","","Menjadi basah"]]|雨でシャツがぬれました。|あめでシャツがぬれました。|Kemeja saya basah terkena hujan.
 [["すべります","","Licin, terpeleset"]]|ぬれたゆかはすべります。|ぬれたゆかはすべります。|Lantai basah licin.
 [["ちょうせつします","","mengontrol"]]|おんどをちょうせつします。|おんどをちょうせつします。|Saya mengatur suhu.
 [["こい","","Kental (rasa makanan atau minuman), Tua(warna)"]]|こいお茶がすきです。|こいおちゃがすきです。|Saya suka teh pekat.
@@ -1755,17 +1773,17 @@
 [["シングル","","Single"]]|シングルをよやくします。|シングルをよやくします。|Saya memesan kamar untuk satu orang.
 [["ツイン","","Twin"]]|ツインのへやです。|ツインのへやです。|Ini kamar dengan dua ranjang terpisah.
 [["ディーブイディー","DVD","DVD"]]|DVDを見ます。|ディーブイディーをみます。|Saya menonton DVD.
-[["どうなさいますか","","Modelnya bagaimana? (hormat)"]]|おのみものはどうなさいますか？|おのみものはどうなさいますか？|Anda ingin minum apa?
+[["なさいます","","Melakukan (bentuk hormat dari します)"]]|おのみものはどうなさいますか？|おのみものはどうなさいますか？|Anda ingin minum apa?
 [["カット","","potong rambut"],["シャンプー","","Sampo, keramas"]]|カットとシャンプーをおねがいします。|カットとシャンプーをおねがいします。|Saya ingin potong rambut dan keramas.
-[["どういうふうになさいますか","","Ingin model seperti apa? (sopan)"]]|かみはどういうふうになさいますか？|かみはどういうふうになさいますか？|Rambutnya ingin ditata bagaimana?
+[["どういうふうに","どういう風に","Dengan cara seperti apa"]]|かみはどういうふうになさいますか？|かみはどういうふうになさいますか？|Rambutnya ingin ditata bagaimana?
 [["ショート","","Pendek, potong pendek"]]|ショートにしてください。|ショートにしてください。|Tolong potong pendek.
-[["～みたいにしてください","","Tolong buat seperti~"]]|この写真みたいにしてください。|このしゃしんみたいにしてください。|Tolong buat seperti foto ini.
-[["これでよろしいでしょうか","","Bagaimana kalau begini? / begini cocok? (sopan)"]]|おきゃくさま、これでよろしいでしょうか？|おきゃくさま、これでよろしいでしょうか？|Apakah sudah sesuai, Pak?
+[["～みたいに","","Seperti … (menunjukkan cara)"]]|この写真みたいにしてください。|このしゃしんみたいにしてください。|Tolong buat seperti foto ini.
+[["よろしい","","Baik; sesuai (bentuk sopan dari いい)"]]|おきゃくさま、これでよろしいでしょうか？|おきゃくさま、これでよろしいでしょうか？|Apakah sudah sesuai, Pak?
 [["いやがります","","Tidak mau"]]|こどもがくすりをいやがります。|こどもがくすりをいやがります。|Anak enggan minum obat.
 [["うまく","","pandai, pintar"]]|うまくできました。|うまくできました。|Saya berhasil melakukannya dengan baik.
 [["じゅんじょ","","urutan"]]|じゅんじょをまもります。|じゅんじょをまもります。|Saya mengikuti urutan.
 [["あんしん［な］","","Kelegaan"]]|これであんしんです。|これであんしんです。|Sekarang saya tenang.
-[["わかれます","","berpisah"],["わかれます［ひとが～］","","[Orang] berpisah"]]|えきで友達とわかれます。|えきでともだちとわかれます。|Saya berpisah dengan teman di stasiun.
+[["わかれます","","berpisah"],["わかれます","別れます","Berpisah"]]|えきで友達とわかれます。|えきでともだちとわかれます。|Saya berpisah dengan teman di stasiun.
 [["これら","","itu"]]|これらはわたしのほんです。|これらはわたしのほんです。|Ini semua buku saya.
 [["しんじます","","percaya"]]|あなたをしんじます。|あなたをしんじます。|Saya percaya kepadamu.
 [["キャンセルします","","membatalkan"]]|よやくをキャンセルします。|よやくをキャンセルします。|Saya membatalkan reservasi.
@@ -1777,8 +1795,8 @@
 [["ひゃくとおばん","１１０番","Nomor telepon polisi saat darurat"]]|１１０番に電話します。|ひゃくとおばんにでんわします。|Saya menelepon polisi di nomor 110.
 [["ひゃくじゅうきゅうばん","１１９番","Nomor telepon pemadam kebakaran dan penanggulangan bencana saat darurat"]]|１１９番に電話します。|ひゃくじゅうきゅうばんにでんわします。|Saya menelepon layanan darurat di nomor 119.
 [["むりに","","Dengan paksa"]]|むりにたべなくてもいいです。|むりにたべなくてもいいです。|Tidak perlu memaksakan diri untuk makan.
-[["たのしみにしています","","menanti dengan senang hati"]]|あえるのをたのしみにしています。|あえるのをたのしみにしています。|Saya menantikan pertemuan kita.
-[["いじょうです","","sekian"]]|はっぴょうはいじょうです。|はっぴょうはいじょうです。|Sekian presentasi saya.
+[["たのしみにする","楽しみにする","Menanti dengan antusias"]]|あえるのをたのしみにしています。|あえるのをたのしみにしています。|Saya menantikan pertemuan kita.
+[["いじょう","以上","Sekian (penutup penjelasan)"]]|はっぴょうはいじょうです。|はっぴょうはいじょうです。|Sekian presentasi saya.
 [["かかりいん","","Staf, petugas"]]|かかりいんにきいてください。|かかりいんにきいてください。|Tanyakan kepada petugas.
 [["コース","","jalur, jalan, rute"]]|このコースをえらびます。|このコースをえらびます。|Saya memilih jalur ini.
 [["スタート","","mulai"]]|くじにスタートします。|くじにスタートします。|Kami mulai pukul sembilan.
@@ -1791,20 +1809,20 @@
 [["かいとう","","Jawaban (~します: menjawab)"]]|かいとうを書きます。|かいとうをかきます。|Saya menulis jawaban.
 [["わたします","","menyerahkan"]]|先生にしょるいをわたします。|せんせいにしょるいをわたします。|Saya menyerahkan dokumen kepada guru.
 [["かえってきます","","Pulang, datang kembali"]]|ちちがかえってきます。|ちちがかえってきます。|Ayah pulang.
-[["たくはいびん","","Titipan kilat"],["とどきます［にもつが～］","","[barang] Sampai"]]|たくはいびんでにもつがとどきます。|たくはいびんでにもつがとどきます。|Paket tiba lewat jasa kurir.
-[["にゅうがくします［だいがくに～］","","Masuk [universitas]"]]|はるに大学ににゅうがくします。|はるにだいがくににゅうがくします。|Saya masuk universitas musim semi ini.
+[["たくはいびん","","Titipan kilat"],["とどきます","届きます","Sampai; terkirim"]]|たくはいびんでにもつがとどきます。|たくはいびんでにもつがとどきます。|Paket tiba lewat jasa kurir.
+[["にゅうがくします","入学します","Masuk sekolah atau perguruan tinggi"]]|はるに大学ににゅうがくします。|はるにだいがくににゅうがくします。|Saya masuk universitas musim semi ini.
 [["やきます","","membakar"]]|パンをやきます。|パンをやきます。|Saya memanggang roti.
 [["るす","","Ketidak adaan, tidak ada di rumah"]]|いま、母は留守です。|いま、はははるすです。|Ibu sedang tidak di rumah.
 [["げんいん","","sebab"]]|じこのげんいんをしらべます。|じこのげんいんをしらべます。|Saya menyelidiki penyebab kecelakaan.
 [["～のところ","","Tempat~"]]|友達のところへ行きます。|ともだちのところへいきます。|Saya pergi ke tempat teman.
 [["ちょうど","","Pas, tepat"],["はんとし","","setengah tahun"]]|ちょうどはんとしたちました。|ちょうどはんとしたちました。|Tepat setengah tahun telah berlalu.
 [["たったいま","","Baru saja (bentuk lampau, hal yang sudah selesai dilakukan)"]]|たったいまつきました。|たったいまつきました。|Saya baru saja tiba.
-[["いまいいですか","","Sekarang boleh mengganggu?/sekarang boleh? tidak terganggu?"]]|すみません、いまいいですか？|すみません、いまいいですか？|Permisi, ada waktu sekarang?
+[["いま","今","Sekarang; saat ini"]]|すみません、いまいいですか？|すみません、いまいいですか？|Permisi, ada waktu sekarang?
 [["ガスサービスセンター","","pusat pelayanan gas"]]|ガスサービスセンターに電話します。|ガスサービスセンターにでんわします。|Saya menelepon pusat layanan gas.
 [["ガスレンジ","","kompor gas"],["ぐあい","","Kondisi, keadaan"]]|ガスレンジのぐあいがわるいです。|ガスレンジのぐあいがわるいです。|Kompor gasnya tidak bekerja dengan baik.
-[["もうしわけありません","","Maaf."]]|おくれてもうしわけありません。|おくれてもうしわけありません。|Mohon maaf saya terlambat.
-[["どちらさまでしょうか","","Atas nama siapa?"]]|しつれいですが、どちらさまでしょうか？|しつれいですが、どちらさまでしょうか？|Permisi, dengan siapa saya bicara?
-[["おまたせしました","","Maaf lama menunggu"]]|おまたせしました、こちらへどうぞ。|おまたせしました、こちらへどうぞ。|Maaf sudah menunggu, silakan lewat sini.
+[["もうしわけない","申し訳ない","Sangat menyesal; merasa bersalah"]]|おくれてもうしわけありません。|おくれてもうしわけありません。|Mohon maaf saya terlambat.
+[["どちらさま","どちら様","Siapa (sangat sopan)"]]|しつれいですが、どちらさまでしょうか？|しつれいですが、どちらさまでしょうか？|Permisi, dengan siapa saya bicara?
+[["またせます","待たせます","Membuat seseorang menunggu"]]|おまたせしました、こちらへどうぞ。|おまたせしました、こちらへどうぞ。|Maaf sudah menunggu, silakan lewat sini.
 [["むかいます","","Menuju"]]|えきにむかいます。|えきにむかいます。|Saya menuju stasiun.
 [["ついています","","mujur, untung"]]|今日はついています。|きょうはついています。|Hari ini saya beruntung.
 [["ゆか","","lantai"],["ころびます","","jatuh"]]|ぬれたゆかでころびます。|ぬれたゆかでころびます。|Saya jatuh di lantai basah.
@@ -1833,8 +1851,8 @@
 [["せいと","","murid"]]|せいとにおしえます。|せいとにおしえます。|Saya mengajar murid.
 [["ファイル","","Map, file"]]|ファイルをひらきます。|ファイルをひらきます。|Saya membuka berkas.
 [["～かん","","Selama~"]]|さんねんかん勉強しました。|さんねんかんべんきょうしました。|Saya belajar selama tiga tahun.
-[["いいことですね","","bagus ya"]]|うんどうですか。いいことですね。|うんどうですか。いいことですね。|Berolahraga? Itu bagus, ya.
-[["おいそがしいですか","","Apakah sibuk? (ketika mengajak bicara kepada orang yang berpangkat tinggi)"]]|いまおいそがしいですか？|いまおいそがしいですか？|Apakah Anda sedang sibuk?
+[["いいこと","","Hal yang baik"]]|うんどうですか。いいことですね。|うんどうですか。いいことですね。|Berolahraga? Itu bagus, ya.
+[["おいそがしい","お忙しい","Sibuk (bentuk hormat)"]]|いまおいそがしいですか？|いまおいそがしいですか？|Apakah Anda sedang sibuk?
 [["えいぎょう","","Perdagangan"]]|えいぎょうの仕事です。|えいぎょうのしごとです。|Ini pekerjaan di bidang penjualan.
 [["それまでに","","sebelumnya"]]|それまでにおわらせます。|それまでにおわらせます。|Saya akan menyelesaikannya sebelum itu.
 [["かまいません","","Tidak Apa apa / Boleh"]]|ここでかまいません。|ここでかまいません。|Di sini juga boleh.
@@ -1843,20 +1861,20 @@
 [["～パーセント","","ーPersen"]]|ごパーセントやすくなります。|ごパーセントやすくなります。|Harganya turun lima persen.
 [["そのつぎ","","Yang berikut"]]|そのつぎはわたしです。|そのつぎはわたしです。|Setelah itu giliran saya.
 [["しゅうじ","","Kaligrafi"]]|しゅうじをならいます。|しゅうじをならいます。|Saya belajar kaligrafi Jepang.
-[["つとめます［かいしゃに～］","","Bekerja [di perusahaan]"]]|ぎんこうにつとめます。|ぎんこうにつとめます。|Saya bekerja di bank.
+[["つとめます","勤めます","Bekerja di suatu instansi atau perusahaan"]]|ぎんこうにつとめます。|ぎんこうにつとめます。|Saya bekerja di bank.
 [["すごします","","Melewatkan, menghabiskan waktu"]]|家族とすごします。|かぞくとすごします。|Saya menghabiskan waktu bersama keluarga.
 [["めしあがります","","Makan, minum (kata hormat dari たべます、のみます)"]]|なにをめしあがりますか？|なにをめしあがりますか？|Anda ingin makan apa?
 [["おっしゃいます","","Berkata (kata hormat dari いいます)"]]|先生はなんとおっしゃいますか？|せんせいはなんとおっしゃいますか？|Apa kata guru?
 [["なさいます","","Melakukan (Kata hormat dari します)"]]|明日はなにをなさいますか？|あしたはなにをなさいますか？|Apa yang akan Anda lakukan besok?
 [["ごらんになります","","Melihat (Kata hormat dari みます)"]]|テレビをごらんになりますか？|テレビをごらんになりますか？|Apakah Anda menonton televisi?
-[["ごぞんじです","","Mengetahui( kata hormat dari しっています)"]]|このかたをごぞんじですか？|このかたをごぞんじですか？|Apakah Anda mengenal beliau?
+[["ごぞんじ","ご存じ","Tahu; kenal (bentuk hormat)"]]|このかたをごぞんじですか？|このかたをごぞんじですか？|Apakah Anda mengenal beliau?
 [["バスてい","","halte bus"]]|バスていでまちます。|バスていでまちます。|Saya menunggu di halte bus.
 [["おくさま","","Nyonya (kata hormat dari おくさん, terhadap istri orang lain)"]]|おくさまによろしくおつたえください。|おくさまによろしくおつたえください。|Sampaikan salam kepada istri Anda.
 [["たまに","","kadang-kadang"]]|たまに映画を見ます。|たまにえいがをみます。|Sesekali saya menonton film.
 [["どなたでも","","Siapa saja (kata hormat dari だれでも)"]]|どなたでもはいれます。|どなたでもはいれます。|Siapa saja boleh masuk.
 [["～といいます","","Bernama~"]]|たなかといいます。|たなかといいます。|Nama saya Tanaka.
 [["～ねん～くみ","","Kelas-"]]|にねんさんくみです。|にねんさんくみです。|Saya di kelas dua rombongan tiga.
-[["よろしくおつたえください","","tolong sampaikan salam saya"]]|おかあさまによろしくおつたえください。|おかあさまによろしくおつたえください。|Sampaikan salam saya kepada ibu Anda.
+[["つたえます","伝えます","Menyampaikan pesan atau salam"]]|おかあさまによろしくおつたえください。|おかあさまによろしくおつたえください。|Sampaikan salam saya kepada ibu Anda.
 [["しつれいいたします","","Permisi. (merendahkan diri dari しつれいします)"]]|では、しつれいいたします。|では、しつれいいたします。|Kalau begitu, saya permisi.
 [["けいれき","","riwayat hidup, CV"]]|けいれきをしょうかいします。|けいれきをしょうかいします。|Saya memperkenalkan riwayat kariernya.
 [["いがくぶ","","Fakultas kedokteran"],["めざします","","Menargetkan"]]|いがくぶをめざします。|いがくぶをめざします。|Saya menargetkan masuk fakultas kedokteran.
@@ -1874,16 +1892,16 @@
 [["きんちょうします","","Tegang"]]|ひとのまえできんちょうします。|ひとのまえできんちょうします。|Saya gugup di depan orang lain.
 [["しょうきん","","hadiah uang"]]|しょうきんをもらいました。|しょうきんをもらいました。|Saya mendapat hadiah uang.
 [["きりん","","jerapah"]]|きりんはくびがながいです。|きりんはくびがながいです。|Leher jerapah panjang.
-[["ころ","","Ketika (ex: Ketika anak, Ketika mahasiswa)"],["かないます［ゆめが～］","","[impian] terkabul"]]|こどものころのゆめがかないます。|こどものころのゆめがかないます。|Impian masa kecil saya terwujud.
+[["ころ","","Ketika (ex: Ketika anak, Ketika mahasiswa)"],["かないます","叶います","Terkabul; terwujud"]]|こどものころのゆめがかないます。|こどものころのゆめがかないます。|Impian masa kecil saya terwujud.
 [["おうえんします","","mendukung"]]|チームをおうえんします。|チームをおうえんします。|Saya mendukung tim.
 [["こころから","","Dari segenap hati"],["かんしゃします","","berterima kasih"]]|こころからかんしゃします。|こころからかんしゃします。|Saya berterima kasih sepenuh hati.
 [["おれい","","ucapan terima kasih"]]|おれいをいいます。|おれいをいいます。|Saya mengucapkan terima kasih.
-[["おげんきでいらっしゃいますか","","Bagaimana kabarnya? (Kata hormat dari おげんきですか)"]]|ごりょうしんはおげんきでいらっしゃいますか？|ごりょうしんはおげんきでいらっしゃいますか？|Bagaimana kabar orang tua Anda?
+[["おげんき","お元気","Sehat; baik-baik saja (bentuk hormat)"]]|ごりょうしんはおげんきでいらっしゃいますか？|ごりょうしんはおげんきでいらっしゃいますか？|Bagaimana kabar orang tua Anda?
 [["めいわくをかけます","","Mengganggu"]]|ひとにめいわくをかけます。|ひとにめいわくをかけます。|Saya merepotkan orang lain.
 [["いかします","","Menggunakan (ex: menggunakan pengalaman)"]]|けいけんをいかします。|けいけんをいかします。|Saya memanfaatkan pengalaman saya.
 [["あつい","熱い","panas (benda)"]]|熱いお茶を飲みます。|あついおちゃをのみます。|Saya minum teh panas.
 [["きのう","機能","fungsi"]]|この機能は便利です。|このきのうはべんりです。|Fungsi ini praktis.
 [["せん","","garis"]]|せんをひきます。|せんをひきます。|Saya menarik garis.
-[["います［にほんに～］","います［日本に～］","Ada (berada di Jepang)"]]|今、日本にいます。|いま、にほんにいます。|Sekarang saya berada di Jepang.
+[["～にいます","","Berada di … (orang atau hewan)"]]|今、日本にいます。|いま、にほんにいます。|Sekarang saya berada di Jepang.
 [["せんせい","","Dokter"]]|先生、のどが痛いです。|せんせい、のどがいたいです。|Dokter, tenggorokan saya sakit.
-[["いれます［でんげんを～］","","Menghidupkan [power suply]"]]|でんげんをいれます。|でんげんをいれます。|Saya menyalakan daya.
+[["でんげんをいれます","電源を入れます","Menyalakan perangkat"]]|まず、パソコンの電源を入れます。|まず、パソコンのでんげんをいれます。|Pertama, saya menyalakan komputer.

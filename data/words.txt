@@ -166,7 +166,7 @@
 いつ||Kapan
 たんじょうび|誕生日|Ulang tahun
 そうですね||Ya, begitulah|sou desu ne
-どうもありがとうございました||Terima kasih|doumo arigatou gozaimashita
+ありがとうございました||Terima kasih atas bantuan yang sudah diberikan|arigatou gozaimashita
 どういたしまして||Sama-sama|dou itashimashite
 つぎの|次の|Selanjutnya|tsugi no
 きゅうこう|急行|Ekspres
@@ -210,7 +210,7 @@
 いっしょに|一緒に|Bersama-sama
 ちょっと||Sebentar
 いつも||Selalu
-わかりました|分かりました|Mengerti
+わかります|分かります|Mengerti; memahami
 ときどき|時々|Kadang-kadang
 @7
 きります|切ります|Memotong
@@ -221,7 +221,7 @@
 かります|借ります|Meminjam
 おしえます|教えます|Mengajar, memberitahu
 ならいます|習います|Belajar
-かけます［でんわを～］|［電話を～］|Menelepon|kakemasu [denwa o ~]
+でんわをかけます|電話をかけます|Menelepon|denwa o kakemasu
 て|手|Tangan
 はし||Sumpit
 スプーン||Sendok
@@ -251,7 +251,7 @@
 もう||Sudah
 まだ||Belum
 これから||Mulai dari sekarang
-～すてきですね||Bagus ya, indah ya|~ suteki desu ne
+すてき|素敵|Indah; menarik
 @8
 ハンサム［な］||Tampan, gagah, ganteng
 きれい［な］||Cantik, bersih
@@ -333,9 +333,9 @@
 すこし|少し|Sedikit
 ぜんぜん|全然|Sama sekali (tidak)
 はやく|早く|Cepat
-ざんねんです|残念です|Sayang sekali
-だめですか||Tidak bisa ya?
-またこんどおねがいします||Maaf, lain kali saja|mata kondo onegaishimasu
+ざんねん|残念|Sayang sekali; mengecewakan
+だめ||Tidak boleh; tidak bisa
+またこんど|また今度|Lain kali saja|mata kondo
 どうして||Kenapa
 @10
 あります||Ada (benda mati)
@@ -380,8 +380,8 @@
 あいだ|間|Antara
 いちばんした|一番下|Paling bawah|ichiban shita
 @11
-います［こどもが～］|います［子供が～］|Ada (mempunyai anak)|imasu [kodomo ga ~]
-います［にほんに～］|います［日本に～］|Ada (berada di Jepang)|imasu [nihon ni ~]
+こども|子供|Anak (dalam keluarga)
+～にいます||Berada di … (orang atau hewan)|~ ni imasu
 かかります||Memerlukan waktu
 やすみます|休みます|Libur, istirahat
 ひとつ|１つ|Satu (untuk menghitung barang)
@@ -437,7 +437,7 @@
 からい|辛い|Pedas
 おもい|重い|Berat
 かるい|軽い|Ringan
-いい（コーヒーが～）||Lebih baik kopi|ii (koohii ga ~)
+～がいい||Lebih memilih …|~ ga ii
 きせつ|季節|Musim
 はる|春|Musim semi
 なつ|夏|Musim panas
@@ -465,8 +465,8 @@
 はじめて||Untuk pertama kali
 ただいま||Saya pulang
 おかえりなさい||Sudah pulang ya
-わあ、すごいひとですね|わあ、すごい人ですね|Wah, banyak orang|waa, sugoi hito desu ne
-つかれました|疲れました|Lelah
+すごいひと|すごい人|Banyak sekali orang (di tempat ramai)|sugoi hito
+つかれます|疲れます|Merasa lelah
 @13
 あそびます|遊びます|Bermain
 およぎます|泳ぎます|Berenang
@@ -490,13 +490,13 @@
 ～ごろ||Kira-kira (waktu)
 なにか|何か|Sesuatu
 どこか||Suatu tempat
-のどがかわきます||Haus (saat menyatakan haus pakai bentuk た)|nodo ga kawakimasu
-おなかがすきます||Lapar (saat menyatakan lapar pakai bentuk た)|onaka ga sukimasu
-そうしましょう||Ya, mari|sou shimashou
-ごちゅうもんは？|ご注文は？|Mau pesan apa?|go-chuumon wa?
+のどがかわきます|喉が渇きます|Menjadi haus|nodo ga kawakimasu
+おなかがすきます|お腹がすきます|Mulai merasa lapar|onaka ga sukimasu
+そうする||Melakukan hal itu|sou suru
+ごちゅうもん|ご注文|Pesanan (sopan)
 ていしょく|定食|Menu makanan (paket)
 ぎゅうどん|牛どん|Gyudon (nasi daging sapi)
-［しょうしょう］おまちください|［少々］お待ちください|Tunggu sebentar|[shoushou] omachi kudasai
+しょうしょう|少々|Sebentar; sedikit
 ～でございます||Bentuk halus です|~ de gozaimasu
 べつべつに|別々に|Masing-masing
 はくぶつかん|博物館|Museum
@@ -547,7 +547,7 @@
 また||Lagi
 あとで|後で|Nanti
 もうすこし|もう少し|Sedikit lagi|mou sukoshi
-これでおねがいします|これでお願いします|Minta dengan ini|kore de onegaishimasu
+これで||Dengan ini (saat memilih atau membayar)|kore de
 おつり|お釣り|Uang kembalian
 @15
 おきます||Meletakkan, menaruh (I)
@@ -608,9 +608,9 @@
 どうやって||Dengan cara bagaimana
 どの～||Yang mana
 どれ||Mana
-すごいですね||Hebat ya|sugoi desu ne
-いいえ、まだまだです||Tidak, belum memuaskan|iie, mada mada desu
-おひきだしですか|お引き出しですか|Mau menarik uang?|ohikidashi desu ka
+すごい||Luar biasa (untuk memuji kemampuan)
+まだまだ||Masih jauh dari cukup
+おひきだし|お引き出し|Penarikan uang (sopan)
 まず||Pertama-tama
 つぎに|次に|Selanjutnya
 きんがく|金額|Jumlah uang
@@ -647,9 +647,9 @@
 したぎ|下着|Pakaian dalam
 ～までに||Sampai dengan (batas waktu)
 ですから||Oleh karena itu
-どうしましたか||Kenapa? Ada masalah?|dou shimashita ka
+どうした||Ada apa (ungkapan akrab)|dou shita
 のど||Kerongkongan
-［～が］いたいです|［～が］痛いです|... sakit|[~ ga] itai desu
+いたい|痛い|Sakit; nyeri
 かぜ|風邪|Flu, masuk angin||風 = Angin
 それから||Kemudian
 おだいじに||Semoga lekas sembuh|odaiji ni
@@ -677,14 +677,14 @@
 インターネット||Internet
 とくに|特に|Terutama||Utama
 へえ||Masa? (saat kagum atau terkejut)
-それはおもしろいですね|それは面白いですね|Itu menarik ya|sore wa omoshiroi desu ne
+おもしろい|面白い|Menarik; lucu
 なかなか||Tidak mudah (diikuti bentuk negatif)
-ほんとうですか|本当ですか|Benarkah?|hontou desu ka
+ほんとう|本当|Benar; sungguh
 ぜひ||Benar-benar, mesti
 ふるさと|故郷|Kampung halaman||ふるさとう (古佐藤)
 @19
 のぼります|登ります|Mendaki, memanjat (I)
-とまります［ホテル］|泊まります|Menginap [di hotel] (I)|tomarimasu [hoteru]
+とまります|泊まります|Menginap (I)
 そうじします|掃除します|Membersihkan ruangan (III)
 せんたくします|洗濯します|Mencuci pakaian (III)
 れんしゅうします|練習します|Latihan (III)
@@ -714,7 +714,7 @@
 からだにいい|体にいい|Baik untuk kesehatan|karada ni ii
 ケーキ||Kue
 @20
-いります［ビザが～］|要る|Butuh, memerlukan [visa] (I)|irimasu [biza ga ~]
+いります|要ります|Memerlukan (I)
 しらべます|調べる|Memeriksa, menyelidiki (II)
 なおします|直す|Memperbaiki
 しゅうりします|修理する|Perbaikan, servis
@@ -738,9 +738,9 @@
 あのあいだ|あの間|Ketika itu, saat itu|ano aida
 みんなで|皆で|Bersama
 ～けど||..., tapi (informal dari が)
-くにへかえるの？|国へ帰るの？|Apakah Anda akan kembali ke negara Anda?|kuni e kaeru no?
-どうするの？||Apa yang akan kamu lakukan?|dou suru no?
-どうしようかな||Apa yang harus saya lakukan?|dou shiyou ka na
+くにへかえる|国へ帰る|Pulang ke negara asal (bentuk biasa)|kuni e kaeru
+どうする||Berbuat apa; bagaimana menanganinya (bentuk biasa)|dou suru
+～かな||Kira-kira … (saat bertanya pada diri sendiri)|~ kana
 よかったら||Jika berkenan
 いろいろ|色々|Berbagai
 @21
@@ -775,16 +775,16 @@
 ほんとうに|本当に|Benar-benar, sungguh||Betulkah
 そんなに||Tidak begitu (dipakai dengan negatif)
 ～について||Tentang ~, mengenai ~
-しかたがありません||Apa boleh buat, tidak ada pilihan|shikata ga arimasen
-しばらくですね|暫くですね|Lama tidak berjumpa|shibaraku desu ne|Sejenak, beberapa saat
-～でものみませんか|～でも飲みませんか|Bagaimana kalau minum ~ atau sesuatu?|~ demo nomimasen ka
-みないと．．．|見ないと．．．|Aku harus menontonnya|minai to...
+しかたがない|仕方がない|Tidak ada pilihan lain; apa boleh buat|shikata ga nai
+しばらく||Beberapa waktu; cukup lama||Sejenak, beberapa saat
+～でも||Misalnya … (saat mengusulkan sesuatu)|~ demo
+みる|見る|Menonton (bentuk kamus)
 もちろん|勿論|Tentu saja
 @22
-きます［シャツを～］|着ます|Mengenakan [kemeja, dll.] (II)|kimasu [shatsu o ~]
-はきます［くつを～］||Memakai [sepatu, celana, dll.] (I)|hakimasu [kutsu o ~]
-かぶります［ぼうしを～］||Mengenakan [topi, dll.] (I)|kaburimasu [boushi o ~]|がぶります
-かけます［めがねを～］||Memakai [kacamata] (II)|kakemasu [megane o ~]
+きます|着ます|Mengenakan pakaian di tubuh bagian atas (II)
+はきます||Memakai alas kaki atau pakaian bagian bawah (I)
+かぶります||Mengenakan sesuatu di kepala (I)||がぶります
+めがねをかけます|眼鏡をかけます|Memakai kacamata (II)|megane o kakemasu
 うまれます|生まれます|Dilahirkan (II)
 コート||Mantel
 スーツ||Setelan jas||Sesuai, cocok
@@ -792,7 +792,7 @@
 ぼうし|帽子|Topi
 めがね|眼鏡|Kacamata
 よく||Sering
-おめでとうございます||Selamat (ulang tahun, pernikahan, Tahun Baru, dll.)|omedetou gozaimasu
+おめでとう||Selamat (atas keberhasilan atau peristiwa bahagia)
 こちら||Ini (bentuk sopan, setara これ)
 やちん|家賃|Uang sewa rumah
 うーん||Hmmm...
@@ -802,7 +802,7 @@
 ふとん|布団|Futon (kasur dan selimut Jepang)||Selimut
 アパート||Apartemen
 @23
-ききます［せんせいに～］|聞きます|Bertanya kepada [guru] (I)|kikimasu [sensei ni ~]
+～にききます|～に聞きます|Bertanya kepada seseorang (I)|~ ni kikimasu
 まわします|回します|Memutar (I)
 ひきます|引きます|Menarik (I)
 かえます|変えます|Mengubah, mengganti (II)
@@ -810,8 +810,8 @@
 でます|出ます|Keluar (II)
 うごきます|動きます|Bergerak, bekerja (I)
 あるきます|歩きます|Berjalan kaki (I)
-わたります［はしを～］|渡ります|Menyeberangi [jembatan] (I)|watarimasu [hashi o ~]
-きをつけます［くるまに～］|気をつけます|Hati-hati [awas mobil], perhatikan (II)|ki o tsukemasu [kuruma ni ~]
+わたります|渡ります|Menyeberang (I)
+きをつけます|気をつけます|Berhati-hati; memperhatikan (II)|ki o tsukemasu
 ひっこしします|引っ越しします|Pindah rumah (III)
 でんきや|電気屋|Toko elektronik
 ～や|～屋|Toko ~
@@ -852,9 +852,9 @@
 ［お］べんとう|［お］弁当|Bekal makan siang
 @25
 かんがえます|考えます|Berpikir, mempertimbangkan (II)
-つきます［えきに～］|着きます|Tiba [di stasiun] (I)|tsukimasu [eki ni ~]
+つきます|着きます|Tiba di tujuan (I)
 りゅうがくします|留学します|Belajar di luar negeri (III)
-とります［としを～］|取ります|Bertambah [usia], menjadi tua (I)|torimasu [toshi o ~]|Mengambil (menjadi tua)
+としをとります|年を取ります|Bertambah usia (I)|toshi o torimasu|Mengambil (menjadi tua)
 いなか|田舎|Pedesaan, kampung halaman
 たいしかん|大使館|Kedutaan
 グループ||Kelompok, grup
@@ -864,7 +864,7 @@
 いくら［～でも］||Berapa pun ~, bahkan jika ~|ikura [~ demo]
 てんきん|転勤|Pindah tugas (～します: ditransfer ke kantor lain)
 こと||Hal (～のこと: hal tentang ~)
-いっぱいのみましょう|一杯飲みましょう|Mari kita minum bersama|ippai nomimashou
-［いろいろ］おせわになりました|［いろいろ］お世話になりました|Terima kasih atas segala bantuannya; maaf sudah merepotkan|[iroiro] osewa ni narimashita
+いっぱいのみます|一杯飲みます|Minum segelas|ippai nomimasu
+おせわになる|お世話になる|Menerima bantuan atau bimbingan seseorang|osewa ni naru
 がんばります|頑張ります|Semangat, berjuang (I)
-どうぞおげんきで|どうぞお元気で|Semoga sehat selalu (perpisahan lama)|douzo ogenki de|Semoga berhasil
+おげんきで|お元気で|Jaga kesehatan (saat berpisah)|ogenki de|Semoga berhasil

@@ -31,7 +31,9 @@
 
 All 3,522 Study cards have a **Reibun** example on the back. Try the first card in [Kotoba JFT](https://xzhrael.github.io/ravenkana/kotoba/jft-basic/study/). Tap the speaker to hear 魚 (*sakana*). Flip the card, select **Reibun**, then tap the speaker to hear 魚を焼きます。(*Saya memanggang ikan.*). The turtle plays the sentence slowly. Select **Meaning** to switch both buttons back to the word.
 
-The cards share 1,887 pairs of normal and slow recordings. When you open an example online, the browser saves that pair for offline use if space is available. Let both recordings load before going offline.
+Kotoba includes words, common combinations and fixed expressions. For example, the card **右へ曲がります** (turn right) has the Reibun **次の信号を右へ曲がってください。** (Please turn right at the next traffic light.)
+
+The cards share 1,905 pairs of normal and slow recordings. When you open an example online, the browser saves that pair for offline use if space is available. Let both recordings load before going offline.
 
 **Practice** shuffles your selection. Choose **Again** to repeat a card or **Got it** to move on. A green check marks a full chapter or set you answered correctly on the first try.
 
@@ -118,6 +120,8 @@ GitHub Actions scans the Git history and static export with Gitleaks, runs the t
 Keep `data/legacy-layout.json` frozen at `1872a67`. Build generates `data/layout.json` from `data/card-ids.txt` (`id|kana|kanji|meaning`). Keep the ID when editing a row. Assign new IDs in sequence within each collection. Retire deleted IDs as `id|||`. Identical rows use registry order.
 
 Audio generators compare inputs with `data/audio-inputs.json`. Commit the manifest with changed recordings. Use `--force` only for intentional rerecording. Code and translation changes need no synthesis.
+
+Keep `data/legacy-audio.json` frozen at `9835566`. Build compares the chapter recordings with these hashes so unchanged files keep their offline cache keys. Open updated chapters online once to cache both speeds.
 
 ## Credits
 

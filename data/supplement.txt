@@ -4,12 +4,12 @@
 ～くん||Sapaan setelah nama, biasanya untuk anak laki-laki
 エンジニア||Insinyur
 でんき||Listrik, lampu
-しつれいですが||Permisi, maaf ( bertanya tentang hal pribadi seperti nama, alamat)|shitsurei desu ga
-おなまえは？||Siapa nama Anda?|onamae wa?
+しつれい|失礼|Ketidaksopanan; permisi saat menyela
+おなまえ|お名前|Nama (sopan)
 はじめまして||Kenalkan / perkenalkan (ucapan salam saat pertama kenalan)
-どうぞよろしく||Senang bertemu dengan anda (ucapan salam diakhir perkenalan)|douzo yoroshiku
-こちらは||Ini adalah (memperkenalkan seseorang kepada orang lain)|kochira wa
-からきました||Datang dari|kara kimashita
+よろしく||Mohon bantuannya (saat berkenalan atau meminta bantuan)
+こちら||Orang ini (sopan, saat memperkenalkan seseorang)
+～から||Dari … (tempat asal)|~ kara
 @2
 テレホンカード||Kartu telepon
 カセットテープ||Kaset tape
@@ -18,12 +18,12 @@
 ちがいます||Bukan, tidak, salah
 そうですか||Begitu|sou desu ka
 あのう||Eu... mmm.. ( digunakan sebelum bertanya sesuatu secara langsung/berpikir)
-ほんのきもちです||Ini (ungkapan perasaan saya)|hon no kimochi desu
+ほんのきもち|ほんの気持ち|Sekadar tanda terima kasih (saat memberi hadiah)|honno kimochi
 どうぞ||Silahkan
 どうも||Terima kasih
-どうもありがとうございます||Terimakasih banyak|doumo arigatou gozaimasu
-これからおせわになります||Mulai dari sekarang saya akan meminta bantuan anda. untuk pertama kali bertemu|kore kara osewa ni narimasu
-こちらこそよろしく||Ya, sama-sama / dengan senang hati|kochira koso yoroshiku
+ありがとう||Terima kasih
+おせわ|お世話|Bantuan, perhatian, atau perawatan
+こちらこそ||Saya juga (membalas salam atau ucapan terima kasih)
 えっ||Eh ( dipakai ketika mendengar sesuatu diluar dugaan)|e!
 あ||O, eh (dipakai ketika sadar)
 @3
@@ -37,10 +37,10 @@
 せん||Seribu
 まん||Sepuluh ribu
 すみません||Maaf, permisi
-～でございます||(Bentuk sopan です)
-［～を］みせてください||Tolong perlihatkan|[~ o] misete kudasai
+～でございます||(Bentuk sopan です)|~ de gozaimasu
+みせます|見せます|Memperlihatkan
 じゃ||Baiklah kalau begitu (Ok)
-［～を］ください||Minta|[~ o] kudasai
+ください||Tolong beri saya (saat meminta sesuatu)
 @4
 げつようび||Hari Senin
 かようび||Hari Selasa
@@ -53,12 +53,12 @@
 なんばん||Nomor berapa
 ～と～||Dan
 そちら||Disana
-たいへんですね||Sangat menyusahkan ya
+たいへん|大変|Berat; sulit
 えーと||aa.. (memikirkan sesuatu)
 おねがいします||Minta tolong
 かしこまりました||Ya, telah mengerti
-おといあわせのばんごう||Nomor yang ditanyakan|otoiawase no bangou
-［どうも］ありがとうございました||Terimakasih banyak|[doumo] arigatou gozaimashita
+おといあわせ|お問い合わせ|Pertanyaan; permintaan informasi
+ありがとうございます||Terima kasih (sopan)|arigatou gozaimasu
 ニューヨーク||New york
 ペキン||Beijing
 ロンドン||London
@@ -92,23 +92,23 @@
 レストラン||Restoran
 それから||Setelah itu, kemudian
 ええ||Ya/oke/baiklah
-いいですね||Baik/itu bagus, ya|ii desu ne
-なんですか||Apa?|nan desu ka
-じゃ、また［あした］||Sampai jumpa [besok]/[besok] bertemu lagi, ya
+いい||Baik; bagus
+なん|何|Apa (misalnya sebelum です)
+またあした|また明日|Sampai besok|mata ashita
 メキシコ||Meksiko
 おおさかじょうこうえん||Nama taman Benteng di Osaka
 @7
 ファックス||faksimili
 ワープロ||mesin pengolah kata
-ごめんください||Maaf .../Permisi, boleh saya masuk?
+ごめんください||Maaf .../Permisi, boleh saya masuk?|gomen kudasai
 いらっしゃい||Selamat Datang! / Ada yang bisa saya bantu? (ucapan bagi pengunjung toko/restoran)
-どうぞおあがりください||silahkan masuk|douzo oagari kudasai
+あがります|上がります|Masuk ke rumah (setelah melepas alas kaki)
 しつれいします||Permisi (saat sudah dipersilahkan masuk)
-［～は］いかがですか||bagaimana|[~ wa] ikaga desu ka
+いかが||Bagaimana (sopan, saat menawarkan sesuatu)
 いただきます||selamat makan
 りょこう||perjalanan
 おみやげ||oleh-oleh
-ごちそうさま［でした］||Terima kasih atas hidangannya (sesudah makan)
+ごちそうさま［でした］||Terima kasih atas hidangannya (sesudah makan)|gochisousama [deshita]
 @8
 くるま||kendaraan, mobil
 べんきょう||pelajaran
@@ -116,14 +116,14 @@
 どれ||yang mana (dari tiga atau lebih)
 そして||lalu/kemudian
 が||tetapi
-おげんきですか||Apa kabar?|ogenki desu ka
-そうですね||bagaimana ya?
-にほんのせいかつになれましたか||Apakah sudah terbiasa dengan kehidupan di Jepang?|nihon no seikatsu ni naremashita ka
-もういっぱいいかがですか||Mau tambah ~ lagi? (menawarkan minuman)|mou ippai ikaga desu ka
-いいえ、けっこうです||[Tidak,] terima kasih, saya sudah cukup.
-もう～です［ね］||Sudah ~ (ya)
-そろそろしつれいします||Maaf, saatnya kami mohon diri (pada waktu bertamu)|sorosoro shitsurei shimasu
-またいらっしゃってください||silahkan datang lagi|mata irasshatte kudasai
+おげんき|お元気|Sehat; baik-baik saja (sopan)
+そうですね||bagaimana ya?|sou desu ne
+なれます|慣れます|Terbiasa dengan sesuatu
+もういっぱい|もう一杯|Satu gelas atau cangkir lagi|mou ippai
+けっこう|結構|Sudah cukup (saat menolak tawaran)
+もう||Sudah (tentang waktu)
+そろそろ||Sebentar lagi; sudah waktunya
+いらっしゃる||Datang (bentuk hormat dari 来る)
 レストラン||Restoran
 いいえ||sama-sama
 @9
@@ -137,11 +137,11 @@
 すみません||Permisi, maaf
 もしもし||halo (pada saat menelepon)
 ああ||Ah/oh
-いっしょにいかがですか||Bagaimana kalau ~ bersama-sama? (ajakan)|issho ni ikaga desu ka
+いっしょに|一緒に|Bersama (dalam ajakan)
 ［～は］ちょっと||Maaf ya, saya tidak bisa (menolak ajakan orang lain)|[~ wa] chotto
-かしてください||Tolong pinjamkan
-いいですよ||boleh
-ざんねんです［が］||sayang sekali
+かす|貸す|Meminjamkan (bentuk kamus)
+いいですよ||boleh|ii desu yo
+ざんねんながら|残念ながら|Sayangnya (saat menyampaikan kabar buruk)|zannen nagara
 @10
 フィルム||Film
 ほんや||toko buku
@@ -149,7 +149,7 @@
 ～や～［など］||~,~ dan lain-lain
 いちばん～||Paling~
 ～だんめ||Tingkat ke-
-［どうも］すみません||Maaf / terima kasih atas bantuannya
+どうも||Sangat (memperkuat permintaan maaf atau ucapan terima kasih)
 チリソース||saus sambal
 おく||sebelah belakang
 スパイス・コーナー||Toko bahan makanan atau bumbu dalam swalayan
@@ -167,9 +167,9 @@
 どのくらい||berapa lama
 ～だけ||Hanya~, ~Saja
 いらっしゃいませ||selamat datang
-いい［お］てんきですね。||Cuacanya bagus, ya?|ii [o]tenki desu ne.
-おでかけですか||mau keluar?
-ちょっと～まで。||Ke~
+いいてんき|いい天気|Cuaca cerah|ii tenki
+おでかけ|お出かけ|Bepergian; pergi keluar
+～まで||Sampai ke … (tujuan)|~ made
 いってらっしゃい||Hati-hati, Segera kembali, ya.
 いってきます||Saya segera kembali
 それから||kemudian, dan ~ Juga
@@ -181,7 +181,7 @@
 さしみ||sashimi (makanan ikan mentah)
 ［お］すし||nasi ikan mentah yang di campur dengan cuka
 てんぷら||gorengan cumi-cumi, udang, sayur
-すごいですね||hebat ya
+すごい||Hebat; luar biasa
 でも||tetapi
 レモン||Lemon
 @13
@@ -193,19 +193,19 @@
 けいざい||ekonomi
 かいぎ||rapat
 とうろく||pendaftaran, registrasi
-おなかがすきました||Saya lapar|onaka ga sukimashita
-おなかがいっぱいです||sudah kenyang|onaka ga ippai desu
-のどがかわきました||saya haus|nodo ga kawakimashita
-そうですね||Ya, betul./Ya, begitulah.
+おなかがすく|お腹がすく|Merasa lapar (bentuk kamus)|onaka ga suku
+おなかいっぱい|お腹いっぱい|Kenyang; sampai kenyang|onaka ippai
+のどがかわく|喉が渇く|Merasa haus (bentuk kamus)|nodo ga kawaku
+そうですね||Ya, betul./Ya, begitulah.|sou desu ne
 @14
-まがります||belok
+まがります|曲がります|Berbelok
 はじめます||mulai
 ～かた||cara~
 もう～||~lagi
-いいですよ||tentu
+いいですよ||tentu|ii desu yo
 さあ||mari/ayo
-あれ？||ah?/ara? (digunakan ketika menemukan hal-hal aneh atau mengejutkan)
-しんごうをみぎへまがってください||Tolong belok kanan di lampu lalu lintas|shingou o migi e magatte kudasai
+あれ||Lho (seruan saat terkejut atau heran)
+みぎへまがります|右へ曲がります|Belok kanan|migi e magarimasu
 @15
 しっています||mengetahui, mengenal
 すんでいます||tinggal
@@ -240,7 +240,7 @@
 れんしゅう||Latihan
 @20
 このあいだ||tempo hari, beberapa hari yang lalu
-おなかがいっぱいです||sudah kenyang|onaka ga ippai desu
+おなかがいっぱい|お腹がいっぱい|Sudah kenyang (santai)|onaka ga ippai
 @21
 うごきます||pindah, bergerak
 やめます||berhenti
@@ -265,10 +265,10 @@
 ユーモア||lelucon, humor
 つごう||kondisi
 えーと||Itu...
-おさがしですか||Mencari apa?
+さがします|探します|Mencari
 では||kalau begitu|de wa
 @23
-まがります||belok
+かどをまがります|角を曲がります|Berbelok di tikungan|kado o magarimasu
 さびしい||sepi, sunyi
 ［お］ゆ||air panas
 なんかいも||berkali-kali

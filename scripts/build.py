@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts.build_data import read_booklet
+from scripts.build_data import extra, read_booklet
 from scripts.catalog import DATA, DIST, ROOT, ROUTES, load_catalog
 from bank import compile_bank, TOPICS
 
@@ -26,6 +26,16 @@ def build(data_only=False):
     book = read_booklet(DATA / "words.txt")
     write(DATA / "words.json", encode(book))
     library = load_catalog(book)
+    legacy_audio = json.loads((DATA / "legacy-audio.json").read_text())
+    versions = {}
+    for folder in ("", *extra):
+        for prefix in ("ch", "sl"):
+            for path in (DIST / "audio" / folder).glob(f"{prefix}[0-9][0-9].mp3"):
+                key = path.relative_to(DIST / "audio").with_suffix("").as_posix()
+                digest = hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+                if digest != legacy_audio.get(key):
+                    versions[key] = digest
+    write(DATA / "audio-versions.json", encode(dict(sorted(versions.items()))))
     write(DATA / "layout.json", encode({s: {n: g["ids"] for n, g in groups.items()}
                                        for s, groups in library.items()}))
     src = ROOT / "src"

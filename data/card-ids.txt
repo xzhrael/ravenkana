@@ -24,12 +24,12 @@ mnn1-000023|みなさん||Semuanya, bapak ibu sekalian
 mnn1-000024|～くん||Sapaan setelah nama, biasanya untuk anak laki-laki
 mnn1-000025|エンジニア||Insinyur
 mnn1-000026|でんき||Listrik, lampu
-mnn1-000027|しつれいですが||Permisi, maaf ( bertanya tentang hal pribadi seperti nama, alamat)
-mnn1-000028|おなまえは？||Siapa nama Anda?
+mnn1-000027|しつれい|失礼|Ketidaksopanan; permisi saat menyela
+mnn1-000028|おなまえ|お名前|Nama (sopan)
 mnn1-000029|はじめまして||Kenalkan / perkenalkan (ucapan salam saat pertama kenalan)
-mnn1-000030|どうぞよろしく||Senang bertemu dengan anda (ucapan salam diakhir perkenalan)
-mnn1-000031|こちらは||Ini adalah (memperkenalkan seseorang kepada orang lain)
-mnn1-000032|からきました||Datang dari
+mnn1-000030|よろしく||Mohon bantuannya (saat berkenalan atau meminta bantuan)
+mnn1-000031|こちら||Orang ini (sopan, saat memperkenalkan seseorang)
+mnn1-000032|～から||Dari … (tempat asal)
 mnn1-000033|これ||Ini (benda dekat pembicara)
 mnn1-000034|それ||Itu (benda dekat dengan lawan bicara)
 mnn1-000035|あれ||Itu (benda jauh dari pembicara dan lawan bicara)
@@ -73,12 +73,12 @@ mnn1-000072|じどうしゃ||Mobil
 mnn1-000073|ちがいます||Bukan, tidak, salah
 mnn1-000074|そうですか||Begitu
 mnn1-000075|あのう||Eu... mmm.. ( digunakan sebelum bertanya sesuatu secara langsung/berpikir)
-mnn1-000076|ほんのきもちです||Ini (ungkapan perasaan saya)
+mnn1-000076|ほんのきもち|ほんの気持ち|Sekadar tanda terima kasih (saat memberi hadiah)
 mnn1-000077|どうぞ||Silahkan
 mnn1-000078|どうも||Terima kasih
-mnn1-000079|どうもありがとうございます||Terimakasih banyak
-mnn1-000080|これからおせわになります||Mulai dari sekarang saya akan meminta bantuan anda. untuk pertama kali bertemu
-mnn1-000081|こちらこそよろしく||Ya, sama-sama / dengan senang hati
+mnn1-000079|ありがとう||Terima kasih
+mnn1-000080|おせわ|お世話|Bantuan, perhatian, atau perawatan
+mnn1-000081|こちらこそ||Saya juga (membalas salam atau ucapan terima kasih)
 mnn1-000082|えっ||Eh ( dipakai ketika mendengar sesuatu diluar dugaan)
 mnn1-000083|あ||O, eh (dipakai ketika sadar)
 mnn1-000084|ここ||Sini
@@ -120,9 +120,9 @@ mnn1-000119|せん||Seribu
 mnn1-000120|まん||Sepuluh ribu
 mnn1-000121|すみません||Maaf, permisi
 mnn1-000122|～でございます||(Bentuk sopan です)
-mnn1-000123|［～を］みせてください||Tolong perlihatkan
+mnn1-000123|みせます|見せます|Memperlihatkan
 mnn1-000124|じゃ||Baiklah kalau begitu (Ok)
-mnn1-000125|［～を］ください||Minta
+mnn1-000125|ください||Tolong beri saya (saat meminta sesuatu)
 mnn1-000126|おきます|起きます|Bangun
 mnn1-000127|ねます|寝ます|Tidur
 mnn1-000128|はたらきます|働きます|Bekerja
@@ -174,12 +174,12 @@ mnn1-000173|ばんごう||Nomor
 mnn1-000174|なんばん||Nomor berapa
 mnn1-000175|～と～||Dan
 mnn1-000176|そちら||Disana
-mnn1-000177|たいへんですね||Sangat menyusahkan ya
+mnn1-000177|たいへん|大変|Berat; sulit
 mnn1-000178|えーと||aa.. (memikirkan sesuatu)
 mnn1-000179|おねがいします||Minta tolong
 mnn1-000180|かしこまりました||Ya, telah mengerti
-mnn1-000181|おといあわせのばんごう||Nomor yang ditanyakan
-mnn1-000182|［どうも］ありがとうございました||Terimakasih banyak
+mnn1-000181|おといあわせ|お問い合わせ|Pertanyaan; permintaan informasi
+mnn1-000182|ありがとうございます||Terima kasih (sopan)
 mnn1-000183|ニューヨーク||New york
 mnn1-000184|ペキン||Beijing
 mnn1-000185|ロンドン||London
@@ -222,7 +222,7 @@ mnn1-000221|なんにち|何日|Tanggal berapa
 mnn1-000222|いつ||Kapan
 mnn1-000223|たんじょうび|誕生日|Ulang tahun
 mnn1-000224|そうですね||Ya, begitulah
-mnn1-000225|どうもありがとうございました||Terima kasih
+mnn1-000225|ありがとうございました||Terima kasih atas bantuan yang sudah diberikan
 mnn1-000226|どういたしまして||Sama-sama
 mnn1-000227|つぎの|次の|Selanjutnya
 mnn1-000228|きゅうこう|急行|Ekspres
@@ -283,7 +283,7 @@ mnn1-000282|なに|何|Apa
 mnn1-000283|いっしょに|一緒に|Bersama-sama
 mnn1-000284|ちょっと||Sebentar
 mnn1-000285|いつも||Selalu
-mnn1-000286|わかりました|分かりました|Mengerti
+mnn1-000286|わかります|分かります|Mengerti; memahami
 mnn1-000287|ときどき|時々|Kadang-kadang
 mnn1-000288|します||Mengerjakan, melakukan
 mnn1-000289|あさごはん||Makan pagi, sarapan
@@ -293,9 +293,9 @@ mnn1-000292|えいが||Film
 mnn1-000293|レストラン||Restoran
 mnn1-000294|それから||Setelah itu, kemudian
 mnn1-000295|ええ||Ya/oke/baiklah
-mnn1-000296|いいですね||Baik/itu bagus, ya
-mnn1-000297|なんですか||Apa?
-mnn1-000298|じゃ、また［あした］||Sampai jumpa [besok]/[besok] bertemu lagi, ya
+mnn1-000296|いい||Baik; bagus
+mnn1-000297|なん|何|Apa (misalnya sebelum です)
+mnn1-000298|またあした|また明日|Sampai besok
 mnn1-000299|メキシコ||Meksiko
 mnn1-000300|おおさかじょうこうえん||Nama taman Benteng di Osaka
 mnn1-000301|きります|切ります|Memotong
@@ -306,7 +306,7 @@ mnn1-000305|かします|貸します|Meminjamkan
 mnn1-000306|かります|借ります|Meminjam
 mnn1-000307|おしえます|教えます|Mengajar, memberitahu
 mnn1-000308|ならいます|習います|Belajar
-mnn1-000309|かけます［でんわを～］|［電話を～］|Menelepon
+mnn1-000309|でんわをかけます|電話をかけます|Menelepon
 mnn1-000310|て|手|Tangan
 mnn1-000311|はし||Sumpit
 mnn1-000312|スプーン||Sendok
@@ -336,14 +336,14 @@ mnn1-000335|おかあさん|お母さん|Ibu orang lain; juga untuk memanggil ib
 mnn1-000336|もう||Sudah
 mnn1-000337|まだ||Belum
 mnn1-000338|これから||Mulai dari sekarang
-mnn1-000339|～すてきですね||Bagus ya, indah ya
+mnn1-000339|すてき|素敵|Indah; menarik
 mnn1-000340|ファックス||faksimili
 mnn1-000341|ワープロ||mesin pengolah kata
 mnn1-000342|ごめんください||Maaf .../Permisi, boleh saya masuk?
 mnn1-000343|いらっしゃい||Selamat Datang! / Ada yang bisa saya bantu? (ucapan bagi pengunjung toko/restoran)
-mnn1-000344|どうぞおあがりください||silahkan masuk
+mnn1-000344|あがります|上がります|Masuk ke rumah (setelah melepas alas kaki)
 mnn1-000345|しつれいします||Permisi (saat sudah dipersilahkan masuk)
-mnn1-000346|［～は］いかがですか||bagaimana
+mnn1-000346|いかが||Bagaimana (sopan, saat menawarkan sesuatu)
 mnn1-000347|いただきます||selamat makan
 mnn1-000348|りょこう||perjalanan
 mnn1-000349|おみやげ||oleh-oleh
@@ -397,14 +397,14 @@ mnn1-000396|［お］しごと||pekerjaan
 mnn1-000397|どれ||yang mana (dari tiga atau lebih)
 mnn1-000398|そして||lalu/kemudian
 mnn1-000399|が||tetapi
-mnn1-000400|おげんきですか||Apa kabar?
+mnn1-000400|おげんき|お元気|Sehat; baik-baik saja (sopan)
 mnn1-000401|そうですね||bagaimana ya?
-mnn1-000402|にほんのせいかつになれましたか||Apakah sudah terbiasa dengan kehidupan di Jepang?
-mnn1-000403|もういっぱいいかがですか||Mau tambah ~ lagi? (menawarkan minuman)
-mnn1-000404|いいえ、けっこうです||[Tidak,] terima kasih, saya sudah cukup.
-mnn1-000405|もう～です［ね］||Sudah ~ (ya)
-mnn1-000406|そろそろしつれいします||Maaf, saatnya kami mohon diri (pada waktu bertamu)
-mnn1-000407|またいらっしゃってください||silahkan datang lagi
+mnn1-000402|なれます|慣れます|Terbiasa dengan sesuatu
+mnn1-000403|もういっぱい|もう一杯|Satu gelas atau cangkir lagi
+mnn1-000404|けっこう|結構|Sudah cukup (saat menolak tawaran)
+mnn1-000405|もう||Sudah (tentang waktu)
+mnn1-000406|そろそろ||Sebentar lagi; sudah waktunya
+mnn1-000407|いらっしゃる||Datang (bentuk hormat dari 来る)
 mnn1-000408|レストラン||Restoran
 mnn1-000409|いいえ||sama-sama
 mnn1-000410|わかります||Mengerti, paham
@@ -443,9 +443,9 @@ mnn1-000442|だいたい||Kira-kira
 mnn1-000443|すこし|少し|Sedikit
 mnn1-000444|ぜんぜん|全然|Sama sekali (tidak)
 mnn1-000445|はやく|早く|Cepat
-mnn1-000446|ざんねんです|残念です|Sayang sekali
-mnn1-000447|だめですか||Tidak bisa ya?
-mnn1-000448|またこんどおねがいします||Maaf, lain kali saja
+mnn1-000446|ざんねん|残念|Sayang sekali; mengecewakan
+mnn1-000447|だめ||Tidak boleh; tidak bisa
+mnn1-000448|またこんど|また今度|Lain kali saja
 mnn1-000449|どうして||Kenapa
 mnn1-000450|かんじ||huruf cina
 mnn1-000451|ひらがな||huruf hiragana
@@ -457,11 +457,11 @@ mnn1-000456|～から||Karena～, Sebab～
 mnn1-000457|すみません||Permisi, maaf
 mnn1-000458|もしもし||halo (pada saat menelepon)
 mnn1-000459|ああ||Ah/oh
-mnn1-000460|いっしょにいかがですか||Bagaimana kalau ~ bersama-sama? (ajakan)
+mnn1-000460|いっしょに|一緒に|Bersama (dalam ajakan)
 mnn1-000461|［～は］ちょっと||Maaf ya, saya tidak bisa (menolak ajakan orang lain)
-mnn1-000462|かしてください||Tolong pinjamkan
+mnn1-000462|かす|貸す|Meminjamkan (bentuk kamus)
 mnn1-000463|いいですよ||boleh
-mnn1-000464|ざんねんです［が］||sayang sekali
+mnn1-000464|ざんねんながら|残念ながら|Sayangnya (saat menyampaikan kabar buruk)
 mnn1-000465|あります||Ada (benda mati)
 mnn1-000466|います||Ada (benda hidup)
 mnn1-000467|いろいろ［な］||Berbagai macam
@@ -509,13 +509,13 @@ mnn1-000508|～や||Toko~
 mnn1-000509|～や～［など］||~,~ dan lain-lain
 mnn1-000510|いちばん～||Paling~
 mnn1-000511|～だんめ||Tingkat ke-
-mnn1-000512|［どうも］すみません||Maaf / terima kasih atas bantuannya
+mnn1-000512|どうも||Sangat (memperkuat permintaan maaf atau ucapan terima kasih)
 mnn1-000513|チリソース||saus sambal
 mnn1-000514|おく||sebelah belakang
 mnn1-000515|スパイス・コーナー||Toko bahan makanan atau bumbu dalam swalayan
 mnn1-000516|ナンプラー||kecap ikan
-mnn1-000517|います［こどもが～］|います［子供が～］|Ada (mempunyai anak)
-mnn1-000518|います［にほんに～］|います［日本に～］|Ada (berada di Jepang)
+mnn1-000517|こども|子供|Anak (dalam keluarga)
+mnn1-000518|～にいます||Berada di … (orang atau hewan)
 mnn1-000519|かかります||Memerlukan waktu
 mnn1-000520|やすみます|休みます|Libur, istirahat
 mnn1-000521|ひとつ|１つ|Satu (untuk menghitung barang)
@@ -569,9 +569,9 @@ mnn1-000568|～ぐらい||kira-kira~, sekitar~
 mnn1-000569|どのくらい||berapa lama
 mnn1-000570|～だけ||Hanya~, ~Saja
 mnn1-000571|いらっしゃいませ||selamat datang
-mnn1-000572|いい［お］てんきですね。||Cuacanya bagus, ya?
-mnn1-000573|おでかけですか||mau keluar?
-mnn1-000574|ちょっと～まで。||Ke~
+mnn1-000572|いいてんき|いい天気|Cuaca cerah
+mnn1-000573|おでかけ|お出かけ|Bepergian; pergi keluar
+mnn1-000574|～まで||Sampai ke … (tujuan)
 mnn1-000575|いってらっしゃい||Hati-hati, Segera kembali, ya.
 mnn1-000576|いってきます||Saya segera kembali
 mnn1-000577|それから||kemudian, dan ~ Juga
@@ -590,7 +590,7 @@ mnn1-000589|あまい|甘い|Manis
 mnn1-000590|からい|辛い|Pedas
 mnn1-000591|おもい|重い|Berat
 mnn1-000592|かるい|軽い|Ringan
-mnn1-000593|いい（コーヒーが～）||Lebih baik kopi
+mnn1-000593|～がいい||Lebih memilih …
 mnn1-000594|きせつ|季節|Musim
 mnn1-000595|はる|春|Musim semi
 mnn1-000596|なつ|夏|Musim panas
@@ -618,14 +618,14 @@ mnn1-000617|ずっと||Jauh lebih
 mnn1-000618|はじめて||Untuk pertama kali
 mnn1-000619|ただいま||Saya pulang
 mnn1-000620|おかえりなさい||Sudah pulang ya
-mnn1-000621|わあ、すごいひとですね|わあ、すごい人ですね|Wah, banyak orang
-mnn1-000622|つかれました|疲れました|Lelah
+mnn1-000621|すごいひと|すごい人|Banyak sekali orang (di tempat ramai)
+mnn1-000622|つかれます|疲れます|Merasa lelah
 mnn1-000623|しけん||ujian
 mnn1-000624|すきやき||semur daging sapi
 mnn1-000625|さしみ||sashimi (makanan ikan mentah)
 mnn1-000626|［お］すし||nasi ikan mentah yang di campur dengan cuka
 mnn1-000627|てんぷら||gorengan cumi-cumi, udang, sayur
-mnn1-000628|すごいですね||hebat ya
+mnn1-000628|すごい||Hebat; luar biasa
 mnn1-000629|でも||tetapi
 mnn1-000630|レモン||Lemon
 mnn1-000631|あそびます|遊びます|Bermain
@@ -650,13 +650,13 @@ mnn1-000649|おしょうがつ|お正月|Tahun baru
 mnn1-000650|～ごろ||Kira-kira (waktu)
 mnn1-000651|なにか|何か|Sesuatu
 mnn1-000652|どこか||Suatu tempat
-mnn1-000653|のどがかわきます||Haus (saat menyatakan haus pakai bentuk た)
-mnn1-000654|おなかがすきます||Lapar (saat menyatakan lapar pakai bentuk た)
-mnn1-000655|そうしましょう||Ya, mari
-mnn1-000656|ごちゅうもんは？|ご注文は？|Mau pesan apa?
+mnn1-000653|のどがかわきます|喉が渇きます|Menjadi haus
+mnn1-000654|おなかがすきます|お腹がすきます|Mulai merasa lapar
+mnn1-000655|そうする||Melakukan hal itu
+mnn1-000656|ごちゅうもん|ご注文|Pesanan (sopan)
 mnn1-000657|ていしょく|定食|Menu makanan (paket)
 mnn1-000658|ぎゅうどん|牛どん|Gyudon (nasi daging sapi)
-mnn1-000659|［しょうしょう］おまちください|［少々］お待ちください|Tunggu sebentar
+mnn1-000659|しょうしょう|少々|Sebentar; sedikit
 mnn1-000660|～でございます||Bentuk halus です
 mnn1-000661|べつべつに|別々に|Masing-masing
 mnn1-000662|はくぶつかん|博物館|Museum
@@ -676,9 +676,9 @@ mnn1-000675|しやくしょ||kantor walikota
 mnn1-000676|けいざい||ekonomi
 mnn1-000677|かいぎ||rapat
 mnn1-000678|とうろく||pendaftaran, registrasi
-mnn1-000679|おなかがすきました||Saya lapar
-mnn1-000680|おなかがいっぱいです||sudah kenyang
-mnn1-000681|のどがかわきました||saya haus
+mnn1-000679|おなかがすく|お腹がすく|Merasa lapar (bentuk kamus)
+mnn1-000680|おなかいっぱい|お腹いっぱい|Kenyang; sampai kenyang
+mnn1-000681|のどがかわく|喉が渇く|Merasa haus (bentuk kamus)
 mnn1-000682|そうですね||Ya, betul./Ya, begitulah.
 mnn1-000683|つけます||Menyalakan, memasang, menghidupkan (II)
 mnn1-000684|けします|消します|Mematikan, memadamkan (I)
@@ -718,16 +718,16 @@ mnn1-000717|すぐ||Segera
 mnn1-000718|また||Lagi
 mnn1-000719|あとで|後で|Nanti
 mnn1-000720|もうすこし|もう少し|Sedikit lagi
-mnn1-000721|これでおねがいします|これでお願いします|Minta dengan ini
+mnn1-000721|これで||Dengan ini (saat memilih atau membayar)
 mnn1-000722|おつり|お釣り|Uang kembalian
-mnn1-000723|まがります||belok
+mnn1-000723|まがります|曲がります|Berbelok
 mnn1-000724|はじめます||mulai
 mnn1-000725|～かた||cara~
 mnn1-000726|もう～||~lagi
 mnn1-000727|いいですよ||tentu
 mnn1-000728|さあ||mari/ayo
-mnn1-000729|あれ？||ah?/ara? (digunakan ketika menemukan hal-hal aneh atau mengejutkan)
-mnn1-000730|しんごうをみぎへまがってください||Tolong belok kanan di lampu lalu lintas
+mnn1-000729|あれ||Lho (seruan saat terkejut atau heran)
+mnn1-000730|みぎへまがります|右へ曲がります|Belok kanan
 mnn1-000731|おきます||Meletakkan, menaruh (I)
 mnn1-000732|つくります|作ります|Membuat, membangun (I)
 mnn1-000733|うります|売ります|Menjual (I)
@@ -792,9 +792,9 @@ mnn1-000791|みどり|緑|Hijau
 mnn1-000792|どうやって||Dengan cara bagaimana
 mnn1-000793|どの～||Yang mana
 mnn1-000794|どれ||Mana
-mnn1-000795|すごいですね||Hebat ya
-mnn1-000796|いいえ、まだまだです||Tidak, belum memuaskan
-mnn1-000797|おひきだしですか|お引き出しですか|Mau menarik uang?
+mnn1-000795|すごい||Luar biasa (untuk memuji kemampuan)
+mnn1-000796|まだまだ||Masih jauh dari cukup
+mnn1-000797|おひきだし|お引き出し|Penarikan uang (sopan)
 mnn1-000798|まず||Pertama-tama
 mnn1-000799|つぎに|次に|Selanjutnya
 mnn1-000800|きんがく|金額|Jumlah uang
@@ -838,9 +838,9 @@ mnn1-000837|うわぎ|上着|Baju luar, jaket
 mnn1-000838|したぎ|下着|Pakaian dalam
 mnn1-000839|～までに||Sampai dengan (batas waktu)
 mnn1-000840|ですから||Oleh karena itu
-mnn1-000841|どうしましたか||Kenapa? Ada masalah?
+mnn1-000841|どうした||Ada apa (ungkapan akrab)
 mnn1-000842|のど||Kerongkongan
-mnn1-000843|［～が］いたいです|［～が］痛いです|... sakit
+mnn1-000843|いたい|痛い|Sakit; nyeri
 mnn1-000844|かぜ|風邪|Flu, masuk angin
 mnn1-000845|それから||Kemudian
 mnn1-000846|おだいじに||Semoga lekas sembuh
@@ -875,16 +875,16 @@ mnn1-000874|うま|馬|Kuda
 mnn1-000875|インターネット||Internet
 mnn1-000876|とくに|特に|Terutama
 mnn1-000877|へえ||Masa? (saat kagum atau terkejut)
-mnn1-000878|それはおもしろいですね|それは面白いですね|Itu menarik ya
+mnn1-000878|おもしろい|面白い|Menarik; lucu
 mnn1-000879|なかなか||Tidak mudah (diikuti bentuk negatif)
-mnn1-000880|ほんとうですか|本当ですか|Benarkah?
+mnn1-000880|ほんとう|本当|Benar; sungguh
 mnn1-000881|ぜひ||Benar-benar, mesti
 mnn1-000882|ふるさと|故郷|Kampung halaman
 mnn1-000883|けんがくします||meninjau
 mnn1-000884|こくさい||～internasional
 mnn1-000885|ぼくじょう||padang rumput ternak
 mnn1-000886|のぼります|登ります|Mendaki, memanjat (I)
-mnn1-000887|とまります［ホテル］|泊まります|Menginap [di hotel] (I)
+mnn1-000887|とまります|泊まります|Menginap (I)
 mnn1-000888|そうじします|掃除します|Membersihkan ruangan (III)
 mnn1-000889|せんたくします|洗濯します|Mencuci pakaian (III)
 mnn1-000890|れんしゅうします|練習します|Latihan (III)
@@ -914,7 +914,7 @@ mnn1-000913|むり［な］|無理［な］|Mustahil, tidak mungkin
 mnn1-000914|からだにいい|体にいい|Baik untuk kesehatan
 mnn1-000915|ケーキ||Kue
 mnn1-000916|れんしゅう||Latihan
-mnn1-000917|いります［ビザが～］|要る|Butuh, memerlukan [visa] (I)
+mnn1-000917|いります|要ります|Memerlukan (I)
 mnn1-000918|しらべます|調べる|Memeriksa, menyelidiki (II)
 mnn1-000919|なおします|直す|Memperbaiki
 mnn1-000920|しゅうりします|修理する|Perbaikan, servis
@@ -938,13 +938,13 @@ mnn1-000937|どっち||Yang mana, antara dua hal (informal dari どちら)
 mnn1-000938|あのあいだ|あの間|Ketika itu, saat itu
 mnn1-000939|みんなで|皆で|Bersama
 mnn1-000940|～けど||..., tapi (informal dari が)
-mnn1-000941|くにへかえるの？|国へ帰るの？|Apakah Anda akan kembali ke negara Anda?
-mnn1-000942|どうするの？||Apa yang akan kamu lakukan?
-mnn1-000943|どうしようかな||Apa yang harus saya lakukan?
+mnn1-000941|くにへかえる|国へ帰る|Pulang ke negara asal (bentuk biasa)
+mnn1-000942|どうする||Berbuat apa; bagaimana menanganinya (bentuk biasa)
+mnn1-000943|～かな||Kira-kira … (saat bertanya pada diri sendiri)
 mnn1-000944|よかったら||Jika berkenan
 mnn1-000945|いろいろ|色々|Berbagai
 mnn1-000946|このあいだ||tempo hari, beberapa hari yang lalu
-mnn1-000947|おなかがいっぱいです||sudah kenyang
+mnn1-000947|おなかがいっぱい|お腹がいっぱい|Sudah kenyang (santai)
 mnn1-000948|おもいます|思う|Berpikir, saya kira (I)
 mnn1-000949|いいます|言う|Mengatakan, mengucapkan (I)
 mnn1-000950|たります|足りる|Cukup (II)
@@ -976,10 +976,10 @@ mnn1-000975|きっと||Pasti
 mnn1-000976|ほんとうに|本当に|Benar-benar, sungguh
 mnn1-000977|そんなに||Tidak begitu (dipakai dengan negatif)
 mnn1-000978|～について||Tentang ~, mengenai ~
-mnn1-000979|しかたがありません||Apa boleh buat, tidak ada pilihan
-mnn1-000980|しばらくですね|暫くですね|Lama tidak berjumpa
-mnn1-000981|～でものみませんか|～でも飲みませんか|Bagaimana kalau minum ~ atau sesuatu?
-mnn1-000982|みないと．．．|見ないと．．．|Aku harus menontonnya
+mnn1-000979|しかたがない|仕方がない|Tidak ada pilihan lain; apa boleh buat
+mnn1-000980|しばらく||Beberapa waktu; cukup lama
+mnn1-000981|～でも||Misalnya … (saat mengusulkan sesuatu)
+mnn1-000982|みる|見る|Menonton (bentuk kamus)
 mnn1-000983|もちろん|勿論|Tentu saja
 mnn1-000984|うごきます||pindah, bergerak
 mnn1-000985|やめます||berhenti
@@ -995,10 +995,10 @@ mnn1-000994|ゆめ||mimpi
 mnn1-000995|てんさい||jenius
 mnn1-000996|ちきゅう||bumi
 mnn1-000997|つき||Bulan
-mnn1-000998|きます［シャツを～］|着ます|Mengenakan [kemeja, dll.] (II)
-mnn1-000999|はきます［くつを～］||Memakai [sepatu, celana, dll.] (I)
-mnn1-001000|かぶります［ぼうしを～］||Mengenakan [topi, dll.] (I)
-mnn1-001001|かけます［めがねを～］||Memakai [kacamata] (II)
+mnn1-000998|きます|着ます|Mengenakan pakaian di tubuh bagian atas (II)
+mnn1-000999|はきます||Memakai alas kaki atau pakaian bagian bawah (I)
+mnn1-001000|かぶります||Mengenakan sesuatu di kepala (I)
+mnn1-001001|めがねをかけます|眼鏡をかけます|Memakai kacamata (II)
 mnn1-001002|うまれます|生まれます|Dilahirkan (II)
 mnn1-001003|コート||Mantel
 mnn1-001004|スーツ||Setelan jas
@@ -1006,7 +1006,7 @@ mnn1-001005|セーター||Sweter
 mnn1-001006|ぼうし|帽子|Topi
 mnn1-001007|めがね|眼鏡|Kacamata
 mnn1-001008|よく||Sering
-mnn1-001009|おめでとうございます||Selamat (ulang tahun, pernikahan, Tahun Baru, dll.)
+mnn1-001009|おめでとう||Selamat (atas keberhasilan atau peristiwa bahagia)
 mnn1-001010|こちら||Ini (bentuk sopan, setara これ)
 mnn1-001011|やちん|家賃|Uang sewa rumah
 mnn1-001012|うーん||Hmmm...
@@ -1023,9 +1023,9 @@ mnn1-001022|ロボット||Robot
 mnn1-001023|ユーモア||lelucon, humor
 mnn1-001024|つごう||kondisi
 mnn1-001025|えーと||Itu...
-mnn1-001026|おさがしですか||Mencari apa?
+mnn1-001026|さがします|探します|Mencari
 mnn1-001027|では||kalau begitu
-mnn1-001028|ききます［せんせいに～］|聞きます|Bertanya kepada [guru] (I)
+mnn1-001028|～にききます|～に聞きます|Bertanya kepada seseorang (I)
 mnn1-001029|まわします|回します|Memutar (I)
 mnn1-001030|ひきます|引きます|Menarik (I)
 mnn1-001031|かえます|変えます|Mengubah, mengganti (II)
@@ -1033,8 +1033,8 @@ mnn1-001032|さわります|触ります|Menyentuh (I)
 mnn1-001033|でます|出ます|Keluar (II)
 mnn1-001034|うごきます|動きます|Bergerak, bekerja (I)
 mnn1-001035|あるきます|歩きます|Berjalan kaki (I)
-mnn1-001036|わたります［はしを～］|渡ります|Menyeberangi [jembatan] (I)
-mnn1-001037|きをつけます［くるまに～］|気をつけます|Hati-hati [awas mobil], perhatikan (II)
+mnn1-001036|わたります|渡ります|Menyeberang (I)
+mnn1-001037|きをつけます|気をつけます|Berhati-hati; memperhatikan (II)
 mnn1-001038|ひっこしします|引っ越しします|Pindah rumah (III)
 mnn1-001039|でんきや|電気屋|Toko elektronik
 mnn1-001040|～や|～屋|Toko ~
@@ -1054,7 +1054,7 @@ mnn1-001053|［お］しょうがつ|［お］正月|Hari Tahun Baru
 mnn1-001054|ごちそうさま［でした］||Terima kasih atas jamuannya (setelah makan)
 mnn1-001055|たてもの|建物|Bangunan
 mnn1-001056|がいこくじんとうろくしょう|外国人登録証|Kartu pendaftaran orang asing
-mnn1-001057|まがります||belok
+mnn1-001057|かどをまがります|角を曲がります|Berbelok di tikungan
 mnn1-001058|さびしい||sepi, sunyi
 mnn1-001059|［お］ゆ||air panas
 mnn1-001060|なんかいも||berkali-kali
@@ -1081,9 +1081,9 @@ mnn1-001080|ひっこし||pindah rumah
 mnn1-001081|ホームステイ||Homestay
 mnn1-001082|ははのひ||Hari ibu
 mnn1-001083|かんがえます|考えます|Berpikir, mempertimbangkan (II)
-mnn1-001084|つきます［えきに～］|着きます|Tiba [di stasiun] (I)
+mnn1-001084|つきます|着きます|Tiba di tujuan (I)
 mnn1-001085|りゅうがくします|留学します|Belajar di luar negeri (III)
-mnn1-001086|とります［としを～］|取ります|Bertambah [usia], menjadi tua (I)
+mnn1-001086|としをとります|年を取ります|Bertambah usia (I)
 mnn1-001087|いなか|田舎|Pedesaan, kampung halaman
 mnn1-001088|たいしかん|大使館|Kedutaan
 mnn1-001089|グループ||Kelompok, grup
@@ -1093,10 +1093,10 @@ mnn1-001092|もし［～たら］||Jika ~
 mnn1-001093|いくら［～でも］||Berapa pun ~, bahkan jika ~
 mnn1-001094|てんきん|転勤|Pindah tugas (～します: ditransfer ke kantor lain)
 mnn1-001095|こと||Hal (～のこと: hal tentang ~)
-mnn1-001096|いっぱいのみましょう|一杯飲みましょう|Mari kita minum bersama
-mnn1-001097|［いろいろ］おせわになりました|［いろいろ］お世話になりました|Terima kasih atas segala bantuannya; maaf sudah merepotkan
+mnn1-001096|いっぱいのみます|一杯飲みます|Minum segelas
+mnn1-001097|おせわになる|お世話になる|Menerima bantuan atau bimbingan seseorang
 mnn1-001098|がんばります|頑張ります|Semangat, berjuang (I)
-mnn1-001099|どうぞおげんきで|どうぞお元気で|Semoga sehat selalu (perpisahan lama)
+mnn1-001099|おげんきで|お元気で|Jaga kesehatan (saat berpisah)
 mnn1-001100|たります||cukup
 mnn1-001101|ひま||waktu luang
 mnn2-000001|みます||melihat, memeriksa
@@ -1228,7 +1228,7 @@ mnn2-000126|しばらく||sebentar, sementara
 mnn2-000127|たいてい||biasanya / kebanyakan
 mnn2-000128|それに||dan juga
 mnn2-000129|それで||dan, lalu
-mnn2-000130|［ちょっと］おねがいがあるんですが||Minta sesuatu[sebentar]
+mnn2-000130|おねがい|お願い|Permintaan; permohonan
 mnn2-000131|じつは||soalnya/sebenarnya
 mnn2-000132|かいわ||percakapan
 mnn2-000133|うーん||Mmm...
@@ -1268,14 +1268,14 @@ mnn2-000166|えきいん||petugas stasiun
 mnn2-000167|こうばん||pos polisi
 mnn2-000168|スピーチ||pidato
 mnn2-000169|へんじ||jawaban
-mnn2-000170|おさきにどうぞ||silahkan duluan
+mnn2-000170|おさきに|お先に|Lebih dahulu (sopan)
 mnn2-000171|いまのでんしゃ||Kereta tadi
 mnn2-000172|わすれもの||barang yang ketinggalan
 mnn2-000173|このくらい||segini
 mnn2-000174|～がわ||Sebelah~
 mnn2-000175|ポケット||saku, kantong
 mnn2-000176|～へん||Sekitar~
-mnn2-000177|おぼえていません||saya tidak ingat
+mnn2-000177|おぼえています|覚えています|Masih ingat
 mnn2-000178|あみだな||rak bagasi
 mnn2-000179|たしか||kalau tidak salah
 mnn2-000180|［ああ］よかった||[O]Syukur (dipakai ketikata merasa lega)
@@ -1378,7 +1378,7 @@ mnn2-000276|やみます||berhenti
 mnn2-000277|はれます||cerah
 mnn2-000278|くもります||mendung
 mnn2-000279|つづきます||berlangsung
-mnn2-000280|ひきます［かぜを～］||masuk angin
+mnn2-000280|かぜをひきます|風邪をひきます|Terserang flu
 mnn2-000281|ひやします||mendinginkan
 mnn2-000282|こみます||Padat,penuh,macet
 mnn2-000283|すきます||sepi
@@ -1414,7 +1414,7 @@ mnn2-000312|あんなに||begitu
 mnn2-000313|げんき||sehat
 mnn2-000314|い||lambung
 mnn2-000315|ストレス||stress, tegang
-mnn2-000316|それはいけませんね||kurang bagus
+mnn2-000316|いけない||Tidak baik; tidak semestinya
 mnn2-000317|ほしうらない||Horoskop
 mnn2-000318|おうしざ||Taurus
 mnn2-000319|はたらきすぎ||terlalu banyak pekerjaan
@@ -1436,7 +1436,7 @@ mnn2-000334|つたえます||menyampaikan
 mnn2-000335|ちゅういします||berhati-hati
 mnn2-000336|はずします||Meninggalkan
 mnn2-000337|もどります||kembali
-mnn2-000338|あります［でんわが～］||Ada[Telepon]
+mnn2-000338|でんわ|電話|Panggilan telepon
 mnn2-000339|リサイクルします||mendaur ulang
 mnn2-000340|だめ［な］||tidak baik
 mnn2-000341|おなじ||Sama
@@ -1480,14 +1480,14 @@ mnn2-000378|やくそく||janji
 mnn2-000379|ひらく||Buka
 mnn2-000380|むり||mustahil
 mnn2-000381|いない||dalam jangka waktu
-mnn2-000382|［はを］みがきます||Menggosok (gigi)
+mnn2-000382|みがきます|磨きます|Menggosok; menyikat
 mnn2-000383|くみたてます||memasang
 mnn2-000384|おります||melipat
-mnn2-000385|［わすれものに～］きがつきます||Teringat, menyadari(barang tertinggal)
-mnn2-000386|［しょうゆを～］つけます||Membubuhkan kecap asin
-mnn2-000387|［かぎが～］みつかります||(Kunci) ditemukan
+mnn2-000385|きがつきます|気がつきます|Menyadari; memperhatikan
+mnn2-000386|つけます||Membubuhkan atau mencelupkan ke dalam saus
+mnn2-000387|みつかります|見つかります|Ditemukan
 mnn2-000388|しつもんします||bertanya
-mnn2-000389|［かさを～］さします||memakai (payung)
+mnn2-000389|かさをさします|傘をさします|Memakai payung
 mnn2-000390|スポーツクラブ||klub olahraga
 mnn2-000391|［お］しろ||istana
 mnn2-000392|せつめいしょ||petunjuk
@@ -1511,8 +1511,8 @@ mnn2-000409|さどう||upacara teh
 mnn2-000410|おちゃをたてます||Membuat teh pada upacara teh
 mnn2-000411|さきに||duluan
 mnn2-000412|のせます||memuatkan
-mnn2-000413|これでいいですか||boleh begini?
-mnn2-000414|いかがですか||bagaimana？
+mnn2-000413|これで||Dengan cara ini; seperti ini
+mnn2-000414|いかが||Bagaimana (bentuk sopan dari どう)
 mnn2-000415|にがい||pahit
 mnn2-000416|おやこどんぶり||Nasi dengan ayam dan telur (oyakodon)
 mnn2-000417|ざいりょう||bahan
@@ -1522,17 +1522,17 @@ mnn2-000420|～こ||ーBuah(menghitung benda yang kecil)
 mnn2-000421|たまねぎ||bawang bombai
 mnn2-000422|よんぶんのいち|４分の１|Seperempat(1/4)
 mnn2-000423|ちょうみりょう||bumbu
-mnn2-000424|てきとうなおおきさに||ukuran sedang
+mnn2-000424|てきとうな|適当な|Yang sesuai; yang pas
 mnn2-000425|なべ||panci
 mnn2-000426|ひ||Api
 mnn2-000427|ひにかけます||Memasak, memanaskan, menaruh diatas api
 mnn2-000428|にます||merebus
 mnn2-000429|にえます||telah matang
 mnn2-000430|どんぶり||mangkuk
-mnn2-000431|さきます［はなが～］||Mekar (bunga)
-mnn2-000432|かわります［いろが～］||Berubah(warna)
+mnn2-000431|さきます|咲きます|Mekar
+mnn2-000432|かわります|変わります|Berubah
 mnn2-000433|こまります||bingung
-mnn2-000434|つけます［まるを～］||Memberikan, membubuhi [tanda(benar)]
+mnn2-000434|まるをつけます|丸をつけます|Memberi tanda lingkaran
 mnn2-000435|なおります||Sembuh, membaik
 mnn2-000436|クリックします||Klik
 mnn2-000437|にゅうりょくします||mengisi
@@ -1558,7 +1558,7 @@ mnn2-000456|すいはんき||mesin penanak nasi
 mnn2-000457|は||Daun
 mnn2-000458|むかし||dulu
 mnn2-000459|もっと||lebih
-mnn2-000460|これでおわりましょう||Mari kita selesai sampai disini
+mnn2-000460|おわります|終わります|Selesai; berakhir
 mnn2-000461|それなら||kalau begitu
 mnn2-000462|やこうバス||bus malam
 mnn2-000463|さあ||Ya...(ketika kurang mengerti suatu hal)
@@ -1571,11 +1571,11 @@ mnn2-000469|ことわざ||Peribahasa, pepatah
 mnn2-000470|かんけい||hubungan
 mnn2-000471|なかよくします||bergaul dengan akrab
 mnn2-000472|ひつよう［な］||perlu
-mnn2-000473|あいます［じこに～］||Tertimpa (kecelakaan)
+mnn2-000473|じこにあいます|事故に遭います|Mengalami kecelakaan
 mnn2-000474|ちょきんします||menabung
 mnn2-000475|すぎます||Lewat,terlalu/melampaui
-mnn2-000476|なれます［しごとに～］||Terbiasa (dengan tugas/pekerjaan)
-mnn2-000477|くさります［たべものが～］||Busuk (makanan)
+mnn2-000476|なれます|慣れます|Terbiasa
+mnn2-000477|くさります|腐ります|Membusuk
 mnn2-000478|けんどう||kendo (anggar gaya jepang)
 mnn2-000479|じゅうどう||Judo
 mnn2-000480|ラッシュ||keramaian, kesibukan
@@ -1597,7 +1597,7 @@ mnn2-000495|とくべつ［な］||Khusus, spesial/istimewa
 mnn2-000496|していらっしゃいます||Melakukan (Kata Hormat dari しています)
 mnn2-000497|すいえい||renang
 mnn2-000498|ちがいます||Salah, tidak benar
-mnn2-000499|つかっていらっしゃるんですね||Menggunakan~, ya./Memakai~, ya. (Kata hormat dari つかっているんですね)
+mnn2-000499|つかっていらっしゃいます|使っていらっしゃいます|Sedang menggunakan (bentuk hormat dari 使っています)
 mnn2-000500|チャレンジします||menantang
 mnn2-000501|きもち||Sikap
 mnn2-000502|のりもの||kendaraan
@@ -1638,9 +1638,9 @@ mnn2-000536|～じゅう||Seluruh
 mnn2-000537|～せいき||abad ke-
 mnn2-000538|なにご||bahasa apa
 mnn2-000539|だれか||siapa
-mnn2-000540|よかったですね||bagus ya
+mnn2-000540|よかった||Syukurlah (ungkapan lega)
 mnn2-000541|みなさま||Semuamya (K. hormat dari みなさん)
-mnn2-000542|やけます［うちが～］||[rumah] terbakar
+mnn2-000542|やけます|焼けます|Terbakar (bangunan)
 mnn2-000543|そのご||setelah, sesudah
 mnn2-000544|せかいいさん||Situs warisan dunia UNESCO
 mnn2-000545|～のひとつ||Salah satu~
@@ -1659,16 +1659,16 @@ mnn2-000557|しかし||tetapi
 mnn2-000558|そのあと||setelah itu, sesudah itu
 mnn2-000559|いっしょうけんめい||sungguh-sungguh
 mnn2-000560|ねずみ||tikus
-mnn2-000561|いっぴきもいません||Tidak ada seekor pun
-mnn2-000562|さんかします［りょこうに～］||Mengikuti, ikut serta [Perjalanan]
+mnn2-000561|いっぴき|一匹|Seekor (hewan kecil)
+mnn2-000562|さんかします|参加します|Ikut serta; berpartisipasi
 mnn2-000563|そだてます||memelihara
 mnn2-000564|はこびます||mengangkut
 mnn2-000565|にゅういんします||masuk rumah sakit/dirawat di rumah sakit
 mnn2-000566|たいいんします||keluar dari rumah sakit
-mnn2-000567|いれます［でんげんを～］||Menghidupkan [power suply]
-mnn2-000568|きります［でんげんを～］||Mematikan [power suply]
-mnn2-000569|かけます［かぎを～］||Mengunci
-mnn2-000570|つきます［うそを～］||Berbohong
+mnn2-000567|でんげんをいれます|電源を入れます|Menyalakan perangkat
+mnn2-000568|でんげんをきります|電源を切ります|Mematikan perangkat
+mnn2-000569|かぎをかけます|鍵をかけます|Mengunci
+mnn2-000570|うそをつきます||Berbohong
 mnn2-000571|きもちがいい||Rasa enak
 mnn2-000572|きもちがわるい||Rasa tidak enak, jijik
 mnn2-000573|おおきな～||Besar~
@@ -1688,7 +1688,7 @@ mnn2-000586|けんこう||kesehatan
 mnn2-000587|～せい||Buatan~
 mnn2-000588|おととし||2 tahun lalu
 mnn2-000589|［あ］いけない||[Ah] Salah! (ketika bersalah atau gagal)
-mnn2-000590|おさきに［しつれいします］||[Permisi] duluan
+mnn2-000590|しつれいします|失礼します|Permisi (saat pamit)
 mnn2-000591|かいらん||edaran
 mnn2-000592|けんきゅうしつ||Laboratorium/ruang penelitian
 mnn2-000593|きちんと||dengan rapi
@@ -1697,7 +1697,7 @@ mnn2-000595|ほうほう||metode/cara
 mnn2-000596|～という||Dengan judul~
 mnn2-000597|～さつ||ーBuah (kata bantu bilangan untuk menghitung buku, dll.)
 mnn2-000598|はんこ||Cap
-mnn2-000599|おします［はんこを～］||Mengecap, menstempel
+mnn2-000599|はんこをおします|はんこを押します|Membubuhkan stempel
 mnn2-000600|ふたご||anak kembar
 mnn2-000601|しまい||saudara perempuan
 mnn2-000602|ごねんせい|５年生|Kelas 5
@@ -1750,7 +1750,7 @@ mnn2-000648|～ごうしつ||Kamar nomor-
 mnn2-000649|タオル||handuk
 mnn2-000650|せっけん||sabun mandi
 mnn2-000651|おおぜい||banyak
-mnn2-000652|おつかれさまでした||Terimakasih atas kerja samanya. (untuk rekan atau bawahan untuk menghargai tenaga kerja mereka)
+mnn2-000652|おつかれさま|お疲れさま|Terima kasih atas kerja kerasnya
 mnn2-000653|うかがいます||Pergi (Merendahkan diri daari いきます)
 mnn2-000654|とちゅうで||Ditengah
 mnn2-000655|トラック||truk
@@ -1767,12 +1767,12 @@ mnn2-000665|でんとうてき［な］||Secara tradisional
 mnn2-000666|かぞえます||menghitung
 mnn2-000667|はかります||mengukur, menimbang
 mnn2-000668|たしかめます||mengecek
-mnn2-000669|あいます［サイズが～］||Cocok [ukurannya]
+mnn2-000669|あいます|合います|Pas; cocok ukurannya
 mnn2-000670|しゅっぱつします||berangkat
 mnn2-000671|とうちゃくします||tiba
 mnn2-000672|よいます||mabuk
 mnn2-000673|うまくいきます||berhasil dengan baik
-mnn2-000674|でます［もんだいが～］||Diberikan [soal ujian]
+mnn2-000674|もんだいがでます|問題が出ます|Soal muncul dalam ujian
 mnn2-000675|そうだんします||Berkonsultasi, diskusi, berunding
 mnn2-000676|ひつよう［な］||perlu
 mnn2-000677|てんきよほう||prakiraan cuaca
@@ -1793,7 +1793,7 @@ mnn2-000691|ながさ||panjangnya
 mnn2-000692|おもさ||beratnya
 mnn2-000693|たかさ||tingginya
 mnn2-000694|おおきさ||besarnya
-mnn2-000695|［～］びん||[-] Botol
+mnn2-000695|びん|瓶|Botol
 mnn2-000696|～こ||ーBuah (Untuk menghitung benda kecil)
 mnn2-000697|～ほん（～ぽん、～ぼん）||ーBatang (Untuk menghitung benda yang kurus dan panjang)
 mnn2-000698|～はい（ぱい、ばい）||ーCangkir, -gelas (Untuk menghitung cangkir atau gelas, dll)
@@ -1802,7 +1802,7 @@ mnn2-000700|～ミリ||ーMili
 mnn2-000701|～グラム||ーGram
 mnn2-000702|～いじょう||Ke atas~
 mnn2-000703|～いか||Ke bawah~
-mnn2-000704|どうでしょうか||Bagaimana? (sopan dari どうですか)
+mnn2-000704|どう||Bagaimana (saat meminta pendapat)
 mnn2-000705|テスト||tes/ujian
 mnn2-000706|せいせき||nilai
 mnn2-000707|ところで||ngomong-ngomong
@@ -1863,7 +1863,7 @@ mnn2-000761|ひとこと||sepatah kata
 mnn2-000762|～ずつ||Setiap~(ex: setiap sepatah kata, setiap 2 orang, setiap 3 lembar)
 mnn2-000763|ふたり||Pasangan
 mnn2-000764|おたく||Rumah (Kata hormat dari うち atau いえ)
-mnn2-000765|どうぞおしあわせに||Selamat berbahagia!
+mnn2-000765|おしあわせに|お幸せに|Semoga berbahagia (untuk pasangan pengantin)
 mnn2-000766|むかしばなし||Cerita dongeng
 mnn2-000767|ある～||Suatu～
 mnn2-000768|おとこ||laki-laki/pria
@@ -1914,7 +1914,7 @@ mnn2-000812|ある～||sesuatu～
 mnn2-000813|いっしょうけんめい||sungguh-sungguh
 mnn2-000814|なぜ||kenapa
 mnn2-000815|どのくらい||berapa banyak
-mnn2-000816|でます［ボーナスが～］||Diberi [bonus]
+mnn2-000816|ボーナスがでます|ボーナスが出ます|Bonus dibayarkan
 mnn2-000817|はんぶん||setengah
 mnn2-000818|ローン||Kredit, pinjaman
 mnn2-000819|カップめん||mie instan
@@ -1926,14 +1926,14 @@ mnn2-000824|ひろめます||Menyebarluaskan
 mnn2-000825|しじょうちょうさ||riset pemasaran
 mnn2-000826|わります||Membagi
 mnn2-000827|そそぎます||menyiram
-mnn2-000828|ふえます［ゆしゅつが～］||[Ekspor] Bertambah
-mnn2-000829|へります［ゆしゅつが～］||[Ekspor] Berkurang
-mnn2-000830|あがります［ねだんが～］||[Harga] Meningkat
-mnn2-000831|さがります［ねだんが～］||[Harga] Menurun
-mnn2-000832|きれます［ひもが～］||[Tali] Terputus
-mnn2-000833|とれます［ボタンが～］||[Kancing] Terlepas
-mnn2-000834|おちます［にもつが～］||[Barang] terjatuh
-mnn2-000835|なくなります［ガソリンが～］||[Bensin] Habis
+mnn2-000828|ふえます|増えます|Bertambah
+mnn2-000829|へります|減ります|Berkurang
+mnn2-000830|あがります|上がります|Naik; meningkat
+mnn2-000831|さがります|下がります|Turun; menurun
+mnn2-000832|きれます|切れます|Putus (tali dan sejenisnya)
+mnn2-000833|とれます|取れます|Terlepas
+mnn2-000834|おちます|落ちます|Jatuh
+mnn2-000835|なくなります||Habis (persediaan)
 mnn2-000836|へん［な］||Aneh
 mnn2-000837|しあわせ［な］||bahagia
 mnn2-000838|らく［な］||Ringan
@@ -1953,10 +1953,10 @@ mnn2-000851|あやまります||memohon maaf
 mnn2-000852|なきます||menangis
 mnn2-000853|わらいます||tertawa
 mnn2-000854|ねむります||tidur
-mnn2-000855|かわきます［シャツが～］||[kemeja] Mengering
-mnn2-000856|ぬれます［シャツが～］||[kemeja] Basah
+mnn2-000855|かわきます|乾きます|Menjadi kering
+mnn2-000856|ぬれます||Menjadi basah
 mnn2-000857|すべります||Licin, terpeleset
-mnn2-000858|おきます［じこが～］||Terjadi [kecelakaan]
+mnn2-000858|おきます|起きます|Terjadi (peristiwa)
 mnn2-000859|ちょうせつします||mengontrol
 mnn2-000860|あんぜん［な］||aman
 mnn2-000861|きけん［な］||Bahaya
@@ -1976,14 +1976,14 @@ mnn2-000874|シングル||Single
 mnn2-000875|ツイン||Twin
 mnn2-000876|せんたくもの||cucian
 mnn2-000877|ディーブイディー|DVD|DVD
-mnn2-000878|どうなさいますか||Modelnya bagaimana? (hormat)
+mnn2-000878|なさいます||Melakukan (bentuk hormat dari します)
 mnn2-000879|カット||potong rambut
 mnn2-000880|シャンプー||Sampo, keramas
-mnn2-000881|どういうふうになさいますか||Ingin model seperti apa? (sopan)
+mnn2-000881|どういうふうに|どういう風に|Dengan cara seperti apa
 mnn2-000882|ショート||Pendek, potong pendek
-mnn2-000883|～みたいにしてください||Tolong buat seperti~
-mnn2-000884|これでよろしいでしょうか||Bagaimana kalau begini? / begini cocok? (sopan)
-mnn2-000885|［どうも］おつかれさまでした。||Sudah selesai. (diucapkan kepada tamu)
+mnn2-000883|～みたいに||Seperti … (menunjukkan cara)
+mnn2-000884|よろしい||Baik; sesuai (bentuk sopan dari いい)
+mnn2-000885|おつかれさま|お疲れさま|Terima kasih atas waktu dan usaha Anda (setelah layanan selesai)
 mnn2-000886|いやがります||Tidak mau
 mnn2-000887|また||Dan, lalu
 mnn2-000888|うまく||pandai, pintar
@@ -2006,8 +2006,8 @@ mnn2-000904|ひゃくとおばん|１１０番|Nomor telepon polisi saat darurat
 mnn2-000905|ひゃくじゅうきゅうばん|１１９番|Nomor telepon pemadam kebakaran dan penanggulangan bencana saat darurat
 mnn2-000906|きゅうに||mendadak, tiba-tiba
 mnn2-000907|むりに||Dengan paksa
-mnn2-000908|たのしみにしています||menanti dengan senang hati
-mnn2-000909|いじょうです||sekian
+mnn2-000908|たのしみにする|楽しみにする|Menanti dengan antusias
+mnn2-000909|いじょう|以上|Sekian (penutup penjelasan)
 mnn2-000910|かかりいん||Staf, petugas
 mnn2-000911|コース||jalur, jalan, rute
 mnn2-000912|スタート||mulai
@@ -2022,12 +2022,12 @@ mnn2-000920|なります||berbunyi
 mnn2-000921|セットします||memasang, mengatur
 mnn2-000922|わたします||menyerahkan
 mnn2-000923|かえってきます||Pulang, datang kembali
-mnn2-000924|でます［バスが～］||[Bus] Berangkat
-mnn2-000925|とどきます［にもつが～］||[barang] Sampai
-mnn2-000926|にゅうがくします［だいがくに～］||Masuk [universitas]
-mnn2-000927|そつぎょうします［だいがくを～］||Lulus/tamat [dari universitas]
+mnn2-000924|でます|出ます|Berangkat (kendaraan)
+mnn2-000925|とどきます|届きます|Sampai; terkirim
+mnn2-000926|にゅうがくします|入学します|Masuk sekolah atau perguruan tinggi
+mnn2-000927|そつぎょうします|卒業します|Lulus dari sekolah atau perguruan tinggi
 mnn2-000928|やきます||membakar
-mnn2-000929|やけます［パンが～］||[Roti] dibakar
+mnn2-000929|やけます|焼けます|Matang dipanggang
 mnn2-000930|るす||Ketidak adaan, tidak ada di rumah
 mnn2-000931|たくはいびん||Titipan kilat
 mnn2-000932|げんいん||sebab
@@ -2036,13 +2036,13 @@ mnn2-000934|～のところ||Tempat~
 mnn2-000935|はんとし||setengah tahun
 mnn2-000936|ちょうど||Pas, tepat
 mnn2-000937|たったいま||Baru saja (bentuk lampau, hal yang sudah selesai dilakukan)
-mnn2-000938|いまいいですか||Sekarang boleh mengganggu?/sekarang boleh? tidak terganggu?
+mnn2-000938|いま|今|Sekarang; saat ini
 mnn2-000939|ガスサービスセンター||pusat pelayanan gas
 mnn2-000940|ガスレンジ||kompor gas
 mnn2-000941|ぐあい||Kondisi, keadaan
-mnn2-000942|もうしわけありません||Maaf.
-mnn2-000943|どちらさまでしょうか||Atas nama siapa?
-mnn2-000944|おまたせしました||Maaf lama menunggu
+mnn2-000942|もうしわけない|申し訳ない|Sangat menyesal; merasa bersalah
+mnn2-000943|どちらさま|どちら様|Siapa (sangat sopan)
+mnn2-000944|またせます|待たせます|Membuat seseorang menunggu
 mnn2-000945|むかいます||Menuju
 mnn2-000946|ついています||mujur, untung
 mnn2-000947|ゆか||lantai
@@ -2051,12 +2051,12 @@ mnn2-000949|ベル||Bel
 mnn2-000950|なります||berbunyi
 mnn2-000951|あわてて||Tergesa-gesa
 mnn2-000952|じゅんばんに||Sesuai dengan urutan
-mnn2-000953|ふきます［かぜが～］||[angin] bertiup
-mnn2-000954|もえます［ごみが～］||[sampah] terbakar
+mnn2-000953|ふきます|吹きます|Bertiup
+mnn2-000954|もえます|燃えます|Terbakar; menyala
 mnn2-000955|なくなります||Meninggal dunia (kata tidak langsung untuk しにます)
-mnn2-000956|あつまります［ひとが～］||[Orang] Berkumpul
-mnn2-000957|わかれます［ひとが～］||[Orang] berpisah
-mnn2-000958|します［おと・こえが～］［あじが～］［においが～］||Dalam keadaan [berbunyi/bersuara][terasa][berbau]
+mnn2-000956|あつまります|集まります|Berkumpul
+mnn2-000957|わかれます|別れます|Berpisah
+mnn2-000958|～がします||Terdengar (suara), terasa (rasa), atau tercium (bau)
 mnn2-000959|きびしい||Keras, berat
 mnn2-000960|ひどい||kejam/keterlaluan
 mnn2-000961|こわい||takut, menakutkan
@@ -2094,8 +2094,8 @@ mnn2-000992|せいと||murid
 mnn2-000993|ファイル||Map, file
 mnn2-000994|じゆうに||dengan bebas
 mnn2-000995|～かん||Selama~
-mnn2-000996|いいことですね||bagus ya
-mnn2-000997|おいそがしいですか||Apakah sibuk? (ketika mengajak bicara kepada orang yang berpangkat tinggi)
+mnn2-000996|いいこと||Hal yang baik
+mnn2-000997|おいそがしい|お忙しい|Sibuk (bentuk hormat)
 mnn2-000998|えいぎょう||Perdagangan
 mnn2-000999|それまでに||sebelumnya
 mnn2-001000|かまいません||Tidak Apa apa / Boleh
@@ -2106,15 +2106,15 @@ mnn2-001004|～パーセント||ーPersen
 mnn2-001005|そのつぎ||Yang berikut
 mnn2-001006|しゅうじ||Kaligrafi
 mnn2-001007|りようします||menggunakan
-mnn2-001008|つとめます［かいしゃに～］||Bekerja [di perusahaan]
-mnn2-001009|かけます［いすに～］||Duduk [di kursi]
+mnn2-001008|つとめます|勤めます|Bekerja di suatu instansi atau perusahaan
+mnn2-001009|いすにかけます|椅子に掛けます|Duduk di kursi
 mnn2-001010|すごします||Melewatkan, menghabiskan waktu
 mnn2-001011|いらっしゃいます||Ada, pergi, datang (hormat dari います、いきます、きます)
 mnn2-001012|めしあがります||Makan, minum (kata hormat dari たべます、のみます)
 mnn2-001013|おっしゃいます||Berkata (kata hormat dari いいます)
 mnn2-001014|なさいます||Melakukan (Kata hormat dari します)
 mnn2-001015|ごらんになります||Melihat (Kata hormat dari みます)
-mnn2-001016|ごぞんじです||Mengetahui( kata hormat dari しっています)
+mnn2-001016|ごぞんじ|ご存じ|Tahu; kenal (bentuk hormat)
 mnn2-001017|あいさつ||Salam
 mnn2-001018|りょかん||penginapan ala jepang
 mnn2-001019|バスてい||halte bus
@@ -2124,8 +2124,8 @@ mnn2-001022|たまに||kadang-kadang
 mnn2-001023|どなたでも||Siapa saja (kata hormat dari だれでも)
 mnn2-001024|～といいます||Bernama~
 mnn2-001025|～ねん～くみ||Kelas-
-mnn2-001026|だします［ねつを～］||Menjadi (demam)
-mnn2-001027|よろしくおつたえください||tolong sampaikan salam saya
+mnn2-001026|ねつをだします|熱を出します|Mengalami demam
+mnn2-001027|つたえます|伝えます|Menyampaikan pesan atau salam
 mnn2-001028|しつれいいたします||Permisi. (merendahkan diri dari しつれいします)
 mnn2-001029|けいれき||riwayat hidup, CV
 mnn2-001030|いがくぶ||Fakultas kedokteran
@@ -2147,12 +2147,12 @@ mnn2-001045|きんちょうします||Tegang
 mnn2-001046|しょうきん||hadiah uang
 mnn2-001047|きりん||jerapah
 mnn2-001048|ころ||Ketika (ex: Ketika anak, Ketika mahasiswa)
-mnn2-001049|かないます［ゆめが～］||[impian] terkabul
+mnn2-001049|かないます|叶います|Terkabul; terwujud
 mnn2-001050|おうえんします||mendukung
 mnn2-001051|こころから||Dari segenap hati
 mnn2-001052|かんしゃします||berterima kasih
 mnn2-001053|おれい||ucapan terima kasih
-mnn2-001054|おげんきでいらっしゃいますか||Bagaimana kabarnya? (Kata hormat dari おげんきですか)
+mnn2-001054|おげんき|お元気|Sehat; baik-baik saja (bentuk hormat)
 mnn2-001055|めいわくをかけます||Mengganggu
 mnn2-001056|いかします||Menggunakan (ex: menggunakan pengalaman)
 jft-000001|さかな|魚|ikan
@@ -2420,7 +2420,7 @@ jft-000262|あつい|暑い|panas
 jft-000263|かえります|帰ります|pulang
 jft-000264|よやくします|予約します|memesan
 jft-000265|うんてんします|運転します|mengendarai
-jft-000266|～ちゅう／～じゅう|～中|sedang/dalam〜
+jft-000266|～ちゅう／～じゅう|～中|Sedang berlangsung (ちゅう); sepanjang waktu atau seluruh wilayah (じゅう)
 jft-000267|りょこうちゅう|旅行中|sedang jalan jalan
 jft-000268|かんこうち|観光地|tempat wisata
 jft-000269|じょせい|女性|perempuan
@@ -2580,7 +2580,7 @@ jft-000422|けいけん|経験|pengalaman
 jft-000423|しんせつ|親切|ramah, baik hati
 jft-000424|すわります|座ります|duduk
 jft-000425|たちます|立ちます|berdiri
-jft-000426|～かん（じんせいかん）|～観|pandangan~ (pandangan hidup)
+jft-000426|～かん|～観|Pandangan terhadap sesuatu
 jft-000427|やく～|約～|sekitar / kira-kira
 jft-000428|けいかく|計画|rencana
 jft-000429|じしん|自信|percaya diri
@@ -2602,7 +2602,7 @@ jft-000444|さいきん|最近|akhir-akhir ini
 jft-000445|さいこう|最高|terbaik
 jft-000446|しゅっせき|出席|hadir
 jft-000447|しょうたい|招待|undangan
-jft-000448|～あう（しりあう）|～合う（知り合う）|〜cocok (kenal mengenal)
+jft-000448|～あう|～合う|Saling melakukan sesuatu
 jft-000449|しゃかいじん|社会人|anggota masyarakat
 jft-000450|しょくば|職場|tempat kerja
 jft-000451|きゅうりょう|給料|gaji

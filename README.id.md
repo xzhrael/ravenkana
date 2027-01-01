@@ -31,7 +31,9 @@
 
 Semua 3.522 kartu Study punya contoh kalimat **Reibun** di belakang. Coba kartu pertama di [Kotoba JFT](https://xzhrael.github.io/ravenkana/kotoba/jft-basic/study/). Ketuk pengeras suara untuk mendengar 魚 (*sakana*). Balik kartu, pilih **Reibun**, lalu ketuk pengeras suara untuk mendengar 魚を焼きます。(*Saya memanggang ikan.*). Tombol kura-kura memutar kalimat itu lebih pelan. Pilih **Meaning** agar kedua tombol kembali memutar kosakata.
 
-Kartu-kartu ini memakai 1.887 pasang rekaman normal dan pelan. Saat kamu membuka contoh dalam keadaan online, browser menyimpan kedua rekamannya jika ruang penyimpanan cukup. Tunggu sampai keduanya selesai dimuat sebelum beralih ke mode offline.
+Kotoba mencakup kata, gabungan kata yang lazim, dan ungkapan tetap. Contohnya, kartu **右へ曲がります** (belok kanan) punya Reibun **次の信号を右へ曲がってください。** (Tolong belok kanan di lampu lalu lintas berikutnya.)
+
+Kartu-kartu ini memakai 1.905 pasang rekaman normal dan pelan. Saat kamu membuka contoh dalam keadaan online, browser menyimpan kedua rekamannya jika ruang penyimpanan cukup. Tunggu sampai keduanya selesai dimuat sebelum beralih ke mode offline.
 
 **Practice** mengacak kartu pilihanmu. Pilih **Again** untuk mengulangi kartu atau **Got it** untuk melanjutkan. Centang hijau menandai bab atau set yang seluruh kartunya kamu jawab dengan benar pada percobaan pertama.
 
@@ -118,6 +120,8 @@ GitHub Actions memindai riwayat Git dan hasil build dengan Gitleaks, menjalankan
 Pertahankan `data/legacy-layout.json` sesuai versi `1872a67`. Build membuat `data/layout.json` dari `data/card-ids.txt` (`id|kana|kanji|arti`). Saat mengoreksi kata, pertahankan ID. Gunakan nomor baru berurutan per koleksi. Tandai kartu yang dihapus dengan `id|||`. Baris identik mengikuti urutan daftar ID.
 
 Generator membandingkan masukan dengan `data/audio-inputs.json`. Commit berkas ini bersama rekaman yang berubah. Gunakan `--force` hanya untuk perekaman ulang yang disengaja. Perubahan kode dan terjemahan tidak perlu sintesis.
+
+Pertahankan `data/legacy-audio.json` sesuai versi `9835566`. Build membandingkan rekaman per bab dengan hash tersebut agar cache audio yang masih sesuai tetap bisa dipakai. Buka bab yang diperbarui sekali saat online untuk menyimpan audio kedua kecepatan.
 
 ## Kredit
 

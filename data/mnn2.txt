@@ -130,7 +130,7 @@
 たいてい||biasanya / kebanyakan
 それに||dan juga
 それで||dan, lalu
-［ちょっと］おねがいがあるんですが||Minta sesuatu[sebentar]|[chotto] onegai ga arun desu ga
+おねがい|お願い|Permintaan; permohonan
 じつは||soalnya/sebenarnya|jitsu wa
 かいわ||percakapan
 うーん||Mmm...
@@ -171,14 +171,14 @@
 こうばん||pos polisi
 スピーチ||pidato
 へんじ||jawaban
-おさきにどうぞ||silahkan duluan
+おさきに|お先に|Lebih dahulu (sopan)
 いまのでんしゃ||Kereta tadi
 わすれもの||barang yang ketinggalan
 このくらい||segini
 ～がわ||Sebelah~
 ポケット||saku, kantong
 ～へん||Sekitar~
-おぼえていません||saya tidak ingat
+おぼえています|覚えています|Masih ingat|oboete imasu
 あみだな||rak bagasi
 たしか||kalau tidak salah
 ［ああ］よかった||[O]Syukur (dipakai ketikata merasa lega)
@@ -284,7 +284,7 @@
 はれます||cerah
 くもります||mendung
 つづきます||berlangsung
-ひきます［かぜを～］||masuk angin
+かぜをひきます|風邪をひきます|Terserang flu|kaze o hikimasu
 ひやします||mendinginkan
 こみます||Padat,penuh,macet
 すきます||sepi
@@ -320,7 +320,7 @@
 げんき||sehat
 い||lambung
 ストレス||stress, tegang
-それはいけませんね||kurang bagus|sore wa ikemasen ne
+いけない||Tidak baik; tidak semestinya
 ほしうらない||Horoskop
 おうしざ||Taurus
 はたらきすぎ||terlalu banyak pekerjaan
@@ -343,7 +343,7 @@
 ちゅういします||berhati-hati
 はずします||Meninggalkan
 もどります||kembali
-あります［でんわが～］||Ada[Telepon]
+でんわ|電話|Panggilan telepon
 リサイクルします||mendaur ulang
 だめ［な］||tidak baik
 おなじ||Sama
@@ -388,14 +388,14 @@
 むり||mustahil
 いない||dalam jangka waktu
 @34
-［はを］みがきます||Menggosok (gigi)|[ha o] migakimasu
+みがきます|磨きます|Menggosok; menyikat
 くみたてます||memasang
 おります||melipat
-［わすれものに～］きがつきます||Teringat, menyadari(barang tertinggal)
-［しょうゆを～］つけます||Membubuhkan kecap asin
-［かぎが～］みつかります||(Kunci) ditemukan
+きがつきます|気がつきます|Menyadari; memperhatikan|ki ga tsukimasu
+つけます||Membubuhkan atau mencelupkan ke dalam saus
+みつかります|見つかります|Ditemukan
 しつもんします||bertanya
-［かさを～］さします||memakai (payung)
+かさをさします|傘をさします|Memakai payung|kasa o sashimasu
 スポーツクラブ||klub olahraga
 ［お］しろ||istana
 せつめいしょ||petunjuk
@@ -419,8 +419,8 @@
 おちゃをたてます||Membuat teh pada upacara teh
 さきに||duluan
 のせます||memuatkan
-これでいいですか||boleh begini?
-いかがですか||bagaimana？
+これで||Dengan cara ini; seperti ini|kore de
+いかが||Bagaimana (bentuk sopan dari どう)
 にがい||pahit
 おやこどんぶり||Nasi dengan ayam dan telur (oyakodon)
 ざいりょう||bahan
@@ -430,7 +430,7 @@
 たまねぎ||bawang bombai
 よんぶんのいち|４分の１|Seperempat(1/4)
 ちょうみりょう||bumbu
-てきとうなおおきさに||ukuran sedang
+てきとうな|適当な|Yang sesuai; yang pas|tekitou na
 なべ||panci
 ひ||Api
 ひにかけます||Memasak, memanaskan, menaruh diatas api
@@ -438,10 +438,10 @@
 にえます||telah matang
 どんぶり||mangkuk
 @35
-さきます［はなが～］||Mekar (bunga)
-かわります［いろが～］||Berubah(warna)
+さきます|咲きます|Mekar
+かわります|変わります|Berubah
 こまります||bingung
-つけます［まるを～］||Memberikan, membubuhi [tanda(benar)]
+まるをつけます|丸をつけます|Memberi tanda lingkaran|maru o tsukemasu
 なおります||Sembuh, membaik
 クリックします||Klik
 にゅうりょくします||mengisi
@@ -467,7 +467,7 @@
 は||Daun
 むかし||dulu
 もっと||lebih
-これでおわりましょう||Mari kita selesai sampai disini
+おわります|終わります|Selesai; berakhir
 それなら||kalau begitu
 やこうバス||bus malam
 さあ||Ya...(ketika kurang mengerti suatu hal)
@@ -481,11 +481,11 @@
 なかよくします||bergaul dengan akrab
 ひつよう［な］||perlu
 @36
-あいます［じこに～］||Tertimpa (kecelakaan)
+じこにあいます|事故に遭います|Mengalami kecelakaan|jiko ni aimasu
 ちょきんします||menabung
 すぎます||Lewat,terlalu/melampaui
-なれます［しごとに～］||Terbiasa (dengan tugas/pekerjaan)
-くさります［たべものが～］||Busuk (makanan)
+なれます|慣れます|Terbiasa
+くさります|腐ります|Membusuk
 けんどう||kendo (anggar gaya jepang)
 じゅうどう||Judo
 ラッシュ||keramaian, kesibukan
@@ -507,7 +507,7 @@
 していらっしゃいます||Melakukan (Kata Hormat dari しています)
 すいえい||renang
 ちがいます||Salah, tidak benar
-つかっていらっしゃるんですね||Menggunakan~, ya./Memakai~, ya. (Kata hormat dari つかっているんですね)|tsukatte irassharun desu ne
+つかっていらっしゃいます|使っていらっしゃいます|Sedang menggunakan (bentuk hormat dari 使っています)|tsukatte irasshaimasu
 チャレンジします||menantang
 きもち||Sikap
 のりもの||kendaraan
@@ -549,9 +549,9 @@
 ～せいき||abad ke-
 なにご||bahasa apa
 だれか||siapa
-よかったですね||bagus ya
+よかった||Syukurlah (ungkapan lega)
 みなさま||Semuamya (K. hormat dari みなさん)
-やけます［うちが～］||[rumah] terbakar
+やけます|焼けます|Terbakar (bangunan)
 そのご||setelah, sesudah
 せかいいさん||Situs warisan dunia UNESCO
 ～のひとつ||Salah satu~
@@ -570,17 +570,17 @@
 そのあと||setelah itu, sesudah itu
 いっしょうけんめい||sungguh-sungguh
 ねずみ||tikus
-いっぴきもいません||Tidak ada seekor pun|ippiki mo imasen
+いっぴき|一匹|Seekor (hewan kecil)
 @38
-さんかします［りょこうに～］||Mengikuti, ikut serta [Perjalanan]
+さんかします|参加します|Ikut serta; berpartisipasi
 そだてます||memelihara
 はこびます||mengangkut
 にゅういんします||masuk rumah sakit/dirawat di rumah sakit
 たいいんします||keluar dari rumah sakit
-いれます［でんげんを～］||Menghidupkan [power suply]
-きります［でんげんを～］||Mematikan [power suply]
-かけます［かぎを～］||Mengunci
-つきます［うそを～］||Berbohong
+でんげんをいれます|電源を入れます|Menyalakan perangkat|dengen o iremasu
+でんげんをきります|電源を切ります|Mematikan perangkat|dengen o kirimasu
+かぎをかけます|鍵をかけます|Mengunci|kagi o kakemasu
+うそをつきます||Berbohong|uso o tsukimasu
 きもちがいい||Rasa enak
 きもちがわるい||Rasa tidak enak, jijik
 おおきな～||Besar~
@@ -600,7 +600,7 @@
 ～せい||Buatan~
 おととし||2 tahun lalu
 ［あ］いけない||[Ah] Salah! (ketika bersalah atau gagal)
-おさきに［しつれいします］||[Permisi] duluan
+しつれいします|失礼します|Permisi (saat pamit)|shitsurei shimasu
 かいらん||edaran
 けんきゅうしつ||Laboratorium/ruang penelitian
 きちんと||dengan rapi
@@ -609,7 +609,7 @@
 ～という||Dengan judul~
 ～さつ||ーBuah (kata bantu bilangan untuk menghitung buku, dll.)
 はんこ||Cap
-おします［はんこを～］||Mengecap, menstempel
+はんこをおします|はんこを押します|Membubuhkan stempel|hanko o oshimasu
 ふたご||anak kembar
 しまい||saudara perempuan
 ごねんせい|５年生|Kelas 5
@@ -663,7 +663,7 @@
 タオル||handuk
 せっけん||sabun mandi
 おおぜい||banyak
-おつかれさまでした||Terimakasih atas kerja samanya. (untuk rekan atau bawahan untuk menghargai tenaga kerja mereka)
+おつかれさま|お疲れさま|Terima kasih atas kerja kerasnya
 うかがいます||Pergi (Merendahkan diri daari いきます)
 とちゅうで||Ditengah
 トラック||truk
@@ -681,12 +681,12 @@
 かぞえます||menghitung
 はかります||mengukur, menimbang
 たしかめます||mengecek
-あいます［サイズが～］||Cocok [ukurannya]
+あいます|合います|Pas; cocok ukurannya
 しゅっぱつします||berangkat
 とうちゃくします||tiba
 よいます||mabuk
 うまくいきます||berhasil dengan baik
-でます［もんだいが～］||Diberikan [soal ujian]
+もんだいがでます|問題が出ます|Soal muncul dalam ujian|mondai ga demasu
 そうだんします||Berkonsultasi, diskusi, berunding
 ひつよう［な］||perlu
 てんきよほう||prakiraan cuaca
@@ -707,7 +707,7 @@
 おもさ||beratnya
 たかさ||tingginya
 おおきさ||besarnya
-［～］びん||[-] Botol
+びん|瓶|Botol
 ～こ||ーBuah (Untuk menghitung benda kecil)
 ～ほん（～ぽん、～ぼん）||ーBatang (Untuk menghitung benda yang kurus dan panjang)
 ～はい（ぱい、ばい）||ーCangkir, -gelas (Untuk menghitung cangkir atau gelas, dll)
@@ -716,7 +716,7 @@
 ～グラム||ーGram
 ～いじょう||Ke atas~
 ～いか||Ke bawah~
-どうでしょうか||Bagaimana? (sopan dari どうですか)
+どう||Bagaimana (saat meminta pendapat)
 テスト||tes/ujian
 せいせき||nilai
 ところで||ngomong-ngomong
@@ -778,7 +778,7 @@
 ～ずつ||Setiap~(ex: setiap sepatah kata, setiap 2 orang, setiap 3 lembar)
 ふたり||Pasangan
 おたく||Rumah (Kata hormat dari うち atau いえ)
-どうぞおしあわせに||Selamat berbahagia!
+おしあわせに|お幸せに|Semoga berbahagia (untuk pasangan pengantin)|oshiawase ni
 むかしばなし||Cerita dongeng
 ある～||Suatu～
 おとこ||laki-laki/pria
@@ -830,7 +830,7 @@
 いっしょうけんめい||sungguh-sungguh
 なぜ||kenapa
 どのくらい||berapa banyak
-でます［ボーナスが～］||Diberi [bonus]
+ボーナスがでます|ボーナスが出ます|Bonus dibayarkan|boonasu ga demasu
 はんぶん||setengah
 ローン||Kredit, pinjaman
 カップめん||mie instan
@@ -843,14 +843,14 @@
 わります||Membagi
 そそぎます||menyiram
 @43
-ふえます［ゆしゅつが～］||[Ekspor] Bertambah
-へります［ゆしゅつが～］||[Ekspor] Berkurang
-あがります［ねだんが～］||[Harga] Meningkat
-さがります［ねだんが～］||[Harga] Menurun
-きれます［ひもが～］||[Tali] Terputus
-とれます［ボタンが～］||[Kancing] Terlepas
-おちます［にもつが～］||[Barang] terjatuh
-なくなります［ガソリンが～］||[Bensin] Habis
+ふえます|増えます|Bertambah
+へります|減ります|Berkurang
+あがります|上がります|Naik; meningkat
+さがります|下がります|Turun; menurun
+きれます|切れます|Putus (tali dan sejenisnya)
+とれます|取れます|Terlepas
+おちます|落ちます|Jatuh
+なくなります||Habis (persediaan)
 へん［な］||Aneh
 しあわせ［な］||bahagia
 らく［な］||Ringan
@@ -871,10 +871,10 @@
 なきます||menangis
 わらいます||tertawa
 ねむります||tidur
-かわきます［シャツが～］||[kemeja] Mengering
-ぬれます［シャツが～］||[kemeja] Basah
+かわきます|乾きます|Menjadi kering
+ぬれます||Menjadi basah
 すべります||Licin, terpeleset
-おきます［じこが～］||Terjadi [kecelakaan]
+おきます|起きます|Terjadi (peristiwa)
 ちょうせつします||mengontrol
 あんぜん［な］||aman
 きけん［な］||Bahaya
@@ -894,14 +894,14 @@
 ツイン||Twin
 せんたくもの||cucian
 ディーブイディー|DVD|DVD
-どうなさいますか||Modelnya bagaimana? (hormat)
+なさいます||Melakukan (bentuk hormat dari します)
 カット||potong rambut
 シャンプー||Sampo, keramas
-どういうふうになさいますか||Ingin model seperti apa? (sopan)|dou iu fuu ni nasaimasu ka
+どういうふうに|どういう風に|Dengan cara seperti apa|dou iu fuu ni
 ショート||Pendek, potong pendek
-～みたいにしてください||Tolong buat seperti~
-これでよろしいでしょうか||Bagaimana kalau begini? / begini cocok? (sopan)
-［どうも］おつかれさまでした。||Sudah selesai. (diucapkan kepada tamu)
+～みたいに||Seperti … (menunjukkan cara)|~ mitai ni
+よろしい||Baik; sesuai (bentuk sopan dari いい)
+おつかれさま|お疲れさま|Terima kasih atas waktu dan usaha Anda (setelah layanan selesai)
 いやがります||Tidak mau
 また||Dan, lalu
 うまく||pandai, pintar
@@ -925,8 +925,8 @@
 ひゃくじゅうきゅうばん|１１９番|Nomor telepon pemadam kebakaran dan penanggulangan bencana saat darurat
 きゅうに||mendadak, tiba-tiba
 むりに||Dengan paksa
-たのしみにしています||menanti dengan senang hati
-いじょうです||sekian
+たのしみにする|楽しみにする|Menanti dengan antusias|tanoshimi ni suru
+いじょう|以上|Sekian (penutup penjelasan)
 かかりいん||Staf, petugas
 コース||jalur, jalan, rute
 スタート||mulai
@@ -942,12 +942,12 @@
 @46
 わたします||menyerahkan
 かえってきます||Pulang, datang kembali
-でます［バスが～］||[Bus] Berangkat
-とどきます［にもつが～］||[barang] Sampai
-にゅうがくします［だいがくに～］||Masuk [universitas]
-そつぎょうします［だいがくを～］||Lulus/tamat [dari universitas]
+でます|出ます|Berangkat (kendaraan)
+とどきます|届きます|Sampai; terkirim
+にゅうがくします|入学します|Masuk sekolah atau perguruan tinggi
+そつぎょうします|卒業します|Lulus dari sekolah atau perguruan tinggi
 やきます||membakar
-やけます［パンが～］||[Roti] dibakar
+やけます|焼けます|Matang dipanggang
 るす||Ketidak adaan, tidak ada di rumah
 たくはいびん||Titipan kilat
 げんいん||sebab
@@ -956,13 +956,13 @@
 はんとし||setengah tahun
 ちょうど||Pas, tepat
 たったいま||Baru saja (bentuk lampau, hal yang sudah selesai dilakukan)
-いまいいですか||Sekarang boleh mengganggu?/sekarang boleh? tidak terganggu?
+いま|今|Sekarang; saat ini
 ガスサービスセンター||pusat pelayanan gas
 ガスレンジ||kompor gas
 ぐあい||Kondisi, keadaan
-もうしわけありません||Maaf.
-どちらさまでしょうか||Atas nama siapa?
-おまたせしました||Maaf lama menunggu
+もうしわけない|申し訳ない|Sangat menyesal; merasa bersalah|moushiwake nai
+どちらさま|どちら様|Siapa (sangat sopan)|dochira sama
+またせます|待たせます|Membuat seseorang menunggu
 むかいます||Menuju
 ついています||mujur, untung
 ゆか||lantai
@@ -972,12 +972,12 @@
 あわてて||Tergesa-gesa
 じゅんばんに||Sesuai dengan urutan
 @47
-ふきます［かぜが～］||[angin] bertiup
-もえます［ごみが～］||[sampah] terbakar
+ふきます|吹きます|Bertiup
+もえます|燃えます|Terbakar; menyala
 なくなります||Meninggal dunia (kata tidak langsung untuk しにます)
-あつまります［ひとが～］||[Orang] Berkumpul
-わかれます［ひとが～］||[Orang] berpisah
-します［おと・こえが～］［あじが～］［においが～］||Dalam keadaan [berbunyi/bersuara][terasa][berbau]|shimasu [oto / koe ga ~] [aji ga ~] [nioi ga ~]
+あつまります|集まります|Berkumpul
+わかれます|別れます|Berpisah
+～がします||Terdengar (suara), terasa (rasa), atau tercium (bau)|~ ga shimasu
 きびしい||Keras, berat
 ひどい||kejam/keterlaluan
 こわい||takut, menakutkan
@@ -1016,8 +1016,8 @@
 ファイル||Map, file
 じゆうに||dengan bebas
 ～かん||Selama~
-いいことですね||bagus ya
-おいそがしいですか||Apakah sibuk? (ketika mengajak bicara kepada orang yang berpangkat tinggi)
+いいこと||Hal yang baik|ii koto
+おいそがしい|お忙しい|Sibuk (bentuk hormat)
 えいぎょう||Perdagangan
 それまでに||sebelumnya
 かまいません||Tidak Apa apa / Boleh
@@ -1029,15 +1029,15 @@
 しゅうじ||Kaligrafi
 りようします||menggunakan
 @49
-つとめます［かいしゃに～］||Bekerja [di perusahaan]
-かけます［いすに～］||Duduk [di kursi]
+つとめます|勤めます|Bekerja di suatu instansi atau perusahaan
+いすにかけます|椅子に掛けます|Duduk di kursi|isu ni kakemasu
 すごします||Melewatkan, menghabiskan waktu
 いらっしゃいます||Ada, pergi, datang (hormat dari います、いきます、きます)
 めしあがります||Makan, minum (kata hormat dari たべます、のみます)
 おっしゃいます||Berkata (kata hormat dari いいます)
 なさいます||Melakukan (Kata hormat dari します)
 ごらんになります||Melihat (Kata hormat dari みます)
-ごぞんじです||Mengetahui( kata hormat dari しっています)
+ごぞんじ|ご存じ|Tahu; kenal (bentuk hormat)
 あいさつ||Salam
 りょかん||penginapan ala jepang
 バスてい||halte bus
@@ -1047,8 +1047,8 @@
 どなたでも||Siapa saja (kata hormat dari だれでも)
 ～といいます||Bernama~
 ～ねん～くみ||Kelas-
-だします［ねつを～］||Menjadi (demam)
-よろしくおつたえください||tolong sampaikan salam saya
+ねつをだします|熱を出します|Mengalami demam|netsu o dashimasu
+つたえます|伝えます|Menyampaikan pesan atau salam
 しつれいいたします||Permisi. (merendahkan diri dari しつれいします)
 けいれき||riwayat hidup, CV
 いがくぶ||Fakultas kedokteran
@@ -1071,11 +1071,11 @@
 しょうきん||hadiah uang
 きりん||jerapah
 ころ||Ketika (ex: Ketika anak, Ketika mahasiswa)
-かないます［ゆめが～］||[impian] terkabul
+かないます|叶います|Terkabul; terwujud
 おうえんします||mendukung
 こころから||Dari segenap hati
 かんしゃします||berterima kasih
 おれい||ucapan terima kasih
-おげんきでいらっしゃいますか||Bagaimana kabarnya? (Kata hormat dari おげんきですか)|ogenki de irasshaimasu ka
+おげんき|お元気|Sehat; baik-baik saja (bentuk hormat)
 めいわくをかけます||Mengganggu
 いかします||Menggunakan (ex: menggunakan pengalaman)

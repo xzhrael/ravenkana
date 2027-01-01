@@ -1,4 +1,5 @@
 import { renderLibrary, sources, type Word } from "./App";
+import audioVersions from "../data/audio-versions.json";
 import { createCard } from "./Flashcard";
 import { installPullRefresh } from "./pullRefresh";
 import { record, dueCards, enabled, roundSize } from "./review";
@@ -495,6 +496,10 @@ function startPractice(chs: number[], review?: Card[] | null, custom?: Card[]) {
   open();
 }
 let returnFocus: HTMLElement | null = null;
+function audioURL(file: string) {
+  const versions: Record<string, string> = audioVersions;
+  return `audio/${file}.mp3?v=${versions[file] ?? "himari"}`;
+}
 function open() {
   navigation++;
   const session = S;
@@ -526,7 +531,7 @@ function open() {
   show("session");
   prepareAudio(
     [...groups].flatMap((file) =>
-      [file, file.replace(/ch(\d+)$/, "sl$1")].map((f) => `audio/${f}.mp3?v=himari`),
+      [file, file.replace(/ch(\d+)$/, "sl$1")].map(audioURL),
     ),
     () => view !== "session" || S !== session || session.over === true,
   );
@@ -933,7 +938,7 @@ async function speak(btn: HTMLElement, word?: Word) {
       if (buffers.size >= 6) buffers.delete(buffers.keys().next().value!);
       buffers.set(
         file,
-        fetch(`audio/${file}.mp3?v=himari`)
+        fetch(audioURL(file))
           .then((r) => {
             if (!r.ok) throw Error(String(r.status));
             return r.arrayBuffer();

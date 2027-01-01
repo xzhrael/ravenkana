@@ -277,7 +277,7 @@
 かえります|帰ります|pulang
 よやくします|予約します|memesan
 うんてんします|運転します|mengendarai
-～ちゅう／～じゅう|～中|sedang/dalam〜
+～ちゅう／～じゅう|～中|Sedang berlangsung (ちゅう); sepanjang waktu atau seluruh wilayah (じゅう)|~chuu / ~juu
 りょこうちゅう|旅行中|sedang jalan jalan
 かんこうち|観光地|tempat wisata
 じょせい|女性|perempuan
@@ -445,7 +445,7 @@
 しんせつ|親切|ramah, baik hati
 すわります|座ります|duduk
 たちます|立ちます|berdiri
-～かん（じんせいかん）|～観|pandangan~ (pandangan hidup)
+～かん|～観|Pandangan terhadap sesuatu
 やく～|約～|sekitar / kira-kira
 けいかく|計画|rencana
 じしん|自信|percaya diri
@@ -468,7 +468,7 @@
 さいこう|最高|terbaik
 しゅっせき|出席|hadir
 しょうたい|招待|undangan
-～あう（しりあう）|～合う（知り合う）|〜cocok (kenal mengenal)
+～あう|～合う|Saling melakukan sesuatu
 しゃかいじん|社会人|anggota masyarakat
 しょくば|職場|tempat kerja
 きゅうりょう|給料|gaji

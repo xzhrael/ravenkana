@@ -25,6 +25,8 @@ if "--reibun" in sys.argv:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from scripts.catalog import reibun
     pronunciations = {
+        "このくににはいるには": "この国に入るには",
+        "あきになると、はのいろ": "秋になると、葉の色",
         "ちちはかいしゃいん": "父は会社員", "あねはいしゃ": "姉は医者",
         "かいぎちゅうは": "会議中は", "このかかくは": "この価格は",
         "かれは": "彼は", "なのかは": "七日は", "あには": "兄は",
