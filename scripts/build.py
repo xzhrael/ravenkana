@@ -26,6 +26,8 @@ def build(data_only=False):
     book = read_booklet(DATA / "words.txt")
     write(DATA / "words.json", encode(book))
     library = load_catalog(book)
+    write(DATA / "layout.json", encode({s: {n: g["ids"] for n, g in groups.items()}
+                                       for s, groups in library.items()}))
     src = ROOT / "src"
     shutil.copyfile(src / "ravenkana.svg", DIST / "ravenkana.svg")
     for key, groups in library.items():
@@ -52,7 +54,7 @@ def build(data_only=False):
     link.rel = "preload";
     link.as = "fetch";
     link.crossOrigin = "anonymous";
-    link.href = "api/v1/collections/COLLECTION.json?v=himari";
+    link.href = "api/v1/collections/COLLECTION.json?v=ids";
     document.head.append(link);
   }
 }

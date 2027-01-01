@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Choice, DialogClose, useConfirm } from "./Controls";
 import { Ruby, masteredKanji } from "./Furigana";
 import { Dokkai, audioPath, turnPath } from "./Reading";
 import turns from "../data/reading-turns.json";
@@ -22,7 +23,7 @@ import {
   type History,
   type ResponseState,
 } from "./bank";
-import { dueCards, enabled, toggleReview } from "./review";
+import { dueCards, enabled, toggleReview, roundSize } from "./review";
 import "./exercises.css";
 
 const modes = {
@@ -35,6 +36,7 @@ const modes = {
 } as const;
 type Mode = keyof typeof modes;
 export function exerciseFromURL(url: URL): Mode | null {
+  if (url.searchParams.get("review") === "today") return "fukushuu";
   const requested = url.searchParams.get("renshuu");
   if (!requested) return null;
   return Object.hasOwn(modes, requested) ? (requested as Mode) : "menu";
@@ -84,13 +86,12 @@ function shuffled<T>(list: T[]) {
 }
 
 const exerciseIcons = {
-  fukushuu: "M4 12a12 12 0 1 1 0 8M4 5v7h7M16 9v7l5 3",
   bunpou: "M4 6h24M4 14h4m5-3h-2v7h2m7-7h2v7h-2m5-4h3M4 24h16m3 0 2 2 4-5",
   choukai:
     "M4 21v-6a12 12 0 0 1 24 0v6M4 17h4a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a3 3 0 0 1-3-3zM28 17h-4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1a3 3 0 0 0 3-3z",
   dokkai: "M16 9Q10 5 3 6v18q7-1 13 3 6-4 13-3V6q-7-1-13 3v18M7 12l5 1M7 17l5 1M20 13l5-1M20 18l5-1",
   sakubun: "M5 23l2-7L20 3a2 2 0 0 1 3 0l3 3a2 2 0 0 1 0 3L13 22l-8 2zM17 6l6 6M7 16l6 6M4 29h24",
-} satisfies Record<Exclude<Mode, "menu">, string>;
+} satisfies Record<Exclude<Mode, "menu" | "fukushuu">, string>;
 
 function Label({ item: [name, path, description], icon }: { item: readonly string[]; icon?: string }) {
   return (
@@ -136,7 +137,8 @@ function Cards({ state, mode, startReview, visit }: Props) {
       document.removeEventListener("visibilitychange", sync);
     };
   }, [state]);
-  const next = due.slice(0, 10);
+  const [limit, setLimit] = useState(roundSize);
+  const next = due.slice(0, limit);
   return (
     <>
       {message && <p role="alert">{message}</p>}
@@ -194,7 +196,7 @@ function Cards({ state, mode, startReview, visit }: Props) {
                   onClick={() =>
                     visit(
                       new URL(
-                        `${paths[id as Source]}/${location.pathname.endsWith("/practice/") ? "practice" : "study"}/?renshuu=${mode}`,
+                        `${paths[id as Source]}/${location.pathname.endsWith("/practice/") ? "practice" : "study"}/?review=today`,
                         document.baseURI,
                       ),
                     )
@@ -206,6 +208,22 @@ function Cards({ state, mode, startReview, visit }: Props) {
                 </button>
               ))}
             </div>
+            <label>
+              Cards per round{" "}
+              <Choice
+                label="Cards per round"
+                items={[
+                  ["10", "10"],
+                  ["30", "30"],
+                  ["all", "All"],
+                ]}
+                value={isFinite(limit) ? String(limit) : "all"}
+                onChange={(value) => {
+                  localStorage.setItem("kotoba.round", value);
+                  setLimit(roundSize());
+                }}
+              />
+            </label>
             {next.length ? (
               <button className="btn main" onClick={() => startReview()}>
                 Review {next.length} {next.length === 1 ? "card" : "cards"}
@@ -282,7 +300,7 @@ function Player(props: { question: Question } | { story: number; onTurn: (n: num
       }
       if (starts[n] === undefined) return;
       el.pause();
-      el.currentTime=0;
+      el.currentTime = 0;
       lineAudio.volume = el.volume;
       lineAudio.src = turnPath(file, n);
       setSolo(n);
@@ -353,7 +371,7 @@ function Player(props: { question: Question } | { story: number; onTurn: (n: num
             setSolo(null);
             seek(0);
           }}
-          onError={()=>fail(true)}
+          onError={() => fail(true)}
           onTimeUpdate={(e) => {
             if (solo !== null) seek(starts[solo] + e.currentTarget.currentTime);
           }}
@@ -432,6 +450,7 @@ function Player(props: { question: Question } | { story: number; onTurn: (n: num
           type="range"
           aria-label={single ? "Narration position" : "Dialogue position"}
           max={duration}
+          style={{ backgroundSize: `${duration ? (time / duration) * 100 : 0}% 6px,100% 6px` }}
           step=".01"
           value={time}
           disabled={!duration}
@@ -508,6 +527,7 @@ function Player(props: { question: Question } | { story: number; onTurn: (n: num
             autoFocus
             type="range"
             value={level}
+            style={{ backgroundSize: `${level}% 6px,100% 6px` }}
             onChange={(e) => {
               slider.value = e.target.value;
               slider.dispatchEvent(new Event("input"));
@@ -677,6 +697,7 @@ function Quiz({
 }
 
 function Situations({ mode }: Props) {
+  const { ask, confirmation } = useConfirm();
   const [bank, setBank] = useState<Question[]>([]);
   const [failed, setFailed] = useState(false);
   const [offline, setOffline] = useState(!navigator.onLine);
@@ -761,17 +782,25 @@ function Situations({ mode }: Props) {
     setSaved(pending);
     save(`${mode}.round`, pending);
   }
-  function begin(i: number) {
+  async function begin(i: number) {
     const selection = choose(pool(i), readLocal<History>(`${mode}.seen`, seen), available);
     if (!selection.keys.length) return;
     if (
       saved &&
-      !confirm("Replace your unfinished round? Questions already shown will stay in your history.")
+      !(await ask(
+        "Replace your round?",
+        "Your unfinished round will be lost. Questions already shown will stay in your history.",
+        "Replace",
+      ))
     )
       return;
     if (
       selection.repeat &&
-      !confirm("You’ve seen every question in this selection. Review the oldest ones first?")
+      !(await ask(
+        "Review questions?",
+        "You’ve seen every question in this selection. Start with the oldest ones?",
+        "Review",
+      ))
     )
       return;
     update({ ...emptyResponse, ...selection, topic: i, pos: 0, filter, missed: [], retry: false });
@@ -792,6 +821,7 @@ function Situations({ mode }: Props) {
   if (!round)
     return (
       <>
+        {confirmation}
         <div className="bank-tools">
           <button
             className="set-size"
@@ -805,6 +835,7 @@ function Situations({ mode }: Props) {
           <dialog id="questionSettings" aria-labelledby="bankTitle">
             <form method="dialog">
               <h2 id="bankTitle">Question settings</h2>
+              <DialogClose />
               <fieldset>
                 <legend>Exam and level</legend>
                 {filters.map((f) => (
@@ -997,7 +1028,12 @@ export function exercisesPage(
             ))}
           </div>
         ) : mode === "fukushuu" ? (
-          <Cards {...props} />
+          <>
+            <a className="btn" href={base}>
+              Back to flashcards
+            </a>
+            <Cards {...props} />
+          </>
         ) : mode === "dokkai" ? (
           <Dokkai renderPlayer={(story, onTurn) => <Player story={story} onTurn={onTurn} />}>
             <Situations {...props} />
@@ -1005,7 +1041,7 @@ export function exercisesPage(
         ) : (
           <Situations {...props} />
         )}
-        {mode !== "menu" && (
+        {mode !== "menu" && mode !== "fukushuu" && (
           <a className="btn exercise-back" href={`${base}?renshuu=menu`} aria-label="Back to Renshuu">
             <Icon path="M15 5l-7 7 7 7" />
             Back

@@ -23,7 +23,7 @@
 }
 .reibun,
 .lesson a {
-  color: #5135b1;
+  color: light-dark(#5135b1, #e8dfff);
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -37,7 +37,7 @@
   border-radius: 12px;
 }
 .reibun:hover {
-  background: #e5dfff;
+  background: light-dark(#e5dfff, #564b7c);
 }
 .sentence {
   font: 600 clamp(1.2rem, 5vw, 1.65rem)/1.6 var(--jp);
@@ -76,7 +76,7 @@
   cursor: pointer;
   min-height: 46px;
 }
-#practiceSettings select {
+#practiceSettings .choice {
   margin: 0 0 0 auto;
 }
 :is(#practiceSettings, #questionSettings) input {
@@ -86,7 +86,7 @@
   cursor: pointer;
 }
 :is(#practiceSettings, #questionSettings) label:has(input:checked) {
-  color: #5135b1;
+  color: light-dark(#5135b1, #e8dfff);
   font-weight: 700;
 }
 .selection .ico {
@@ -145,7 +145,7 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: white;
+  background: var(--paper);
   transition: transform 0.25s var(--spring);
 }
 .review-sheet input:checked::before {
@@ -153,7 +153,7 @@
 }
 .review-sheet summary {
   cursor: pointer;
-  color: #5135b1;
+  color: light-dark(#5135b1, #e8dfff);
   font-weight: 700;
   padding: 10px 0;
   min-height: 44px;
@@ -188,7 +188,7 @@
   display: grid;
   place-items: center;
   background: var(--ground);
-  color: #5135b1;
+  color: light-dark(#5135b1, #e8dfff);
   width: 44px;
   height: 44px;
   font-size: 1.22rem;
@@ -214,7 +214,7 @@
   position: absolute;
   right: 10px;
   bottom: 15px;
-  color: var(--sun);
+  color: light-dark(var(--sun), #e8dfff);
 }
 @media (max-width: 600px) {
   .review-decks {
@@ -275,7 +275,7 @@
 }
 .exercise-list .new-count {
   display: block;
-  color: #5135b1;
+  color: light-dark(#5135b1, #e8dfff);
   font-weight: 700;
   font-size: 0.9rem;
   margin-top: 10px;
@@ -292,7 +292,7 @@
 }
 .exercise-list svg {
   display: block;
-  color: var(--sun);
+  color: light-dark(var(--sun), #e8dfff);
   width: 32px;
   height: 32px;
   font: 600 1.25rem var(--jp);
@@ -311,7 +311,7 @@
   gap: 6px;
   min-height: 46px;
   padding: 12px 26px 12px 20px;
-  color: #5135b1;
+  color: light-dark(#5135b1, #e8dfff);
 }
 .exercise-back svg {
   width: 21px;
@@ -348,7 +348,7 @@
 .sentence rt,
 .word rt {
   font: 600 0.52em/1 var(--jp);
-  color: #5135b1;
+  color: light-dark(#5135b1, #e8dfff);
 }
 #exercises :is(.passage, .conversation p, .explain p):has(ruby) {
   line-height: 2.25;
@@ -389,7 +389,7 @@
 }
 .bookmark[aria-pressed="true"] svg {
   fill: var(--sun);
-  color: var(--sun);
+  color: light-dark(var(--sun), #e8dfff);
 }
 .reader .story-sheet {
   background: var(--paper);
@@ -416,7 +416,7 @@
   min-height: 44px;
   padding: 8px 12px;
   background: var(--ground);
-  color: #5135b1;
+  color: light-dark(#5135b1, #e8dfff);
   font-size: 0.9rem;
   flex: none;
 }
@@ -435,7 +435,7 @@
   margin-bottom: 0;
 }
 .narration .voices {
-  background: #f3f0ff;
+  background: light-dark(#f3f0ff, #564b7c);
   border-radius: 16px;
   padding: 10px;
   margin-bottom: 12px;
@@ -469,13 +469,13 @@
   white-space: nowrap;
   min-height: 44px;
   display: inline;
-  color: #5135b1;
+  color: light-dark(#5135b1, #e8dfff);
   font: inherit;
   border-bottom: 1px dotted currentColor;
   cursor: pointer;
 }
 .reader .lookup:is(:hover, [aria-pressed="true"]) {
-  background: #e1d9ff;
+  background: light-dark(#e1d9ff, #564b7c);
 }
 .reader .translation[aria-pressed="true"],
 .player .say[aria-pressed="true"] {
@@ -488,7 +488,7 @@
   margin-top: 6px;
   font: inherit;
   font-weight: 500;
-  background: white;
+  background: var(--paper);
   border: 1px solid #9288b6;
   color: var(--ink);
   border-radius: 14px;
@@ -499,7 +499,6 @@
   font: 600 1.25rem/1.8 var(--jp);
   resize: vertical;
 }
-.lesson select,
 .review-toggle,
 .review-toggle input {
   cursor: pointer;
@@ -521,7 +520,7 @@
 }
 .passage {
   border-radius: 20px;
-  background: white;
+  background: var(--paper);
   padding: clamp(16px, 4vw, 32px);
   font: 600 clamp(1.15rem, 3vw, 1.5rem)/1.9 var(--jp);
   overflow-wrap: anywhere;
@@ -543,9 +542,9 @@
 .voices button {
   width: 95%;
   padding: 8px;
-  background: #f3f0ff;
+  background: light-dark(#f3f0ff, #564b7c);
   border-radius: 18px 18px 18px 3px;
-  color: #5135b1;
+  color: light-dark(#5135b1, #e8dfff);
   transition:
     background 0.2s,
     transform 0.2s;
@@ -553,11 +552,11 @@
 .voices button + button {
   justify-self: end;
   flex-direction: row-reverse;
-  background: #eef8ff;
+  background: light-dark(#eef8ff, #374d69);
   border-radius: 18px 18px 3px 18px;
 }
 .voices button:enabled:hover {
-  background: #e7e0ff;
+  background: light-dark(#e7e0ff, #564b7c);
 }
 .voices button:enabled:active {
   transform: scale(0.98);
@@ -588,14 +587,14 @@
   width: 36px;
   height: 36px;
   border-radius: 14px 14px 14px 2px;
-  background: #e3dbff;
-  color: #4527a8;
+  background: light-dark(#e3dbff, #564b7c);
+  color: light-dark(#4527a8, #dbccff);
   transition: transform 0.2s var(--spring);
 }
 .voices button + button b,
 .conversation > div:nth-child(even) b {
-  background: #ccf4ff;
-  color: #124e70;
+  background: light-dark(#ccf4ff, #335673);
+  color: light-dark(#124e70, #a5e5ff);
   border-radius: 14px 14px 2px 14px;
 }
 .voices button b.speaking {
@@ -635,7 +634,7 @@
 }
 #dialogueVolume[aria-expanded="true"] {
   background: var(--ground);
-  color: var(--sun);
+  color: light-dark(var(--sun), #e8dfff);
 }
 #dialogueLevel {
   position: absolute;
@@ -682,7 +681,7 @@
   justify-items: center;
   gap: 6px;
   width: 44px;
-  color: #5135b1;
+  color: light-dark(#5135b1, #e8dfff);
   flex: none;
 }
 .turn-play svg {
@@ -720,8 +719,8 @@
   font-weight: 600;
 }
 .conversation mark {
-  color: #4527a8;
-  background: #e3dbff;
+  color: light-dark(#4527a8, #dbccff);
+  background: light-dark(#e3dbff, #564b7c);
   border-radius: 4px;
 }
 .choices,
@@ -733,7 +732,7 @@
   display: flex;
   gap: 16px;
   align-items: center;
-  background: white;
+  background: var(--paper);
   border-radius: 14px;
   padding: 12px 16px;
   min-height: 54px;
@@ -747,23 +746,23 @@
   font: 600 1.2rem var(--jp);
 }
 .choices b {
-  color: #5135b1;
+  color: light-dark(#5135b1, #e8dfff);
 }
 .choices button:enabled:hover {
   border-color: var(--sun);
 }
 .choices button:enabled:active {
-  background: #e4ddff;
+  background: light-dark(#e4ddff, #564b7c);
 }
 .choices .right {
   border-color: var(--leaf);
-  color: #105739;
-  background: #effff4;
+  color: light-dark(#105739, #9cf9c6);
+  background: light-dark(#effff4, #193831);
 }
 .choices .wrong {
   border-color: var(--beni);
-  color: #932044;
-  background: #fff2f5;
+  color: light-dark(#932044, #ffb5c7);
+  background: light-dark(#fff2f5, #482338);
 }
 .explain {
   animation: arrive 0.25s var(--ease);

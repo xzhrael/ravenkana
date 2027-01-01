@@ -1,6 +1,8 @@
 """Read the same ordered cards and audio offsets for the API and Pages."""
 import json
 import hashlib
+import re
+from collections import defaultdict, deque
 from pathlib import Path
 
 from scripts.build_data import extra, read_booklet, read_groups
@@ -59,7 +61,24 @@ def load_catalog(booklet=None):
             for key in ("words", "normal", "slow"):
                 chapter[key].extend(added[n][key])
     examples = reibun()
-    for groups in library.values():
+    ids = defaultdict(deque)
+    used = set()
+    for row in (DATA / "card-ids.txt").read_text(encoding="utf8").splitlines():
+        uid, k, j, m = row.split("|")
+        if uid in used or not re.fullmatch(r"(mnn1|mnn2|kanji|jft)-\d{6}",uid):
+            raise ValueError(f"Invalid or duplicate card ID: {uid}")
+        used.add(uid)
+        if k:
+            ids[uid.split("-")[0], k, j, m].append(uid)
+    for source, groups in library.items():
         for group in groups.values():
+            group["ids"] = []
+            for k, j, _, m in group["words"]:
+                queue = ids[source, k, j, m]
+                if not queue:
+                    raise ValueError(f"Update data/card-ids.txt for {source}: {k} {j} {m}")
+                group["ids"].append(queue.popleft())
             group["examples"] = [examples[(k, j, m)] for k, j, _, m in group["words"]]
+    if any(ids.values()):
+        raise ValueError("Retire deleted IDs in card-ids.txt using id|||")
     return library

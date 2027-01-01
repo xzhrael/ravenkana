@@ -1,3 +1,124 @@
+.exercise-wrap > .btn + .planner {
+  margin-top: 20px;
+}
+:root.dark {
+  color-scheme: dark;
+  --ground: #302c49;
+  --paper: #443e61;
+  --ink: #faf8ff;
+  --soft: #e0daf6;
+  --line: #655d86;
+  --sun: #7250d2;
+  --beni: #ff929f;
+  --leaf: #75d5a3;
+  --shade: 20, 14, 52;
+}
+.dark .wordmark img {
+  filter: brightness(1.7);
+}
+.dark :focus-visible {
+  outline-color: #e8dfff;
+}
+.dialog-close.ico {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  color: var(--soft);
+}
+dialog h2 {
+  padding-right: 36px;
+}
+dialog[open] {
+  background: var(--paper);
+  color: var(--ink);
+}
+.preferences > button,
+.review-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  color: light-dark(#5135b1, #e1d5ff);
+  gap: 12px;
+}
+.review-link {
+  justify-self: end;
+}
+.review-link:hover {
+  text-decoration: underline;
+}
+.preferences > button {
+  min-width: 44px;
+  justify-content: center;
+  border-radius: 12px;
+  transition: background 0.2s;
+}
+.preferences > button:hover {
+  background: var(--ground);
+}
+.side .preferences {
+  margin-top: auto;
+  margin-bottom: -20px;
+}
+.side .preferences > button {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 0 12px;
+}
+.head .preferences {
+  display: none;
+  justify-self: end;
+}
+.head .preferences span {
+  display: none;
+}
+.head .preferences > button {
+  background: var(--paper);
+}
+.head .preferences > button:hover {
+  box-shadow: 0 0 0 2px var(--soft);
+}
+@media (min-width: 1100px) and (pointer: fine), (min-width: 1401px) {
+  #library .mode {
+    grid-area: 1/2;
+  }
+  #library .review-link {
+    grid-area: 2/1;
+    justify-self: start;
+    margin: -18px 0 -12px;
+  }
+  .shut .head .preferences {
+    display: block;
+    position: fixed;
+    left: 14px;
+    top: 68px;
+    z-index: 4;
+  }
+}
+.preferences > dialog {
+  background: var(--paper);
+  color: var(--ink);
+  margin: auto;
+  width: min(360px, 92vw);
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+.preferences > dialog[open] {
+  display: grid;
+  gap: 14px;
+}
+.preferences > dialog::backdrop {
+  background: #10092388;
+}
+.preferences label,
+.planner label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
 :root {
   --ground: #efedff;
   --paper: #fff;
@@ -299,7 +420,6 @@ svg {
   color: #fff;
 }
 .side footer {
-  margin-top: auto;
   padding-left: 12px;
   font-size: 0.8rem;
   color: var(--soft);
@@ -454,7 +574,7 @@ main {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  color: #5135b1;
+  color: light-dark(#5135b1, #e8dfff);
   background: var(--paper);
   box-shadow: 0 5px 18px rgba(var(--shade), 0.18);
   transition:
@@ -562,7 +682,7 @@ main {
 }
 .selection .ico {
   border-radius: 13px;
-  color: #5135b1;
+  color: light-dark(#5135b1, #e8dfff);
   background: var(--paper);
   box-shadow: 0 2px 0 var(--line);
   width: 46px;
@@ -577,7 +697,7 @@ main {
   transform: none;
 }
 .selection .ico:enabled:hover {
-  background: #e2dcff;
+  background: light-dark(#e2dcff, #564b7c);
 }
 .selection .ico:enabled:active {
   transform: scale(0.92);
@@ -592,7 +712,7 @@ main {
   border-radius: 16px;
   padding: 13px 16px;
   gap: 8px;
-  color: #5135b1;
+  color: light-dark(#5135b1, #e8dfff);
   box-shadow: 0 2px 0 var(--line);
 }
 #resume svg {
@@ -606,7 +726,7 @@ main {
   font-size: 0.9rem;
 }
 #resume:hover {
-  background: #faf9ff;
+  background: light-dark(#faf9ff, #4c466d);
 }
 .btn {
   display: inline-flex;
@@ -671,7 +791,7 @@ main {
   height: 46px;
   border: 1px solid #897bb9;
   border-radius: 13px;
-  background: white;
+  background: var(--paper);
   color: var(--ink);
   font: inherit;
   font-size: 1rem;
@@ -737,7 +857,7 @@ main {
   border: 1px solid var(--line);
   border-radius: 13px;
   background: var(--paper);
-  color: #5135b1;
+  color: light-dark(#5135b1, #e8dfff);
   font: 700 0.9rem var(--ui);
   transition:
     border-color 0.2s,
@@ -747,7 +867,7 @@ main {
   border-color: var(--sun);
 }
 .set-size:active {
-  background: #e2dcff;
+  background: light-dark(#e2dcff, #564b7c);
 }
 .group-h .set-size {
   margin-left: auto;
@@ -769,7 +889,7 @@ main {
   margin-left: auto;
   font-size: 0.88rem;
   font-weight: 700;
-  color: #5135b1;
+  color: light-dark(#5135b1, #e8dfff);
   padding: 6px 12px;
   border-radius: 12px;
   transition:
@@ -891,7 +1011,7 @@ main {
   color: var(--ink);
 }
 .tile[aria-pressed="true"] .perfect {
-  color: #095738;
+  color: light-dark(#095738, #9cf9c6);
 }
 .tile[aria-pressed] b {
   position: absolute;
@@ -946,7 +1066,7 @@ main {
   visibility: hidden;
 }
 .go .btn {
-  background: white;
+  background: var(--paper);
   color: var(--ink);
   box-shadow: none;
   white-space: nowrap;
@@ -972,6 +1092,12 @@ main {
     margin: 0;
     font-size: clamp(1.15rem, 5.4vw, 1.38rem);
     letter-spacing: -0.045em;
+  }
+  .head .preferences {
+    display: block;
+  }
+  #library .collection {
+    text-align: left;
   }
   .head .compact-brand img {
     width: clamp(33px, 9.5vw, 38px);
@@ -1023,6 +1149,12 @@ main {
   }
 }
 @media (max-width: 660px) {
+  #library .head {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .review-link {
+    font-size: 0.88rem;
+  }
   .head {
     grid-template-columns: auto minmax(0, 1fr);
     gap: 12px 10px;
@@ -1199,7 +1331,7 @@ main {
   transform-origin: 50% var(--pin);
 }
 .ghost {
-  background: #faf9ff;
+  background: light-dark(#faf9ff, #4c466d);
   border-radius: 28px;
   box-shadow: 0 6px 12px -9px rgba(var(--shade), 0.48);
 }
@@ -1208,7 +1340,7 @@ main {
 }
 .ghost.b {
   transform: rotate(-1.5deg) scaleY(1.032);
-  background: #e4defa;
+  background: light-dark(#e4defa, #564b7c);
 }
 .card {
   touch-action: pan-y;
@@ -1267,7 +1399,7 @@ main {
   visibility: hidden;
 }
 .blank {
-  background: #faf9ff;
+  background: light-dark(#faf9ff, #4c466d);
   box-shadow:
     0 12px 28px -19px rgba(var(--shade), 0.55),
     inset 0 0 0 1px var(--line);
@@ -1478,11 +1610,11 @@ main {
 }
 .volume-box output {
   font-variant-numeric: tabular-nums;
-  color: var(--sun);
+  color: light-dark(var(--sun), #e8dfff);
 }
 #volumeToggle[aria-expanded="true"] {
   background: var(--paper);
-  color: var(--sun);
+  color: light-dark(var(--sun), #e8dfff);
 }
 .acts .again {
   color: var(--beni);

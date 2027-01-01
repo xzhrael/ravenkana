@@ -1,7 +1,9 @@
+import { currentIds, legacyIds } from "./progress";
+
 const intervals = [1, 3, 7, 14, 30];
 const prefix = "kotoba.fukushuu";
 type Entry = { due: number; step: number };
-type Schedule = Record<number, Entry>;
+type Schedule = Record<string, Entry>;
 
 function today() {
   const d = new Date();
@@ -10,7 +12,7 @@ function today() {
 
 export function enabled() {
   try {
-    return localStorage.getItem(prefix) === "on";
+    return localStorage.getItem(prefix) !== "off";
   } catch {
     return false;
   }
@@ -21,24 +23,43 @@ export function toggleReview(on: boolean) {
 }
 
 function read(source: string): Schedule {
-  return JSON.parse(localStorage.getItem(`${prefix}.${source}`) || "{}") ?? {};
+  const key = `${prefix}.${source}`;
+  const saved = localStorage.getItem(key + ".ids");
+  if (saved) return JSON.parse(saved);
+  const old = localStorage.getItem(key);
+  if (!old) return {};
+  const schedule: Schedule = {};
+  const ids = legacyIds(source);
+  for (const [n, entry] of Object.entries(JSON.parse(old) as Schedule)) {
+    if (ids[+n - 1]) schedule[ids[+n - 1]] = entry;
+  }
+  localStorage.setItem(key + ".ids", JSON.stringify(schedule));
+  return schedule;
 }
 
 export function record(source: string, number: number, ok: boolean) {
   if (!enabled()) return;
   const schedule = read(source);
-  const prev = schedule[number];
+  const id = currentIds(source)[number - 1];
+  const prev = schedule[id];
   const day = today();
   if (ok && prev?.due > day) return;
   const step = ok && prev ? Math.min(prev.step + 1, intervals.length - 1) : 0;
-  schedule[number] = { step, due: day + intervals[step] };
-  localStorage.setItem(`${prefix}.${source}`, JSON.stringify(schedule));
+  schedule[id] = { step, due: day + intervals[step] };
+  localStorage.setItem(`${prefix}.${source}.ids`, JSON.stringify(schedule));
 }
 
 export function dueCards(source: string) {
   const day = today();
+  const positions = new Map(currentIds(source).map((id, i) => [id, i + 1]));
   return Object.entries(read(source))
     .filter(([, value]) => value.due <= day)
     .sort((a, b) => a[1].due - b[1].due)
-    .map(([id]) => Number(id));
+    .map(([id]) => positions.get(id)!)
+    .filter(Boolean);
+}
+
+export function roundSize() {
+  const value = localStorage.getItem("kotoba.round");
+  return value === "all" ? Infinity : value === "10" ? 10 : 30;
 }

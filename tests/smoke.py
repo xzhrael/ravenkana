@@ -62,6 +62,11 @@ def drag(cdp, x, y0, y1, steps=8):
         touch(cdp, "touchMove", x, y0 + (y1 - y0) * i / steps)
 
 
+def choose(page, parent, value):
+    page.click(f"{parent} .choice:visible")
+    page.click(f'{parent} [role=option][data-value="{value}"]:visible')
+
+
 with sync_playwright() as p:
     browser = p.chromium.launch(args=["--no-proxy-server"])
     for width, height in [(1440, 900), (375, 667)]:
@@ -181,7 +186,7 @@ with sync_playwright() as p:
         page.click("#card .reibun")
         page.click("#close")
         if source != "mnn2":
-            assert page.input_value("#practicePanel select") == size
+            assert page.get_attribute("#practicePanel .choice", "data-value") == size
             if source == "kanji":
                 page.click('#studyGrid [data-ch="62"]')
                 for _ in range(3):
@@ -191,7 +196,7 @@ with sync_playwright() as p:
                 page.wait_for_selector("#card .say.on")
                 assert audio.pop() == ("kanji/ch32.mp3", 200)
                 page.click("#close")
-            page.select_option("#studyPanel select", "20")
+            choose(page, "#studyPanel", "20")
     assert audio==[(f,200) for f in ["supplement/ch01.mp3","mnn2/sl26.mp3","jft/sl01.mp3","kanji/sl01.mp3"]],audio
 
     page.click("[data-go=practice]")
@@ -207,7 +212,7 @@ with sync_playwright() as p:
           const row = ['#numbers','#all','#none'].map(rect);
           const brand = rect('.compact-brand'), title = rect('.collection');
           return row.every(r=>r.height>=44 && r.top===row[0].top && r.right<=innerWidth)
-            && (!brand.width || brand.right<=title.left)
+            && (!brand.width || brand.right<=title.left || brand.bottom<=title.top)
             && document.querySelector('#library').scrollWidth<=innerWidth;
         }""")
     page.set_viewport_size({"width":768,"height":1024})
@@ -270,38 +275,38 @@ with sync_playwright() as p:
     assert page.locator(".done .perfect").is_visible()
     page.click("[data-end=back]")
     assert page.locator('#practiceGrid [data-ch="31"] .perfect').is_visible()
-    assert page.locator("#practicePanel select option").count()==60
+    assert page.locator("#practicePanel [role=option]").count()==60
     page.click('[aria-label="Practice settings"]')
-    page.select_option("#practicePanel select","60")
+    choose(page, "#practicePanel", "60")
     page.keyboard.press("Escape")
     assert page.locator("#practiceGrid .tile").count()==11
     assert page.locator("#practiceGrid .perfect:visible").count()==0
     page.click("[data-go=study]")
-    assert page.input_value("#studyPanel select")=="60"
+    assert page.get_attribute("#studyPanel .choice", "data-value")=="60"
     page.click('#studyGrid [data-ch="2"]')
     assert page.inner_text("#count")=="1 / 60"
     page.click('#card .front [data-slow]')
     page.wait_for_selector('#card .say.on')
     assert audio[-1]==("jft/sl04.mp3",200)
     page.click("#close")
-    page.select_option("#studyPanel select","20")
+    choose(page, "#studyPanel", "20")
     assert "Set 4" in page.inner_text("#resume")
     page.click("[data-go=practice]")
     assert page.locator('#practiceGrid [data-ch="31"] .perfect').is_visible()
     page.click('[aria-label="Practice settings"]')
-    page.select_option("#practicePanel select","60")
+    choose(page, "#practicePanel", "60")
     page.click("dialog .main")
     switch("kanji")
-    assert page.locator("#practicePanel select option").count()==30
-    assert page.input_value("#practicePanel select")=="20"
+    assert page.locator("#practicePanel [role=option]").count()==30
+    assert page.get_attribute("#practicePanel .choice", "data-value")=="20"
     assert page.inner_text("label[for=numbers]")=="Custom card range"
     page.fill("#numbers","613-614, 752")
     page.click('[aria-label="Practice settings"]')
-    page.select_option("#practicePanel select","30")
+    choose(page, "#practicePanel", "30")
     page.click("dialog .main")
     page.reload()
     page.wait_for_selector("#practiceGrid .tile")
-    assert page.input_value("#practicePanel select")=="30"
+    assert page.get_attribute("#practicePanel .choice", "data-value")=="30"
     assert page.inner_text("#goSub")=="3 cards"
     page.click("#start")
     assert page.evaluate("S.list.map(c=>[c.ch,c.index]).sort()")==[[21,12],[21,13],[26,1]]
@@ -313,13 +318,13 @@ with sync_playwright() as p:
     page.wait_for_selector("#card .say.on")
     assert audio[-1]==("kanji/sl38.mp3",200)
     page.click("#close")
-    page.select_option("#studyPanel select","1")
+    choose(page, "#studyPanel", "1")
     assert page.locator("#studyGrid .tile").count()==752
     assert "Set 751" in page.inner_text("#resume")
-    page.select_option("#studyPanel select","20")
+    choose(page, "#studyPanel", "20")
     assert "Set 38" in page.inner_text("#resume")
     switch("jft")
-    assert page.input_value("#studyPanel select")=="60"
+    assert page.get_attribute("#studyPanel .choice", "data-value")=="60"
     switch("mnn1")
     assert page.locator(".set-size").count()==0
     assert not errors,errors

@@ -8,6 +8,7 @@ import subprocess
 import sys
 import wave
 from listening import listening
+import audio_cache
 
 from voicevox_core.blocking import Onnxruntime, OpenJtalk, Synthesizer, VoiceModelFile
 
@@ -37,16 +38,17 @@ if "--reibun" in sys.argv:
     }
     tracks = {name: kana for _, kana, _, name in reibun().values()}
     for name, kana in tracks.items():
-        if "--resume" in sys.argv and all((folder/f"{name}{s}.mp3").is_file() for s in ("","-slow")):
-            continue
         spoken = kana
         for pattern, replacement in pronunciations.items():
             spoken = spoken.replace(pattern, replacement)
         query = syn.create_audio_query(spoken, 14)
         for speed, suffix in [(0.95, ""), (0.72, "-slow")]:
+            if audio_cache.reusable(folder/f"{name}{suffix}.mp3",spoken,14,speed):
+                continue
             query.speed_scale = speed
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "-", "-b:a", "64k",
                             str(folder / f"{name}{suffix}.mp3")], input=syn.synthesis(query, 14), check=True)
+    audio_cache.save()
     sys.exit()
 if "--exercises" in sys.argv:
     from bank import compile_bank
@@ -62,6 +64,8 @@ if "--exercises" in sys.argv:
             return f.readframes(f.getnframes())
 
     metadata = {}
+    old_file = Path("data/exercise-tracks.json")
+    old = json.loads(old_file.read_text()) if old_file.exists() else {}
     for mode, records in compile_bank().items():
         if mode == "choukai":
             continue
@@ -71,6 +75,9 @@ if "--exercises" in sys.argv:
         for r in records:
             data = r["data"]
             texts = data[:2] if mode == "bunpou" else [data[int(mode == "sakubun")]]
+            if audio_cache.reusable(folder/f"{r['id']+1}.mp3",texts, [14,52][:len(texts)],0.9) and r["id"] < len(old.get(mode,[])):
+                metadata[mode].append(old[mode][r["id"]])
+                continue
             pcm = bytearray()
             split = 0
             for text, voice in zip(texts, (14, 52)):
@@ -85,12 +92,17 @@ if "--exercises" in sys.argv:
             subprocess.run(["ffmpeg","-v","error","-y","-f","s16le","-ar","24000","-ac","1","-i","-",
                             "-b:a","48k",str(folder/f"{r['id']+1}.mp3")],input=pcm,check=True)
         print(mode,len(records),flush=True)
-    Path("data/exercise-tracks.json").write_text(json.dumps(metadata)+"\n",encoding="utf8")
+    if metadata != old:
+        old_file.write_text(json.dumps(metadata)+"\n",encoding="utf8")
+    audio_cache.save()
     sys.exit()
 if "--reading" in sys.argv:
     folder = Path("dist/audio/reading")
     folder.mkdir(parents=True, exist_ok=True)
     turns = {}
+    changed = set()
+    old_file = Path("data/reading-turns.json")
+    old = json.loads(old_file.read_text()) if old_file.exists() else {}
     for i, row in enumerate(Path("data/stories.txt").read_text(encoding="utf8").splitlines()):
         kind, _, _, text, _, _ = row.split("|")
         conversation = kind == "Conversation"
@@ -102,6 +114,12 @@ if "--reading" in sys.argv:
             voice = 52 if conversation and n%2 else 14
             queries.append((syn.create_audio_query(line.strip("「」"), voice),voice))
         for speed, suffix in [(0.95,""), (0.72,"-slow")]:
+            stem=f"{i}{suffix}"
+            if audio_cache.reusable(folder/f"{stem}.mp3",lines,[voice for _,voice in queries],speed,conversation):
+                if conversation:
+                    turns[stem]=old[stem]
+                continue
+            changed.add(stem)
             pcm = bytearray()
             starts = []
             for query,voice in queries:
@@ -115,15 +133,24 @@ if "--reading" in sys.argv:
                 turns[f"{i}{suffix}"] = starts
             subprocess.run(["ffmpeg","-v","error","-y","-f","s16le","-ar","24000","-ac","1","-i","-","-b:a","64k",str(folder/f"{i}{suffix}.mp3")],
                            input=pcm,check=True)
-    Path("data/reading-turns.json").write_text(json.dumps(turns)+"\n",encoding="utf8")
+    if turns != old:
+        old_file.write_text(json.dumps(turns)+"\n",encoding="utf8")
     from reading_peaks import generate
-    generate()
+    if changed:
+        generate(changed)
+    audio_cache.save()
     sys.exit()
 out = Path("dist/audio/choukai")
 out.mkdir(parents=True, exist_ok=True)
 pronunciations = {"袋はいりますか。": "袋は、要りますか。", "十分ぐらいです。": "じゅっぷんぐらいです。"}
 tracks = []
+old_file = Path("data/tracks.json")
+old = json.loads(old_file.read_text()) if old_file.exists() else []
 for i, (_, _, (a,b,_,_,_,reading_pair)) in enumerate(listening(), 1):
+    spoken=[s.replace("[","").replace("]","") for s in (a,b)]
+    if "--check" not in sys.argv and audio_cache.reusable(out/f"{i}.mp3",[pronunciations.get(s,s) for s in spoken],14,52,0.9) and i<=len(old):
+        tracks.append(old[i-1])
+        continue
     pcm = bytearray()
     for text, speaker, reading in zip((a,b), (14, 52), reading_pair.split("／ "), strict=True):
         text = text.replace("[", "").replace("]", "")
@@ -147,5 +174,6 @@ for i, (_, _, (a,b,_,_,_,reading_pair)) in enumerate(listening(), 1):
                        split=round(split, 3), bars=[round(100*p/max(peaks)) for p in peaks]))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", "24000",
                     "-ac", "1", "-i", "-", "-b:a", "64k", str(out / f"{i}.mp3")], input=pcm, check=True)
-if tracks:
+if tracks and tracks!=old:
     Path("data/tracks.json").write_text(json.dumps(tracks) + "\n", encoding="utf8")
+audio_cache.save()

@@ -7,6 +7,7 @@
   For edits within existing groups, use e.g. --extra --only=jft:12,mnn2:38.
 """
 import json,re,io,wave,subprocess,os,glob,sys
+import audio_cache
 from build_data import extra, read_groups
 SLOW,CHECK="--slow" in sys.argv,"--check" in sys.argv
 only=set()
@@ -48,15 +49,21 @@ def record(name,data,first):
   os.makedirs(folder,exist_ok=True)
   path="data/clips"+("_"+name if name else "")+("_slow" if SLOW else "")+".json"
   index=[]
-  if only and not CHECK and any(f"{name}:{c}" not in only for c in range(first,first+len(data))):
+  previous=[]
+  if not CHECK and os.path.exists(path):
       with open(path) as f: previous=json.load(f)
-      if len(previous)!=len(data): sys.exit(f"{name}: group count changed; record the entire collection")
+      if only and len(previous)!=len(data): sys.exit(f"{name}: group count changed; record the entire collection")
   for c,ws in enumerate(data,first):
     if only and f"{name}:{c}" not in only:
         if not CHECK:
             clips=previous[c-first]
             if len(clips)!=len(ws): sys.exit(f"{name}:{c}: card count changed; include this group")
             index.append(clips)
+        continue
+    target=f"{folder}/{'sl' if SLOW else 'ch'}{c:02}.mp3"
+    inputs=[(w[:2], FIX.get(f"{name+':' if name else ''}{c}:{w[0]}")) for w in ws]
+    if not CHECK and audio_cache.reusable(target,inputs,ID,0.6 if SLOW else 0.9) and c-first<len(previous):
+        index.append(previous[c-first])
         continue
     pcm=b""; marks=[]; rate=24000
     for i,w in enumerate(ws):
@@ -81,7 +88,7 @@ def record(name,data,first):
     if not CHECK:
         subprocess.run(["ffmpeg","-v","error","-y","-f","s16le","-ar",str(rate),"-ac","1","-i","-","-b:a","40k",f"{folder}/{'sl' if SLOW else 'ch'}{c:02}.mp3"],input=pcm,check=True)
         index.append(marks); print(c,end=" ",flush=True)
-  if not CHECK:
+  if not CHECK and index!=previous:
     with open(path,"w") as out: json.dump(index,out,separators=(",",":"))
 
 if "--extra" in sys.argv:
@@ -93,5 +100,6 @@ if "--extra" in sys.argv:
             record(name,data,extra[name])
 else:
     record("",read_groups("data/words.txt"),1)
+audio_cache.save()
 print("\nmismatch",len(bad))
 for b in bad: print(*b,sep=" | ")

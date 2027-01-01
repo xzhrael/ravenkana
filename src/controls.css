@@ -1,0 +1,185 @@
+.preferences .btn.backup-action {
+  justify-content: flex-start;
+  gap: 14px;
+  padding-inline: 18px;
+  color: light-dark(#5135b1, #f2edff);
+  background: light-dark(#f1edff, #584e80);
+  border: 1px solid light-dark(#b7abe5, #9084c4);
+  box-shadow: 0 3px light-dark(#d3c9fa, #302c49);
+}
+.preferences .btn.backup-action:hover {
+  background: light-dark(#e4dcff, #645892);
+}
+.preferences .btn.backup-action:active {
+  box-shadow: none;
+}
+.backup-action svg {
+  width: 22px;
+  height: 22px;
+}
+.choice.set-size {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  min-width: 84px;
+  border-color: light-dark(#9288b6, #aaa0d0);
+  background: light-dark(#faf9ff, #302c49);
+}
+.choice svg,
+.choice-list svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  transition: rotate 0.2s;
+}
+.choice[aria-expanded="true"] svg {
+  rotate: 180deg;
+}
+.choice-list {
+  position: fixed;
+  margin: 0;
+  padding: 5px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 8px 26px rgba(var(--shade), 0.24);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--soft) transparent;
+}
+.choice-list [role="option"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  padding: 6px 10px;
+  min-height: 44px;
+  gap: 4px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border-radius: 9px;
+}
+.choice-list [role="option"]:hover,
+.choice-list [data-active="true"] {
+  background: var(--ground);
+}
+.choice-list [aria-selected="true"] {
+  color: light-dark(#5135b1, #e8dfff);
+}
+.choice-list [data-active="true"] {
+  outline: 2px solid light-dark(#7250d2, #bdadff);
+  outline-offset: -2px;
+}
+.confirmation {
+  width: min(380px, 92vw);
+  padding: 24px;
+  margin: auto;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+.confirmation::backdrop {
+  background: #10092388;
+}
+.confirmation p {
+  margin: 14px 0 22px;
+  line-height: 1.55;
+  color: var(--soft);
+}
+.confirmation > div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.confirmation .btn:not(.main) {
+  background: var(--ground);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .confirmation[open],
+  .choice-list:popover-open,
+  .preferences > dialog[open] {
+    animation: arrive 0.18s var(--ease);
+  }
+}
+.lesson .review-toggle:not(.review-sheet *) input,
+dialog input[type="radio"] {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  border: 2px solid light-dark(#796ba5, #c3b6f4);
+  border-radius: 6px;
+  background: var(--paper);
+  transition:
+    background 0.16s,
+    border-color 0.16s;
+}
+dialog input[type="radio"] {
+  border-radius: 50%;
+}
+.lesson .review-toggle:not(.review-sheet *) input:checked,
+dialog input[type="radio"]:checked {
+  background: var(--sun);
+  border-color: light-dark(var(--sun), #c3b6f4);
+}
+.lesson .review-toggle:not(.review-sheet *) input:checked::before {
+  content: "";
+  width: 10px;
+  height: 5px;
+  border: solid white;
+  border-width: 0 0 2px 2px;
+  transform: translateY(-1px) rotate(-45deg);
+}
+dialog input[type="radio"]:checked::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: white;
+}
+.review-sheet summary {
+  list-style: none;
+}
+.review-sheet summary::-webkit-details-marker {
+  display: none;
+}
+.review-sheet summary::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 12px 1px 3px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  rotate: 45deg;
+  transition: rotate 0.2s;
+}
+.review-sheet details[open] summary::before {
+  rotate: 135deg;
+}
+input[type="range"] {
+  appearance: none;
+  background:
+    linear-gradient(currentColor, currentColor) left center/0 6px no-repeat,
+    linear-gradient(var(--line), var(--line)) center/100% 6px no-repeat;
+  color: light-dark(#6443e5, #cbbaff);
+}
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--paper);
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 1px currentColor;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 3px solid var(--paper);
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 1px currentColor;
+}

@@ -45,9 +45,13 @@ Ketuk ikon kura-kura untuk mendengar pelafalan pelan. Atur volume lewat ikon pen
 
 Di pengaturan **Practice**, pilih Jepang ke Indonesia atau sebaliknya untuk MNN I, MNN II, dan Kotoba JFT. Browser mengingat arah kartu tiap koleksi.
 
-## [Renshuu](https://xzhrael.github.io/ravenkana/kotoba/mnn-1/study/?renshuu=menu)
+## Pengulangan kartu dan pengaturan
 
-Aktifkan **Fukushuu** agar jawaban Practice berikutnya masuk jadwal pengulangan. Kartu yang salah muncul lagi besok. Tinjau hingga sepuluh kartu per putaran.
+**Review today** menghitung kartu yang jatuh tempo di semua koleksi. Pilih koleksi lalu ulangi 10, 30 (bawaan), atau semua kartu yang jatuh tempo di koleksi itu. **Fukushuu** aktif otomatis kecuali jika sebelumnya kamu menjedanya. Jawaban Practice menjadwalkan pengulangan 1, 3, 7, 14, dan 30 hari. Kartu yang salah muncul lagi besok.
+
+Di **Settings**, pilih Light, Dark, atau System. **Export progress** mengunduh satu berkas JSON berisi progres, preferensi, bookmark, dan putaran tersimpan. **Import progress** mengganti data setelah konfirmasi dan meminta browser mengunduh salinan data sebelumnya. Simpan cadangan sendiri. Audio tetap di cache browser.
+
+## [Renshuu](https://xzhrael.github.io/ravenkana/kotoba/mnn-1/study/?renshuu=menu)
 
 Pilih **All**, **JFT-Basic A2**, atau **JLPT** (Mixed, N5, N4) di atas daftar situasi. Keempat latihan memakai pilihan yang sama. Tiap latihan menyimpan satu putaran tertunda dan riwayat soal di browser ini. Menghapus data situs akan menghapus riwayat. Tidak perlu akun.
 
@@ -65,7 +69,7 @@ Di Reading dan Fukushuu, tombol kura-kura memutar rekaman pelan. Dalam putaran s
 
 Untuk merekam ulang, siapkan model VOICEVOX `1.vvm` dan `12.vvm` di `VOICEVOX_DIR/vvm/vvms` serta ffmpeg di PATH. Jalankan `python scripts/gen_dialogues.py` untuk Choukai, tambahkan `--reading` untuk bacaan beserta klip percakapannya, atau `--exercises` untuk Bunpou, Dokkai Practice, dan Sakubun. Lalu build ulang.
 
-Tiap baris `data/reibun.txt` berisi daftar kunci JSON `[kana, kanji, arti Indonesia]`, kalimat, cara baca dalam kana, dan terjemahan. Gunakan `|` sebagai pemisah. Beberapa kartu bisa memakai satu kalimat. Jalankan `python scripts/gen_dialogues.py --reibun --resume` untuk membuat rekaman yang belum ada, lalu build ulang. Hilangkan `--resume` untuk merekam ulang semua contoh setelah mengubah aturan pelafalan.
+Tiap baris `data/reibun.txt` berisi daftar kunci JSON `[kana, kanji, arti Indonesia]`, kalimat, cara baca dalam kana, dan terjemahan. Gunakan `|` sebagai pemisah. Beberapa kartu bisa memakai satu kalimat. Jalankan `python scripts/gen_dialogues.py --reibun` untuk membuat rekaman yang berubah atau belum ada, lalu build ulang.
 
 ## Menjalankan proyek
 
@@ -109,7 +113,15 @@ GitHub Actions memindai riwayat Git dan hasil build dengan Gitleaks, menjalankan
 
 [Panduan materi dan audio](docs/content.md) · [Glosarium](GLOSSARY.md)
 
+## ID kartu dan audio
+
+Pertahankan `data/legacy-layout.json` sesuai versi `1872a67`. Build membuat `data/layout.json` dari `data/card-ids.txt` (`id|kana|kanji|arti`). Saat mengoreksi kata, pertahankan ID. Gunakan nomor baru berurutan per koleksi. Tandai kartu yang dihapus dengan `id|||`. Baris identik mengikuti urutan daftar ID.
+
+Generator membandingkan masukan dengan `data/audio-inputs.json`. Commit berkas ini bersama rekaman yang berubah. Gunakan `--force` hanya untuk perekaman ulang yang disengaja. Perubahan kode dan terjemahan tidak perlu sintesis.
+
 ## Kredit
+
+[MIT hanya untuk kode asli](LICENSE) · [Ketentuan suara dan pengecualian lain](THIRD_PARTY_NOTICES.md)
 
 - Pembicara B di Choukai, Bunpou, dan Dokkai: **VOICEVOX:雀松朱司** · [Pustaka suara](https://voicevox.hiroshiba.jp/product/wakamatsu_akashi/)
 

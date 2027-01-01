@@ -45,9 +45,13 @@ Use the turtle for slower audio and the speaker in the top bar to adjust volume.
 
 In **Practice** settings, choose Japanese to Indonesian or the reverse for MNN I, MNN II and JFT Kotoba. Your browser remembers the direction for each collection.
 
-## [Renshuu](https://xzhrael.github.io/ravenkana/kotoba/mnn-1/study/?renshuu=menu)
+## Flashcard reviews and settings
 
-Turn on **Fukushuu** to schedule reviews from future Practice answers. Cards you miss return tomorrow. Review up to ten cards per round.
+**Review today** counts due cards across collections. Open it to choose a collection and review 10, 30 (default), or all due cards in that collection. **Fukushuu** starts automatically unless you previously paused it. Practice answers schedule reviews at 1, 3, 7, 14 and 30 days. Missed cards return tomorrow.
+
+In **Settings**, choose Light, Dark or System. **Export progress** downloads one JSON file with progress, settings, bookmarks and saved rounds. **Import progress** replaces the browser's saved data after confirmation and requests a download of your previous data. Keep an independent copy. Audio stays in the browser cache.
+
+## [Renshuu](https://xzhrael.github.io/ravenkana/kotoba/mnn-1/study/?renshuu=menu)
 
 Choose **All**, **JFT-Basic A2**, or **JLPT** (Mixed, N5, N4) above the situations. The four exercises share this setting. Each keeps one unfinished round and its own question history in this browser. Clearing site data clears that history. No account is required.
 
@@ -65,7 +69,7 @@ The turtle switches between normal and slow recordings in Reading and Fukushuu. 
 
 To regenerate audio, put VOICEVOX models `1.vvm` and `12.vvm` under `VOICEVOX_DIR/vvm/vvms` and ffmpeg on PATH. Run `python scripts/gen_dialogues.py` for Choukai, add `--reading` for the reading library and its individual turns, or `--exercises` for Bunpou, Dokkai Practice and Sakubun. Rebuild afterward.
 
-For Study examples, each row in `data/reibun.txt` contains a JSON list of `[kana, kanji, Indonesian meaning]` keys, the sentence, its kana reading and the translation, separated by `|`. Several cards can use one sentence. Run `python scripts/gen_dialogues.py --reibun --resume` to generate missing recordings, then rebuild. Omit `--resume` to regenerate all examples after changing pronunciation rules.
+For Study examples, each row in `data/reibun.txt` contains a JSON list of `[kana, kanji, Indonesian meaning]` keys, the sentence, its kana reading and the translation, separated by `|`. Several cards can use one sentence. Run `python scripts/gen_dialogues.py --reibun` to generate missing or changed recordings, then rebuild.
 
 ## Local setup
 
@@ -109,7 +113,15 @@ GitHub Actions scans the Git history and static export with Gitleaks, runs the t
 
 [Content and audio guide](docs/content.md) · [Glossary](GLOSSARY.md) (in Indonesian)
 
+## Card IDs and audio
+
+Keep `data/legacy-layout.json` frozen at `1872a67`. Build generates `data/layout.json` from `data/card-ids.txt` (`id|kana|kanji|meaning`). Keep the ID when editing a row. Assign new IDs in sequence within each collection. Retire deleted IDs as `id|||`. Identical rows use registry order.
+
+Audio generators compare inputs with `data/audio-inputs.json`. Commit the manifest with changed recordings. Use `--force` only for intentional rerecording. Code and translation changes need no synthesis.
+
 ## Credits
+
+[MIT for original code only](LICENSE) · [Voice terms and other exclusions](THIRD_PARTY_NOTICES.md)
 
 - Speaker B in Choukai, Bunpou and Dokkai: **VOICEVOX:雀松朱司** · [Voice library](https://voicevox.hiroshiba.jp/product/wakamatsu_akashi/)
 

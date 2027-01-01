@@ -2,6 +2,8 @@ import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import type { CSSProperties, ReactNode } from "react";
 import "./style.css";
+import { Preferences, ReviewLink } from "./Preferences";
+import { Choice, DialogClose } from "./Controls";
 
 export const sources = {
   mnn1: { title: "Minna no Nihongo I", short: "MNN I", kind: "Kotoba", unit: "Chapter" },
@@ -122,6 +124,7 @@ function Sidebar() {
             <Tabs />
             <ExercisesLink />
           </nav>
+          <Preferences />
           <footer>Voice: VOICEVOX:冥鳴ひまり</footer>
         </div>
       </aside>
@@ -144,18 +147,15 @@ const check = <Icon path="M5 12.5l4.5 4.5L19 7.5" />;
 
 function SetSize({ state }: { state: LibraryState }) {
   return (
-    <select
-      className="set-size"
-      aria-label="Cards per set"
-      value={state.setSize}
-      onChange={(event) => state.resizeSets(Number(event.currentTarget.value))}
-    >
-      {Array.from({ length: state.maxSize }, (_, i) => (
-        <option key={i} value={i + 1}>
-          {i + 1} {i === 0 ? "card" : "cards"} per set
-        </option>
-      ))}
-    </select>
+    <Choice
+      label="Cards per set"
+      value={String(state.setSize)}
+      onChange={(value) => state.resizeSets(Number(value))}
+      items={Array.from({ length: state.maxSize }, (_, i) => [
+        String(i + 1),
+        `${i + 1} ${i === 0 ? "card" : "cards"} per set`,
+      ])}
+    />
   );
 }
 
@@ -265,11 +265,12 @@ function Toolbar({ state }: { state?: LibraryState }) {
               aria-haspopup="dialog"
               onClick={() => document.querySelector<HTMLDialogElement>("#practiceSettings")!.showModal()}
             >
-              <Icon path="M10 2h4l.6 2.5 2.5 1.4 2.5-.7 2 3.5-1.9 1.8v3l1.9 1.8-2 3.5-2.5-.7-2.5 1.4L14 22h-4l-.6-2.5-2.5-1.4-2.5.7-2-3.5 1.9-1.8v-3L2.4 8.7l2-3.5 2.5.7 2.5-1.4zM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0" />
+              <Icon path="M3 7h3m6 0h9M3 17h9m6 0h3M12 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0M18 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0" />
             </button>
             <dialog id="practiceSettings" aria-labelledby="settingsTitle">
               <form method="dialog">
                 <h2 id="settingsTitle">Practice settings</h2>
+                <DialogClose />
                 {state.source !== "kanji" && (
                   <fieldset>
                     <legend>Card direction</legend>
@@ -336,6 +337,7 @@ function Library({ state }: { state?: LibraryState }) {
           </div>
           <header className="head">
             <Brand compact />
+            <Preferences />
             <div className="collection">
               <h1 id="heading">{info?.title ?? "Loading cards…"}</h1>
               <p id="summary">
@@ -350,6 +352,7 @@ function Library({ state }: { state?: LibraryState }) {
                 )}
               </p>
             </div>
+            {state && <ReviewLink />}
             <div className="mode" role="group" aria-label="Learning mode">
               <button data-go="study">
                 <Icon path="M12 6c-2-1.6-5-2-9-1.5v14c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5v-14c-4-.5-7 0-9 1.5zM12 6v14" />

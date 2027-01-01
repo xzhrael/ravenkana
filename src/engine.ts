@@ -1,7 +1,8 @@
 import { renderLibrary, sources, type Word } from "./App";
 import { createCard } from "./Flashcard";
 import { installPullRefresh } from "./pullRefresh";
-import { record, dueCards, enabled } from "./review";
+import { record, dueCards, enabled, roundSize } from "./review";
+import { migrate, currentIds } from "./progress";
 import { exercisesPage, exerciseFromURL } from "./Exercises";
 import { prepareAudio } from "./bank";
 import legacy from "../data/kanji_legacy.json";
@@ -51,7 +52,9 @@ const anim = (el: Element, frames: Keyframe[], opt?: KeyframeAnimationOptions) =
   calm
     ? el.animate([], 0)
     : el.animate(frames, { duration: 450, easing: "cubic-bezier(.22,.8,.24,1)", ...opt });
+let temporarySession = false;
 const load = <T>(k: string, d: T): T => {
+  if (temporarySession) return d;
   try {
     return JSON.parse(localStorage.getItem("kotoba." + k) ?? "null") ?? d;
   } catch {
@@ -59,6 +62,7 @@ const load = <T>(k: string, d: T): T => {
   }
 };
 const save = (k: string, v: unknown) => {
+  if (temporarySession) return;
   try {
     localStorage.setItem("kotoba." + k, JSON.stringify(v));
   } catch {}
@@ -284,10 +288,20 @@ function selectSource(id: Source, m: Mode) {
   deck = library[id]!;
   chapters = Object.keys(deck).map(Number);
   if (id === "kanji") migrateKanji();
+  try {
+    migrate(id);
+    if (id !== "kanji") migrate("kanji");
+  } catch {
+    temporarySession = true;
+    toast("Could not migrate progress. Flashcard progress will not be saved. Check browser storage.");
+  }
   const defaultSize = id === "jft" ? 35 : id === "kanji" ? 10 : 20;
   const size = load<number>(key("setSize"), defaultSize);
   arrangeSets(Number.isInteger(size) && size >= 1 && size <= maxSize() ? size : defaultSize);
-  bottomNav.style.setProperty("--slot", String(exercise ? order.length : slot));
+  bottomNav.style.setProperty(
+    "--slot",
+    String(exercise && exercise !== "fukushuu" ? order.length : slot),
+  );
   numbers.value = "";
   customCards = null;
   if (id === "kanji") {
@@ -295,7 +309,7 @@ function selectSource(id: Source, m: Mode) {
     parseNumbers();
   }
   const progress = load<typeof seen>(key("seen"), {});
-  const saved = maxSize() ? load<number[]>(key("studied"), []) : [];
+  const saved = load<number[]>(key("studied"), []);
   studied = new Set(Array.isArray(saved) ? saved : []);
   for (const [ch, group] of Object.entries(library[id]!)) {
     const count = progress[Number(ch)];
@@ -328,6 +342,9 @@ function restoreProgress() {
     if (i >= 0) last = { ch, i };
   }
 }
+function pageSuffix() {
+  return exercise === "fukushuu" ? "?review=today" : exercise ? `?renshuu=${exercise}` : "";
+}
 function setMode(m: Mode, reset = true) {
   cancelPull();
   navigation++;
@@ -339,17 +356,18 @@ function setMode(m: Mode, reset = true) {
     .forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.go === mode)));
   document.querySelectorAll<HTMLAnchorElement>("[data-source]").forEach((t) => {
     t.href = route(t.dataset.source as Source, mode);
-    if (!exercise && t.dataset.source === source) t.setAttribute("aria-current", "page");
+    if ((!exercise || exercise === "fukushuu") && t.dataset.source === source)
+      t.setAttribute("aria-current", "page");
     else t.removeAttribute("aria-current");
   });
   document.querySelectorAll<HTMLAnchorElement>(".exercises-link").forEach((t) => {
     t.href = route(source, mode) + "?renshuu=menu";
-    if (exercise) t.setAttribute("aria-current", "page");
+    if (exercise && exercise !== "fukushuu") t.setAttribute("aria-current", "page");
     else t.removeAttribute("aria-current");
   });
   markSidebar();
-  document.title = `${exercise ? "Renshuu" : mode === "study" ? "Study" : "Practice"} · ${info.kind}: ${info.title} | Ravenkana`;
-  const target = route(source, mode) + (exercise ? `?renshuu=${exercise}` : "");
+  document.title = `${exercise === "fukushuu" ? "Fukushuu" : exercise ? "Renshuu" : mode === "study" ? "Study" : "Practice"} · ${info.kind}: ${info.title} | Ravenkana`;
+  const target = route(source, mode) + pageSuffix();
   if (location.href !== target) history.pushState(null, "", target);
   if (reset) $("library").scrollTop = 0;
   show("library");
@@ -444,7 +462,7 @@ function reviewList() {
   return dueCards(source)
     .map((n) => all[n - 1])
     .filter(Boolean)
-    .slice(0, 10);
+    .slice(0, roundSize());
 }
 function startReview() {
   const list = reviewList();
@@ -555,16 +573,11 @@ function paint() {
   card.classList.remove("instant");
   if (focused) card.querySelector<HTMLElement>(".front .body")!.focus({ preventScroll: true });
   if (S.mode === "study") {
-    if (maxSize()) {
-      const number = original.get(w)!.number;
-      if (!studied.has(number)) {
-        studied.add(number);
-        seen[S.ch]++;
-        save(key("studied"), [...studied]);
-      }
-    } else {
-      seen[S.ch] = Math.max(seen[S.ch] || 0, S.i + 1);
-      save(key("seen"), seen);
+    const number = original.get(w)!.number;
+    if (!studied.has(number)) {
+      studied.add(number);
+      seen[S.ch]++;
+      save(key("studied"), [...studied]);
     }
     last = { ch: S.ch, i: S.i };
     savePosition();
@@ -722,7 +735,7 @@ function grade(ok: boolean) {
     if (S.mode !== "practice") return;
     const c = S.list.shift()!;
     try {
-      record(source, original.get(c.w)!.number, ok);
+      if (!temporarySession) record(source, original.get(c.w)!.number, ok);
     } catch {
       toast("Could not save your Fukushuu schedule.");
     }
@@ -840,6 +853,7 @@ const savedVolume = load("volume", 100);
 slider.valueAsNumber =
   Number.isInteger(savedVolume) && savedVolume >= 0 && savedVolume <= 100 ? savedVolume : 100;
 function updateVolume() {
+  slider.style.backgroundSize = `${slider.value}% 6px,100% 6px`;
   const level = slider.valueAsNumber;
   $("level").textContent = level + "%";
   slider.setAttribute("aria-valuetext", level + "%");
@@ -1031,7 +1045,7 @@ function leave() {
 document.addEventListener("click", (e) => {
   if (!(e.target instanceof Element)) return;
   const link = e.target.closest<HTMLElement>("[data-source]");
-  const destination = e.target.closest<HTMLAnchorElement>(".exercises-link, #exercises a");
+  const destination = e.target.closest<HTMLAnchorElement>(".review-link, .exercises-link, #exercises a");
   if (destination) {
     if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && destination.origin === location.origin) {
       e.preventDefault();
@@ -1160,9 +1174,13 @@ async function navigate(id: Source, m: Mode, replace = false, nextExercise: type
   $("loadError").hidden = true;
   if (!library[id]) {
     try {
-      const response = await fetch(new URL(`api/v1/collections/${id}.json?v=himari`, root));
+      const response = await fetch(new URL(`api/v1/collections/${id}.json?v=ids`, root));
       if (!response.ok) throw Error(String(response.status));
       const data = await response.json();
+      const ids = Object.values(data as Record<string, { ids: string[] }>).flatMap((g) => g.ids);
+      const expected = currentIds(id);
+      if (ids.length !== expected.length || ids.some((uid, i) => uid !== expected[i]))
+        throw Error("Card layout mismatch");
       if (request !== navigation) return;
       library[id] = data;
     } catch {
@@ -1180,7 +1198,7 @@ async function navigate(id: Source, m: Mode, replace = false, nextExercise: type
   }
   if (exercise) hush();
   exercise = nextExercise;
-  if (replace) history.replaceState(null, "", route(id, m) + (exercise ? `?renshuu=${exercise}` : ""));
+  if (replace) history.replaceState(null, "", route(id, m) + pageSuffix());
   $("library").removeAttribute("aria-busy");
   selectSource(id, m);
   app.classList.add("ready");

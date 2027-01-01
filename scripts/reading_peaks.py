@@ -4,12 +4,14 @@ from pathlib import Path
 import subprocess
 
 
-def generate():
-    tracks = {}
+def generate(changed=None):
+    tracks = {} if changed is None else json.loads(Path("data/reading-peaks.json").read_text())
     turns = json.loads(Path("data/reading-turns.json").read_text())
     clips = Path("dist/audio/reading/turns")
     clips.mkdir(parents=True, exist_ok=True)
     for path in sorted(Path("dist/audio/reading").glob("*.mp3")):
+        if changed is not None and path.stem not in changed:
+            continue
         pcm = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(path),
                                        "-ac", "1", "-f", "s16le", "-"])
         samples = memoryview(pcm).cast("h")

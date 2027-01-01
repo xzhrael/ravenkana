@@ -21,7 +21,11 @@ class CatalogTest(unittest.TestCase):
                 groups = response.json()
                 self.assertEqual(groups, json.loads((DIST / path).read_text(encoding="utf-8")))
                 self.assertEqual(sum(len(group["words"]) for group in groups.values()), count)
+                ids = [uid for group in groups.values() for uid in group["ids"]]
+                self.assertEqual(len(set(ids)), count)
+                self.assertTrue(all(uid.startswith(name+"-") for uid in ids))
                 for group in groups.values():
+                    self.assertEqual(len(group["ids"]),len(group["words"]))
                     self.assertEqual(len(group["words"]), len(group["examples"]))
                     for text, reading, translation, recording in group["examples"]:
                         self.assertTrue(text and reading and translation)

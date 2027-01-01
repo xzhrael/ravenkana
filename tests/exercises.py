@@ -46,6 +46,11 @@ server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
 threading.Thread(target=server.serve_forever, daemon=True).start()
 base = f"http://127.0.0.1:{server.server_port}/kotoba/jft-basic/study/"
 
+def choose(page, parent, value):
+    page.click(f"{parent} .choice:visible")
+    page.click(f'{parent} [role=option][data-value="{value}"]:visible')
+
+
 with sync_playwright() as p:
     browser = p.chromium.launch(args=["--no-proxy-server"])
     page = browser.new_page(viewport={"width": 320, "height": 670}, reduced_motion="reduce")
@@ -80,7 +85,7 @@ with sync_playwright() as p:
     page.click("#close")
     page.click(".bot .exercises-link")
     page.wait_for_selector("#exercises")
-    assert page.locator(".exercise-list a").count() == 5
+    assert page.locator(".exercise-list a").count() == 4
     assert not page.locator(".exercise-back").count()
     for width in (320, 360, 375, 768, 1200):
         page.set_viewport_size({"width": width, "height": 750})
@@ -89,23 +94,24 @@ with sync_playwright() as p:
             const nav = document.querySelector('.bot').getBoundingClientRect();
             return panel.scrollWidth <= panel.clientWidth && nav.left >= 0 && nav.right <= innerWidth;
         }"""), width
-    page.click('[href$="renshuu=fukushuu"]')
-    page.click(".review-toggle input")
+    page.goto(base)
+    page.click(".review-link")
+    assert page.is_checked(".review-toggle input")
     page.click(".side [data-source=jft]")
     page.click('[data-go="practice"]')
     page.click('[aria-label="Practice settings"]')
-    page.select_option("#practicePanel select", "1")
+    choose(page, "#practicePanel", "1")
     page.click("dialog .main")
     page.click('#practiceGrid [data-ch="1"]')
     page.click("#start")
     page.click("[data-act=again]")
     page.click("[data-act=got]")
-    key = "kotoba.fukushuu.jft"
+    key = "kotoba.fukushuu.jft.ids"
     schedule = page.evaluate("k => JSON.parse(localStorage.getItem(k))", key)
-    assert schedule["1"]["step"] == 0
+    assert schedule["jft-000001"]["step"] == 0
     page.evaluate("""k => {
         const data = JSON.parse(localStorage.getItem(k));
-        data[1].due--;
+        data["jft-000001"].due--;
         localStorage.setItem(k, JSON.stringify(data));
     }""", key)
     page.goto(base + "?renshuu=fukushuu")
@@ -113,7 +119,7 @@ with sync_playwright() as p:
     assert page.inner_text("#card .front rt")=="さかな"
     page.click("#card")
     page.click("[data-act=got]")
-    assert page.evaluate("k => JSON.parse(localStorage.getItem(k))[1].step", key) == 1
+    assert page.evaluate("k => JSON.parse(localStorage.getItem(k))['jft-000001'].step", key) == 1
     page.click('[data-end=back]')
     page.click('.side [data-source=jft]')
     page.click('[data-go=practice]')
@@ -261,8 +267,8 @@ with sync_playwright() as p:
         page.click(".lesson .main")
     page.reload()
     assert page.inner_text(".new-count")=="All seen"
-    page.once("dialog",lambda dialog:dialog.accept())
     page.click(".exercise-list button")
+    page.click(".confirmation .main")
     assert page.locator(".passage").evaluate("p=>{const c=p.cloneNode(true);c.querySelectorAll('rt').forEach(t=>t.remove());return c.textContent}")==group[0]["data"][0]
     page.evaluate("localStorage.removeItem('kotoba.renshuu.filter')")
     page.wait_for_function("!!navigator.serviceWorker.controller")
@@ -282,6 +288,50 @@ with sync_playwright() as p:
     page.wait_for_selector("#studyGrid .tile")
     assert page.evaluate("document.querySelector('link[rel=manifest]').href.endsWith('/manifest.webmanifest')")
     assert not errors, errors
+    page.click(".preferences > button:visible")
+    choose(page, ".preferences", "dark")
+    with page.expect_download() as exported:
+        page.click("text=Export progress")
+    backup=exported.value.path()
+    saved=json.loads(backup.read_text(encoding="utf8"))["data"]
+    other=browser.new_page(reduced_motion="reduce",viewport={"width":320,"height":680})
+    other.set_default_timeout(5000)
+    other.goto(base)
+    other.click(".preferences > button:visible")
+    upload=other.locator(".preferences input")
+    upload.set_input_files({"name":"bad.json","mimeType":"application/json","buffer":b"{}"})
+    other.wait_for_selector(".preferences [role=alert]")
+    upload.set_input_files(backup)
+    with other.expect_event("load"):
+        other.click(".confirmation .main")
+    other.wait_for_selector("html.dark .review-link")
+    assert other.evaluate("key=>localStorage.getItem(key)",key)==saved[key]
+    other.evaluate("""()=>{
+        localStorage.clear();
+        const schedule={};
+        for(let i=1;i<=40;i++)schedule[i]={due:1,step:2};
+        localStorage.setItem('kotoba.fukushuu.jft',JSON.stringify(schedule));
+        localStorage.setItem('kotoba.jft.layout',JSON.stringify({1:['jft-999999','jft-000002','jft-000001']}));
+        localStorage.setItem('kotoba.jft.studied','[1,3]');
+        localStorage.setItem('kotoba.jft.last','{"ch":1,"i":2}');
+        localStorage.setItem('kotoba.jft.size35.perfect','{"1":3}');
+    }""")
+    for _ in range(2):
+        other.reload()
+        other.wait_for_selector(".review-link")
+        assert other.inner_text(".review-link")=="Review today: 40"
+        assert other.evaluate("JSON.parse(localStorage['kotoba.jft.studied'])")==[1]
+        assert other.evaluate("JSON.parse(localStorage['kotoba.jft.last']).i")==0
+        assert other.evaluate("localStorage['kotoba.jft.size35.perfect']")=="{}"
+        assert other.evaluate("JSON.parse(localStorage['kotoba.fukushuu.jft.ids'])['jft-000002'].step")==2
+    other.click(".review-link")
+    other.wait_for_selector(".planner .main")
+    assert other.inner_text(".planner .main")=="Review 30 cards"
+    for size,count in [("10",10),("all",40)]:
+        choose(other, ".planner", size)
+        assert other.inner_text(".planner .main")==f"Review {count} cards"
+    other.click(".planner .main")
+    assert other.evaluate("S.total")==40
     browser.close()
 server.shutdown()
-print("Renshuu: five modes, practice direction, schedule, audio, Reibun and mobile layout ok")
+print("Renshuu: four modes, practice direction, schedule, audio, Reibun and mobile layout ok")
