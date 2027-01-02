@@ -207,6 +207,13 @@
 .home-list + .home-list {
   margin-top: 16px;
 }
+.quick-summary {
+  animation: home-in var(--fast) var(--smooth);
+  overflow-wrap: anywhere;
+}
+.quick-summary .home-row:last-child {
+  color: var(--accent);
+}
 .home-decks .home-row {
   min-height: 76px;
 }

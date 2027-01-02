@@ -51,6 +51,132 @@ def choose(page, parent, value):
     page.click(f'{parent} [role=option][data-value="{value}"]:visible')
 
 
+def quick_practice(page):
+    def select(name, value):
+        page.click(f'.quick-field .choice[aria-label="{name}"]')
+        page.click(f'.choice-list:visible [data-value="{value}"]')
+
+    def stats(name):
+        return page.evaluate("name=>JSON.parse(localStorage['kotoba.renshuu.quick.'+name])", name)
+
+    def leave():
+        page.click(".quick-title button")
+        page.click(".quick-round .confirmation .main")
+
+    def answers():
+        choices = page.locator(".quick-answers button span").all_inner_texts()
+        assert len(set(choices)) == 4 and all(choices), choices
+        return choices
+
+    chars = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん"
+    latin = "a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no ha hi fu he ho ma mi mu me mo ya yu yo ra ri ru re ro wa wo n"
+    reading = dict(zip(chars, latin.split()))
+    page.set_viewport_size({"width": 375, "height": 812})
+    assert page.locator(".quick-menu a").count() == 4
+    page.click('.quick-menu [data-subject="hiragana"]')
+    page.click(".quick-modes button:last-child")
+    assert page.is_disabled(".quick-launch button")
+    page.click(".quick-modes button:first-child")
+    select("Characters", "1")
+    page.click(".quick-launch button")
+    assert page.locator(".bot").is_hidden()
+    assert not page.evaluate("document.querySelector('.quick-round').getAnimations({subtree:true}).length")
+    page.keyboard.press("Escape")
+    page.wait_for_selector(".quick-round .confirmation[open]")
+    page.keyboard.press("Escape")
+    page.wait_for_selector(".quick-round .confirmation", state="detached")
+    for n in range(10):
+        char = page.inner_text(".quick-prompt")
+        correct = answers().index(reading[char])
+        if not n:
+            missed = char
+        page.keyboard.press(str((correct + int(n == 0)) % 4 + 1))
+        page.wait_for_selector(".quick-feedback")
+        assert page.locator("[data-result=correct] span").inner_text() == reading[char]
+        assert page.locator("[data-result=wrong]").count() == int(n == 0)
+        page.keyboard.press("Enter")
+    page.wait_for_selector(".quick-results")
+    assert page.inner_text(".quick-ring strong") == "90%"
+    assert stats("hiragana") == {"answered": 10, "correct": 9, "best": 1260, "combo": 9, "missed": {missed: "romaji"}}
+    page.click(".result-controls .main")
+    page.click(".quick-launch button")
+    assert page.inner_text(".quick-prompt") == missed
+    page.keyboard.press(str(answers().index(reading[missed]) + 1))
+    page.click(".quick-feedback .main")
+    assert not stats("hiragana")["missed"]
+    page.click(".result-controls button")
+    page.click(".quick-modes button:nth-child(3)")
+    page.click(".quick-launch button")
+    cards = page.locator(".quick-board button")
+    pairs = cards.locator("span").all_inner_texts()
+    assert len(set(pairs)) == 12
+    cards.first.click()
+    cards.nth(next(i for i in range(1, 12, 2) if pairs[i] != reading[pairs[0]])).click()
+    page.wait_for_selector(".quick-board [data-result=wrong]", state="detached")
+    for i in range(0, 12, 2):
+        cards.nth(pairs.index(reading[pairs[i]])).click()
+        cards.nth(i).click()
+    page.wait_for_selector(".quick-results")
+    assert page.inner_text(".quick-ring span") == "6/7 correct"
+    assert stats("hiragana")["missed"] == {pairs[0]: "romaji"}
+    page.click(".result-controls button:first-child")
+    page.click(".exercise-back")
+    page.click('[data-subject="katakana"]')
+    select("Characters", "3")
+    select("Direction", "kana")
+    page.click(".quick-modes button:nth-child(2)")
+    page.click(".quick-launch button")
+    assert all(len(kana) == 2 for kana in answers())
+    page.click(".quick-answers button")
+    page.wait_for_selector(".quick-answers button:enabled")
+    page.evaluate("window.realNow=Date.now; Date.now=()=>window.realNow()+61000")
+    page.wait_for_selector(".quick-results")
+    page.evaluate("Date.now=window.realNow")
+    assert stats("katakana")["answered"] == 1
+    page.goto(base + "?renshuu=kanji")
+    page.wait_for_selector(".quick-setup")
+    assert page.url.endswith("/kanji/jft-basic/study/?renshuu=kanji")
+    page.click(".quick-select a:nth-child(2)")
+    select("Chapter", "26")
+    assert page.is_disabled(".quick-launch button")
+    select("Chapter", "28")
+    page.click(".quick-launch button")
+    assert page.inner_text(".quick-prompt") == "お願い"
+    page.keyboard.press(str((answers().index("おねがい") + 1) % 4 + 1))
+    page.click(".quick-feedback .main")
+    assert len(stats("kanji.mnn2")["missed"]) == 1
+    page.click(".result-controls button:first-child")
+    page.click(".quick-select a:last-child")
+    assert page.inner_text(".quick-modes small") == "0"
+    page.click(".exercise-back")
+    page.click('.quick-menu [data-subject="kotoba"]')
+    select("Set", "1")
+    select("Direction", "listen")
+    page.click(".quick-launch button")
+    page.wait_for_selector(".quick-paper .say.on")
+    page.click(".quick-paper [data-slow]")
+    page.wait_for_selector(".quick-paper [data-slow].on")
+    answers()
+    page.click(".quick-answers button")
+    page.click(".quick-explanation [data-reibun] .say")
+    page.wait_for_selector(".quick-explanation [data-reibun] .say.on")
+    leave()
+    assert stats("kotoba.jft")["answered"] == 1
+    assert not page.evaluate("Object.keys(localStorage).some(k=>k.includes('fukushuu') || k.endsWith('.perfect'))")
+    page.wait_for_function("!!navigator.serviceWorker.controller")
+    page.context.set_offline(True)
+    page.reload()
+    select("Direction", "listen")
+    page.click(".quick-launch button")
+    page.wait_for_selector(".quick-answers button:enabled")
+    leave()
+    page.click(".bot .home-link")
+    page.click('[aria-label="Renshuu progress"] button:last-child')
+    summary = page.inner_text(".quick-summary")
+    assert "Kotoba · JFT" in summary and "Kanji · MNN II" in summary and "Best combo 9×" in summary
+    page.context.set_offline(False)
+
+
 with sync_playwright() as p:
     browser = p.chromium.launch(args=["--no-proxy-server"])
     page = browser.new_page(viewport={"width": 320, "height": 670}, reduced_motion="reduce")
@@ -94,6 +220,8 @@ with sync_playwright() as p:
             const nav = document.querySelector('.bot').getBoundingClientRect();
             return panel.scrollWidth <= panel.clientWidth && nav.left >= 0 && nav.right <= innerWidth;
         }"""), width
+    quick_practice(page)
+    page.set_viewport_size({"width": 1200, "height": 750})
     page.goto(base)
     page.click(".review-link")
     assert page.is_checked(".review-toggle input")
@@ -316,6 +444,9 @@ with sync_playwright() as p:
     assert other.inner_text(".home-review:first-child") == "MNN · Paused"
     assert other.evaluate("localStorage['kotoba.mnn.round']") == "10"
     assert other.evaluate("localStorage['kotoba.recent']") == saved["kotoba.recent"]
+    for k in ("hiragana", "katakana", "kanji.mnn2", "kotoba.jft"):
+        name = f"kotoba.renshuu.quick.{k}"
+        assert other.evaluate("key=>localStorage[key]", name) == saved[name]
     assert "opened" in other.inner_text('#home a[href$="renshuu=dokkai"]')
     other.goto(base)
     other.evaluate("""()=>{
@@ -346,4 +477,4 @@ with sync_playwright() as p:
     assert other.evaluate("S.total")==40
     browser.close()
 server.shutdown()
-print("Renshuu: four modes, practice direction, schedule, audio, Reibun and mobile layout ok")
+print("Renshuu: Quick and Skill Practice, backups, schedule, audio, Reibun and mobile layout ok")

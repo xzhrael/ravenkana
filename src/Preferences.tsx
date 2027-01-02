@@ -3,6 +3,7 @@ import { enabled, reviewCounts } from "./review";
 import { familyOf, sourceIds, type Source } from "./collections";
 import paths from "../data/routes.json";
 import { filters } from "./bank";
+import { validStats } from "./quick";
 import { Choice, DialogClose, useConfirm } from "./Controls";
 import { snapshot, restore, currentIds, legacyIds } from "./progress";
 
@@ -66,6 +67,8 @@ function validate(text: string) {
         )
           throw Error();
       }
+    } else if (key.startsWith("kotoba.renshuu.quick.")) {
+      if (!validStats(key.slice("kotoba.renshuu.".length), v)) throw Error();
     } else if (key.startsWith("kotoba.renshuu.")) {
       if (
         !/^kotoba\.renshuu\.(bookmarks|readingHistory|readingMode|filter|(bunpou|choukai|dokkai|sakubun)\.(round|seen|results))$/.test(

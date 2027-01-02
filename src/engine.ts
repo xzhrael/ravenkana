@@ -16,6 +16,7 @@ import {
 } from "./progress";
 import { homePage } from "./Home";
 import { exercisesPage, exerciseFromURL } from "./Exercises";
+import { isSubject, quickSource, subjects, type Voices } from "./quick";
 import { prepareAudio } from "./bank";
 import paths from "../data/routes.json";
 renderLibrary();
@@ -335,7 +336,9 @@ function setMode(m: Mode, reset = true) {
     .querySelectorAll<HTMLElement>("[data-go]")
     .forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.go === mode)));
   markNavigation();
-  document.title = `${exercise === "fukushuu" ? "Fukushuu" : exercise ? "Renshuu" : mode === "study" ? "Study" : "Practice"} · ${info.kind}: ${info.title} | Ravenkana`;
+  document.title = exercise && isSubject(exercise)
+    ? `${subjects[exercise][0]} · Quick Practice | Ravenkana`
+    : `${exercise === "fukushuu" ? "Fukushuu" : exercise ? "Renshuu" : mode === "study" ? "Study" : "Practice"} · ${info.kind}: ${info.title} | Ravenkana`;
   const target = route(source, mode) + pageSuffix();
   if (location.href !== target) history.pushState(null, "", target);
   if (reset) $("library").scrollTop = 0;
@@ -408,7 +411,7 @@ function refresh() {
   };
   renderLibrary(
     state,
-    exercise ? exercisesPage(state, startReview, route(source, mode), exercise, visit) : null,
+    exercise ? exercisesPage(state, startReview, route(source, mode), exercise, visit, voices) : null,
   );
   if (exercise) return;
   updateStart();
@@ -468,17 +471,25 @@ function audioURL(file: string) {
   const versions: Record<string, string> = audioVersions;
   return `audio/${file}.mp3?v=${versions[file] ?? "himari"}`;
 }
+function recording(word: Word, slow = false) {
+  const { ch, i } = original.get(word)!;
+  const folder = source === "mnn1" ? (i < library[source]![ch].booklet ? "" : "supplement/") : source + "/";
+  return folder + (slow ? "sl" : "ch") + String(ch).padStart(2, "0");
+}
+const voices: Voices = {
+  play: speak,
+  stop: hush,
+  muted: () => !slider.valueAsNumber,
+  path: (word) => audioURL(recording(word)),
+  example(word) {
+    const { ch, i } = original.get(word)!;
+    return library[source]![ch].examples[i];
+  },
+};
 function open() {
   navigation++;
   const session = S;
-  const groups = new Set(
-    S.list.map(({ w }) => {
-      const { ch, i } = original.get(w)!;
-      const folder =
-        source === "mnn1" ? (i < library[source]![ch].booklet ? "" : "supplement/") : source + "/";
-      return `${folder}ch${String(ch).padStart(2, "0")}`;
-    }),
-  );
+  const groups = new Set(S.list.map(({ w }) => recording(w)));
   showVolume(false);
   if (view !== "session") returnFocus = document.activeElement as HTMLElement | null;
   resetTurn();
@@ -874,11 +885,11 @@ function hush() {
   playing = null;
 }
 async function speak(btn: HTMLElement, word?: Word) {
-  if (!word && (S.busy || S.over)) return;
+  if (!word && (S.busy || S.over)) return false;
   if (!slider.valueAsNumber) {
-    if (word) return toast("Audio is muted. Adjust the volume in Study.");
-    showVolume(true);
-    return;
+    if (word) toast("Audio is muted. Adjust the volume in Study.");
+    else showVolume(true);
+    return false;
   }
   hush();
   const request = audioRequest,
@@ -886,11 +897,10 @@ async function speak(btn: HTMLElement, word?: Word) {
     slow = !!btn.dataset.slow;
   const group = library[source]![ch],
     [start, length] = (slow ? group.slow : group.normal)[index];
-  const folder = source === "mnn1" ? (index < group.booklet ? "" : "supplement/") : source + "/";
   const example = btn.closest<HTMLElement>("[data-reibun]")?.dataset.reibun;
   const file = example
     ? `reibun/${example}${slow ? "-slow" : ""}`
-    : folder + (slow ? "sl" : "ch") + String(ch).padStart(2, "0");
+    : recording(word ?? current().w, slow);
   btn.setAttribute("aria-busy", "true");
   try {
     const audioSession = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
@@ -915,7 +925,7 @@ async function speak(btn: HTMLElement, word?: Word) {
       );
     }
     const buffer = await buffers.get(file)!;
-    if (request !== audioRequest) return;
+    if (request !== audioRequest) return false;
     playing = ctx.createBufferSource();
     playing.buffer = buffer;
     playing.connect(gain);
@@ -924,9 +934,11 @@ async function speak(btn: HTMLElement, word?: Word) {
     btn.classList.remove("on");
     btn.offsetWidth;
     btn.classList.add("on");
+    return true;
   } catch {
     buffers.delete(file);
     if (request === audioRequest) toast("The audio didn't load. Check your connection and try again.");
+    return false;
   } finally {
     btn.removeAttribute("aria-busy");
   }
@@ -1265,7 +1277,8 @@ function visit(url: URL, replace = false) {
   const m = parts.pop() === "practice" ? "practice" : "study";
   const prefix = parts.join("/");
   const id = sourceIds.find((key) => paths[key] === prefix || key === prefix);
-  navigate(id || "mnn1", m, replace, exerciseFromURL(url));
+  const requested = exerciseFromURL(url);
+  navigate(quickSource(requested ?? "", id || "mnn1"), m, replace, requested);
 }
 function restoreRoute() {
   visit(new URL(location.href), true);

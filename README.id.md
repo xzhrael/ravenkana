@@ -61,6 +61,23 @@ Di **Settings**, pilih Light, Dark, atau System. **Export progress** mengunduh s
 
 ## [Renshuu](https://xzhrael.github.io/ravenkana/kotoba/mnn-1/study/?renshuu=menu)
 
+### Quick Practice
+
+Pilih **Hiragana** atau **Katakana** untuk membaca kana atau mencari huruf yang sesuai dengan romaji. Masing-masing punya 46 huruf dasar, 25 huruf dengan dakuten atau handakuten, dan 33 kombinasi youon. Pilih **Mixed** untuk berlatih dengan seluruh 104 huruf dan kombinasi.
+
+Untuk **Kanji** dan **Kotoba**, pilih MNN I, MNN II, atau JFT, lalu pilih bab atau set. Kanji hanya memakai kartu yang memuat tulisan kanji. Di Kotoba, kamu juga bisa mendengarkan audio lalu memilih arti atau kata dalam bahasa Jepang. Saat offline, soal audio memakai rekaman yang sudah disimpan browser.
+
+- **Quiz** berisi hingga 10, 20, atau 30 soal. Ketuk jawaban atau tekan angka 1–4. Setelah menjawab soal Kanji atau Kotoba, kamu bisa mendengarkan kata dan contoh kalimat dengan kecepatan normal atau pelan.
+- **Blitz** berpindah soal otomatis selama 60 detik. Waktu tetap berjalan saat kamu berganti tab.
+- **Match** berisi enam pasang kartu. Pilih satu kartu dari tiap kolom. Setiap percobaan masuk dalam perhitungan akurasi.
+- **Mistakes** mengulang kartu sesuai arah soal terakhir yang kamu jawab salah. Jawab dengan benar pada arah yang sama untuk menghapusnya dari daftar. Kartu yang salah dipasangkan di Match tetap masuk daftar sampai kamu menjawabnya dengan benar di putaran lain.
+
+Tiap jawaban benar bernilai 100 poin. Setiap jawaban benar sebelumnya dalam satu combo menambah 10 poin, hingga maksimal 200 poin per soal. Jawaban salah memutus combo. Browser langsung menyimpan tiap jawaban. Keluar dari permainan akan mengakhiri putaran.
+
+Di **Home → Renshuu → Quick**, kamu bisa melihat akurasi, skor tertinggi, combo terpanjang, dan jumlah kartu yang perlu diulang. Kanji dan Kotoba mencatat hasil per sumber. Latihan ini tidak mengubah progres Study, centang hijau, atau jadwal Fukushuu.
+
+### Skill Practice
+
 Pilih **All**, **JFT-Basic A2**, atau **JLPT** (Mixed, N5, N4) di atas daftar situasi. Keempat latihan memakai pilihan yang sama. Tiap latihan menyimpan satu putaran tertunda dan riwayat soal di browser ini. Menghapus data situs akan menghapus riwayat. Tidak perlu akun.
 
 Pilih **Bunpou** (500 soal tata bahasa), **Choukai** (300 dialog), **Dokkai** (300 bacaan), atau **Sakubun** (200 tugas menulis dengan contoh jawaban untuk penilaian mandiri). Materi menggunakan pola berulang. Jalur ujian dan level merupakan perkiraan.

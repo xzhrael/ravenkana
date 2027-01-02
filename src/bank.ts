@@ -25,6 +25,15 @@ export type Round = ResponseState & {
 export const emptyResponse: ResponseState = { answer: "", draft: "", checks: [] };
 export type History = Record<string, number>;
 
+export function shuffled<T>(list: T[]) {
+  const copy = [...list];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
 export function eligible(q: Question, filter: Filter) {
   if (filter === "All") return true;
   if (filter === "JFT-Basic A2") return q.route !== "jlpt";
@@ -82,7 +91,7 @@ export function store(name: string, value: unknown) {
 }
 
 const voiceCache = () => caches.open(`ravenkana:${document.baseURI}:voices`);
-export async function savedAudio(bank: Question[]) {
+export async function savedAudio(bank: { code: string; audio?: string }[]) {
   const cache = await voiceCache();
   const urls = new Set((await cache.keys()).map((r) => r.url));
   return new Set(

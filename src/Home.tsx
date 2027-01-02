@@ -3,6 +3,7 @@ import { Brand, CollectionIcon, Icon, type Word } from "./App";
 import { Preferences, ReviewLink } from "./Preferences";
 import { exerciseIcons, modes } from "./Exercises";
 import { readLocal, type History } from "./bank";
+import { isKana, quickSource, quickStats, sourceLabel, subjectKeys, subjects } from "./quick";
 import { families, familyOf, sources, type Family, type Source } from "./collections";
 import type { collectionProgress } from "./progress";
 import paths from "../data/routes.json";
@@ -120,6 +121,7 @@ function Collections({ progress }: Pick<Props, "progress">) {
 }
 
 function Exercises() {
+  const [quick, setQuick] = useState(false);
   const rows = (Object.keys(exerciseIcons) as (keyof typeof exerciseIcons)[]).map((key) => {
     const seen = Object.keys(readLocal<History>(`${key}.seen`, {})).length;
     const answers = Object.values(readLocal<Record<string, boolean>>(`${key}.results`, {}));
@@ -131,15 +133,44 @@ function Exercises() {
     return { key, seen, detail };
   });
   const total = rows.reduce((sum, row) => sum + row.seen, 0);
+  const practice = subjectKeys.flatMap((subject) => {
+    const groups: Source[] = isKana(subject) ? ["jft"] : ["mnn1", "mnn2", quickSource(subject, "jft")];
+    return groups.map((id) => ({ subject, id, ...quickStats(subject, id) }));
+  });
+  const played = practice.filter((item) => item.answered);
+  const answered = played.reduce((sum, item) => sum + item.answered, 0);
   return (
     <section aria-labelledby="activity-title">
       <div className="home-section-head">
         <div>
           <h2 id="activity-title">Renshuu</h2>
-          <p>{count(total)} {total === 1 ? "question" : "questions"} seen</p>
+          <p aria-live="polite">{quick ? `${count(answered)} answered` :
+            `${count(total)} ${total === 1 ? "question" : "questions"} seen`}</p>
+        </div>
+        <div className="mode" role="group" aria-label="Renshuu progress">
+          <button aria-pressed={!quick} onClick={() => setQuick(false)}>Skill</button>
+          <button aria-pressed={quick} onClick={() => setQuick(true)}>Quick</button>
         </div>
       </div>
-      <div className="home-list">
+      {quick ? <div className="home-list quick-summary">
+        {played.map(({ subject, id, answered, correct, best, combo, missed }) => (
+          <a className="home-row" key={`${subject}-${id}`} href={`${paths[id]}/study/?renshuu=${subject}`}>
+            <div>
+              <strong>{subjects[subject][0]}{!isKana(subject) && ` · ${sourceLabel(id)}`}</strong>
+              <small>{count(answered)} answered · {Math.round(100 * correct / answered)}% accuracy</small>
+              <small>Best score {count(best)} · Best combo {combo}× · {Object.keys(missed).length} to retry</small>
+            </div>
+            <Icon path="M9 6l6 6-6 6" />
+          </a>
+        ))}
+        <a className="home-row" href={`${paths.jft}/study/?renshuu=menu`}>
+          <div>
+            <strong>Quick Practice</strong>
+            {!played.length && <small>Play a round to see your accuracy and best score.</small>}
+          </div>
+          <Icon path="M9 6l6 6-6 6" />
+        </a>
+      </div> : <div className="home-list">
         {rows.map(({ key, seen, detail }) => (
           <a key={key} className="home-row" href={`${paths.jft}/study/?renshuu=${key}`}>
             <svg viewBox="0 0 32 32" aria-hidden="true"><path d={exerciseIcons[key]} /></svg>
@@ -151,7 +182,7 @@ function Exercises() {
             <Icon path="M9 6l6 6-6 6" />
           </a>
         ))}
-      </div>
+      </div>}
     </section>
   );
 }

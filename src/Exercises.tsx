@@ -8,6 +8,8 @@ import peaks from "../data/reading-peaks.json";
 import { ExerciseTile } from "./ExerciseTile";
 import { Brand, Icon, color, type LibraryState } from "./App";
 import { familyOf, sources } from "./collections";
+import { QuickMenu, QuickPractice } from "./QuickPractice";
+import { isSubject, subjects, type Subject, type Voices } from "./quick";
 import paths from "../data/routes.json";
 import {
   choose,
@@ -17,6 +19,7 @@ import {
   prepareAudio,
   readLocal,
   savedAudio,
+  shuffled,
   store,
   type Question,
   type Round,
@@ -30,6 +33,7 @@ import "./exercises.css";
 export const modes = {
   menu: ["Renshuu", "練習", "Exercises"],
   fukushuu: ["Fukushuu", "復習", "Scheduled review"],
+  ...subjects,
   bunpou: ["Bunpou", "文法", "Grammar"],
   choukai: ["Choukai", "聴解", "Listening comprehension"],
   dokkai: ["Dokkai", "読解", "Reading comprehension"],
@@ -77,22 +81,13 @@ type Props = {
   visit: (url: URL) => void;
 };
 
-function shuffled<T>(list: T[]) {
-  const copy = [...list];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-}
-
 export const exerciseIcons = {
   bunpou: "M4 6h24M4 14h4m5-3h-2v7h2m7-7h2v7h-2m5-4h3M4 24h16m3 0 2 2 4-5",
   choukai:
     "M4 21v-6a12 12 0 0 1 24 0v6M4 17h4a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a3 3 0 0 1-3-3zM28 17h-4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1a3 3 0 0 0 3-3z",
   dokkai: "M16 9Q10 5 3 6v18q7-1 13 3 6-4 13-3V6q-7-1-13 3v18M7 12l5 1M7 17l5 1M20 13l5-1M20 18l5-1",
   sakubun: "M5 23l2-7L20 3a2 2 0 0 1 3 0l3 3a2 2 0 0 1 0 3L13 22l-8 2zM17 6l6 6M7 16l6 6M4 29h24",
-} satisfies Record<Exclude<Mode, "menu" | "fukushuu">, string>;
+} satisfies Record<Exclude<Mode, "menu" | "fukushuu" | Subject>, string>;
 
 function Label({ item: [name, path, description], icon }: { item: readonly string[]; icon?: string }) {
   return (
@@ -998,11 +993,12 @@ export function exercisesPage(
   base: string,
   mode: Mode,
   visit: Props["visit"],
+  voices: Voices,
 ) {
   const [name, ja, description] = modes[mode];
   const props = { state, startReview, mode, visit };
   return (
-    <section className="view" id="exercises" key={`${state.source}:${mode}`}>
+    <section className="view" id="exercises" key={isSubject(mode) ? mode : `${state.source}:${mode}`}>
       <div className="wrap exercise-wrap">
         <header className="head">
           <Brand compact />
@@ -1010,26 +1006,35 @@ export function exercisesPage(
             <h1 tabIndex={-1}>{name}</h1>
             <p>
               <b lang="ja">
-                <Ruby text={ja} known={masteredKanji()} />
+                <Ruby text={ja} known={masteredKanji()}
+                  kana={mode === "kotoba" ? "ことば" : mode === "kanji" ? "かんじ" : undefined} />
               </b>{" "}
-              · {mode === "fukushuu" ? `${familyOf(state.source)} reviews` : description}
+              <span>
+                · {mode === "fukushuu" ? `${familyOf(state.source)} reviews` : isSubject(mode) ? "Quick Practice" : description}
+              </span>
             </p>
           </div>
         </header>
         {mode === "menu" ? (
-          <div className="grid exercise-list">
-            {(Object.keys(exerciseIcons) as (keyof typeof exerciseIcons)[]).map((key, i) => (
-              <a
-                className="tile"
-                data-mode="study"
-                style={color(i * 5 + 1)}
-                href={`${base}?renshuu=${key}`}
-                key={key}
-              >
-                <Label item={modes[key]} icon={exerciseIcons[key]} />
-              </a>
-            ))}
+          <div className="renshuu-menu">
+            <QuickMenu source={state.source} />
+            <h2>Skill Practice</h2>
+            <div className="grid exercise-list">
+              {(Object.keys(exerciseIcons) as (keyof typeof exerciseIcons)[]).map((key, i) => (
+                <a
+                  className="tile"
+                  data-mode="study"
+                  style={color(i * 5 + 1)}
+                  href={`${base}?renshuu=${key}`}
+                  key={key}
+                >
+                  <Label item={modes[key]} icon={exerciseIcons[key]} />
+                </a>
+              ))}
+            </div>
           </div>
+        ) : isSubject(mode) ? (
+          <QuickPractice subject={mode} state={state} voices={voices} />
         ) : mode === "fukushuu" ? (
           <>
             <a className="btn" href={base}>

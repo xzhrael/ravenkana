@@ -61,6 +61,23 @@ In **Settings**, choose Light, Dark or System. **Export progress** downloads one
 
 ## [Renshuu](https://xzhrael.github.io/ravenkana/kotoba/mnn-1/study/?renshuu=menu)
 
+### Quick Practice
+
+Choose **Hiragana** or **Katakana** to read kana or pick the character that matches the romaji. Each script has 46 basic characters, 25 with dakuten or handakuten and 33 youon combinations. Choose **Mixed** to use all 104.
+
+For **Kanji** or **Kotoba**, choose MNN I, MNN II or JFT, then a chapter or set. Kanji uses cards with kanji in their written forms. Kotoba includes two listening directions. Offline, listening questions use recordings saved in the browser.
+
+- **Quiz** draws up to 10, 20 or 30 questions. Choose an answer or press 1–4. After answering a Kanji or Kotoba question, play the word or its example sentence at either speed.
+- **Blitz** advances automatically for 60 seconds. The timer continues if you switch tabs.
+- **Match** uses six pairs. Pick one card from each column. Each attempt counts toward accuracy.
+- **Mistakes** repeats missed cards in their last missed direction. Answer correctly in that direction to clear a card. A pair missed in Match stays on the list until a later round.
+
+Each correct answer earns 100 points plus 10 per preceding correct answer in the current combo, up to 200 points per answer. A miss resets the combo. Each answer saves immediately. Leaving ends the round.
+
+Under **Home → Renshuu → Quick**, check your accuracy, best score, longest combo and remaining mistakes. Kanji and Kotoba keep separate records for each source. Quick Practice leaves Study progress, green checks and Fukushuu schedules unchanged.
+
+### Skill Practice
+
 Choose **All**, **JFT-Basic A2**, or **JLPT** (Mixed, N5, N4) above the situations. The four exercises share this setting. Each keeps one unfinished round and its own question history in this browser. Clearing site data clears that history. No account is required.
 
 Choose **Bunpou** (500 grammar questions), **Choukai** (300 dialogues), **Dokkai** (300 reading tasks) or **Sakubun** (200 writing prompts with model answers for self-assessment). Patterns recur across exercises. Exam and level labels are estimates.
