@@ -7,20 +7,6 @@
   inset: -11px 12px auto;
   border-top: 1px solid var(--line);
 }
-@media (max-width: 370px) {
-  .app .bot {
-    --tab: 44px;
-    --active: 112px;
-    padding: 5px;
-    font-size: 0.9rem;
-  }
-  .app .bot .tabs {
-    --gap: 2px;
-  }
-  .app .bot .tab[aria-current] span {
-    margin-left: 4px;
-  }
-}
 .reibun,
 .lesson a {
   color: light-dark(#5135b1, #e8dfff);
@@ -200,7 +186,7 @@
 }
 .review-decks {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 .review-decks .tile {
@@ -215,11 +201,6 @@
   right: 10px;
   bottom: 15px;
   color: light-dark(var(--sun), #e8dfff);
-}
-@media (max-width: 600px) {
-  .review-decks {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 .app:has(#exercises .round) .bot {
   visibility: hidden;

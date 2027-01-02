@@ -378,6 +378,10 @@ svg {
   padding-top: 22px;
   border-top: 1px solid var(--ground);
 }
+.side .home-link + .category {
+  margin-top: 12px;
+  padding-top: 16px;
+}
 .tab,
 .mode button {
   position: relative;
@@ -454,7 +458,6 @@ svg {
   box-shadow: 0 16px 36px -12px rgba(var(--shade), 0.5);
   z-index: 8;
   display: none;
-  overflow: clip;
   transition:
     translate 0.55s var(--ease),
     opacity 0.3s,
@@ -493,18 +496,106 @@ svg {
   width: var(--active);
 }
 .bot .tab[aria-current] span {
-  max-width: 76px;
+  max-width: calc(var(--active) - 35px);
   opacity: 1;
   margin-left: 8px;
 }
-@media (max-width: 340px) {
+@media (max-width: 410px) {
   .bot {
-    --tab: 44px;
-    --active: 105px;
+    --tab: 48px;
+    --active: min(max(112px, 7rem), calc(100vw - 174px));
+    padding: 5px;
+    font-size: 0.9rem;
   }
   .bot .tabs {
-    --gap: 3px;
+    --gap: 2px;
   }
+  .bot .tab[aria-current] span {
+    margin-left: 4px;
+    font-size: min(1em, 7.6vw);
+  }
+}
+@media (max-width: 350px) {
+  .bot {
+    --tab: 46px;
+  }
+}
+.nav-options {
+  position: absolute;
+  bottom: calc(100% + 16px);
+  left: 0;
+  right: 0;
+  padding: 10px;
+  border-radius: 22px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 28px -8px rgba(var(--shade), .4);
+  max-height: calc(100dvh - 108px - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform-origin: 40% bottom;
+  animation: nav-in .28s var(--smooth);
+}
+#nav-JFT {
+  transform-origin: 60% bottom;
+}
+@keyframes nav-in {
+  from { opacity: 0; transform: translateY(10px) scale(.96); }
+}
+.nav-options > strong {
+  display: block;
+  padding: 4px 12px 8px;
+  font-size: .88rem;
+  color: var(--soft);
+}
+.nav-options a {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  gap: 10px;
+  min-height: 48px;
+  font-weight: 700;
+  border-radius: 12px;
+  transition: background .25s, transform var(--fast) var(--smooth);
+}
+.nav-options .review-link {
+  justify-self: stretch;
+  margin-top: 6px;
+  flex-wrap: wrap;
+  background: var(--ground);
+}
+.nav-options .review-link span {
+  margin-left: auto;
+  font-size: .88em;
+}
+.nav-options svg {
+  width: 26px;
+  height: 26px;
+  stroke-width: 1.65;
+}
+.collection-link[aria-current] {
+  background: var(--sun);
+  color: white;
+}
+.nav-options a:hover {
+  text-decoration: underline;
+  transform: translateY(-2px);
+}
+.nav-options a:active {
+  transform: scale(.96);
+}
+.nav-family .tab[aria-expanded="true"] svg {
+  transform: translateY(-3px) rotate(-8deg);
+}
+.nav-family .tab[aria-expanded="true"]:not([aria-current]) {
+  background: var(--ground);
+}
+.bot .tab:focus-visible {
+  outline-offset: -3px;
+  outline-color: var(--ink);
+}
+.bot .tab[aria-current]:focus-visible {
+  outline-color: white;
 }
 main {
   flex: 1;

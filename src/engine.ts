@@ -1,15 +1,24 @@
-import { renderLibrary, sources, type Word } from "./App";
+import { renderLibrary, type Word } from "./App";
+import { familyOf, sourceIds, sources, type Source } from "./collections";
 import audioVersions from "../data/audio-versions.json";
 import { createCard } from "./Flashcard";
 import { installPullRefresh } from "./pullRefresh";
 import { record, dueCards, enabled, roundSize } from "./review";
-import { migrate, currentIds } from "./progress";
+import {
+  collectionProgress,
+  currentIds,
+  maxSetSize,
+  migrate,
+  progressKey,
+  savedSize,
+  setKey,
+  studiedCards,
+} from "./progress";
+import { homePage } from "./Home";
 import { exercisesPage, exerciseFromURL } from "./Exercises";
 import { prepareAudio } from "./bank";
-import legacy from "../data/kanji_legacy.json";
 import paths from "../data/routes.json";
 renderLibrary();
-type Source = keyof typeof sources;
 type Mode = "study" | "practice";
 type Clip = [number, number];
 type Deck = Record<
@@ -77,11 +86,10 @@ let seen: Record<number, number>, perfect: Record<number, number>, last: Positio
 let mode: Mode,
   view: "library" | "session" = "library",
   S: Session;
-const key = (k: string) =>
-  source === "mnn1" ? k : source === "kanji" ? `kanji.pdf.${k}` : `${source}.${k}`;
-const maxSize = () => (source === "jft" ? 60 : source === "kanji" ? 30 : 0);
+const key = (k: string) => progressKey(source, k);
+const maxSize = () => maxSetSize(source);
 let setSize = 20;
-const groupKey = (name: string) => key(setSize === 20 ? name : `size${setSize}.${name}`);
+const groupKey = (name: string) => setKey(source, setSize, name);
 const original = new WeakMap<Word, Position & { number: number }>();
 let studied = new Set<number>();
 
@@ -115,6 +123,7 @@ function resizeSets(size: number) {
 }
 
 function savePosition() {
+  save("recent", source);
   if (!last) return save(key("last"), null);
   const { ch, i } = original.get(deck[last.ch].words[last.i])!;
   save(key("last"), { ch, i });
@@ -127,36 +136,6 @@ const cancelPull = installPullRefresh(
   () => view === "library",
 );
 let customCards: Card[] | null = null;
-function migrateKanji() {
-  if (load(key("migrated"), false)) return;
-  const old = load<Position | null>("kanji.last", null),
-    progress = load<typeof seen>("kanji.seen", {}),
-    scores = load<typeof seen>("kanji.perfect", {});
-  const read = new Set<number>(),
-    passed = new Set<number>(),
-    selected = new Set<number>(),
-    oldSets = load<number[]>("kanji.picked", []);
-  legacy.forEach((n, i) => {
-    const c = Math.floor(i / 20) + 1;
-    if (Array.isArray(oldSets) && oldSets.includes(c)) selected.add(n);
-    if (i % 20 < progress[c]) read.add(n);
-    if (scores[c] === Math.min(20, legacy.length - (c - 1) * 20)) passed.add(n);
-  });
-  const counts: typeof seen = {},
-    checks: typeof seen = {};
-  let n = 0;
-  for (const ch of chapters) {
-    const ids = deck[ch].words.map(() => ++n);
-    counts[ch] = ids.filter((i) => read.has(i)).length;
-    if (ids.every((i) => passed.has(i))) checks[ch] = ids.length;
-    const i = old ? ids.indexOf(legacy[(old.ch - 1) * 20 + old.i]) : -1;
-    if (i >= 0) save(key("last"), { ch, i });
-  }
-  save(key("numbers"), [...selected].sort((a, b) => a - b).join(", "));
-  save(key("seen"), counts);
-  save(key("perfect"), checks);
-  save(key("migrated"), true);
-}
 function parseNumbers() {
   const max = total(chapters),
     ids = new Set();
@@ -279,16 +258,11 @@ function revealTiles() {
   );
 }
 function selectSource(id: Source, m: Mode) {
-  const order = Object.keys(sources),
-    slot = order.indexOf(id);
-  const dir = source && mode === m && view === "library" ? Math.sign(slot - order.indexOf(source)) : 0;
-  if (view === "session") closeSession();
+  const dir = home ? 1 : mode === m ? Math.sign(sourceIds.indexOf(id) - sourceIds.indexOf(source)) : 0;
+  home = false;
   source = id;
   reverse = id !== "kanji" && load(key("reverse"), false);
   info = sources[id];
-  deck = library[id]!;
-  chapters = Object.keys(deck).map(Number);
-  if (id === "kanji") migrateKanji();
   try {
     migrate(id);
     if (id !== "kanji") migrate("kanji");
@@ -296,27 +270,14 @@ function selectSource(id: Source, m: Mode) {
     temporarySession = true;
     toast("Could not migrate progress. Flashcard progress will not be saved. Check browser storage.");
   }
-  const defaultSize = id === "jft" ? 35 : id === "kanji" ? 10 : 20;
-  const size = load<number>(key("setSize"), defaultSize);
-  arrangeSets(Number.isInteger(size) && size >= 1 && size <= maxSize() ? size : defaultSize);
-  bottomNav.style.setProperty(
-    "--slot",
-    String(exercise && exercise !== "fukushuu" ? order.length : slot),
-  );
+  arrangeSets(savedSize(id, load));
   numbers.value = "";
   customCards = null;
   if (id === "kanji") {
     numbers.value = load(key("numbers"), "");
     parseNumbers();
   }
-  const progress = load<typeof seen>(key("seen"), {});
-  const saved = load<number[]>(key("studied"), []);
-  studied = new Set(Array.isArray(saved) ? saved : []);
-  for (const [ch, group] of Object.entries(library[id]!)) {
-    const count = progress[Number(ch)];
-    if (Number.isInteger(count) && count > 0)
-      for (const word of group.words.slice(0, count)) studied.add(original.get(word)!.number);
-  }
+  studied = studiedCards(id, load);
   restoreProgress();
   setMode(m);
   if (dir && !calm && !exercise) {
@@ -346,6 +307,24 @@ function restoreProgress() {
 function pageSuffix() {
   return exercise === "fukushuu" ? "?review=today" : exercise ? `?renshuu=${exercise}` : "";
 }
+function markNavigation() {
+  const active = home
+    ? ".home-link"
+    : exercise && exercise !== "fukushuu"
+      ? ".exercises-link"
+      : `[data-source="${source}"], [data-family="${familyOf(source)}"]`;
+  const m = home ? "study" : mode;
+  document.querySelectorAll<HTMLElement>(".tabs .tab").forEach((t) => {
+    if (t.dataset.source) t.setAttribute("href", route(t.dataset.source as Source, m));
+    if (t.matches(".exercises-link"))
+      t.setAttribute("href", route(home ? "jft" : source, m) + "?renshuu=menu");
+    if (t.matches(active)) t.setAttribute("aria-current", t.dataset.family ? "location" : "page");
+    else t.removeAttribute("aria-current");
+  });
+  const tabs = [...bottomNav.querySelectorAll(".tab")];
+  bottomNav.style.setProperty("--slot", String(tabs.findIndex((t) => t.matches(active))));
+  markSidebar();
+}
 function setMode(m: Mode, reset = true) {
   cancelPull();
   navigation++;
@@ -355,18 +334,7 @@ function setMode(m: Mode, reset = true) {
   document
     .querySelectorAll<HTMLElement>("[data-go]")
     .forEach((t) => t.setAttribute("aria-pressed", String(t.dataset.go === mode)));
-  document.querySelectorAll<HTMLAnchorElement>("[data-source]").forEach((t) => {
-    t.href = route(t.dataset.source as Source, mode);
-    if ((!exercise || exercise === "fukushuu") && t.dataset.source === source)
-      t.setAttribute("aria-current", "page");
-    else t.removeAttribute("aria-current");
-  });
-  document.querySelectorAll<HTMLAnchorElement>(".exercises-link").forEach((t) => {
-    t.href = route(source, mode) + "?renshuu=menu";
-    if (exercise && exercise !== "fukushuu") t.setAttribute("aria-current", "page");
-    else t.removeAttribute("aria-current");
-  });
-  markSidebar();
+  markNavigation();
   document.title = `${exercise === "fukushuu" ? "Fukushuu" : exercise ? "Renshuu" : mode === "study" ? "Study" : "Practice"} · ${info.kind}: ${info.title} | Ravenkana`;
   const target = route(source, mode) + pageSuffix();
   if (location.href !== target) history.pushState(null, "", target);
@@ -458,12 +426,12 @@ function shuffle(a: Card[]) {
   return a;
 }
 function reviewList() {
-  if (!enabled()) return [];
+  if (!enabled(source)) return [];
   const all = chapters.flatMap(words);
   return dueCards(source)
     .map((n) => all[n - 1])
     .filter(Boolean)
-    .slice(0, roundSize());
+    .slice(0, roundSize(source));
 }
 function startReview() {
   const list = reviewList();
@@ -1040,6 +1008,12 @@ function closeSession() {
   hush();
   resetTurn();
 }
+function leavePage() {
+  if (view === "session") {
+    closeSession();
+    show("library");
+  } else if (exercise) hush();
+}
 function leave() {
   const m = exercise ? mode : S.mode;
   closeSession();
@@ -1050,7 +1024,9 @@ function leave() {
 document.addEventListener("click", (e) => {
   if (!(e.target instanceof Element)) return;
   const link = e.target.closest<HTMLElement>("[data-source]");
-  const destination = e.target.closest<HTMLAnchorElement>(".review-link, .exercises-link, #exercises a");
+  const destination = e.target.closest<HTMLAnchorElement>(
+    ".home-link, #home a, .review-link, .exercises-link, #exercises a",
+  );
   if (destination) {
     if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && destination.origin === location.origin) {
       e.preventDefault();
@@ -1061,7 +1037,7 @@ document.addEventListener("click", (e) => {
   if (e.target.closest("#exercises")) return;
   if (link && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
     e.preventDefault();
-    navigate(link.dataset.source as Source, view === "session" ? S.mode : (mode ?? "study"));
+    navigate(link.dataset.source as Source, home ? "study" : view === "session" ? S.mode : (mode ?? "study"));
     return;
   }
   const b = e.target.closest("button");
@@ -1166,47 +1142,117 @@ if (load("shut", false)) {
   $("sidebar").inert = true;
 }
 compact.addEventListener("change", () => {
-  if (deck) refresh();
+  if (deck && !home) refresh();
 });
 const root = document.baseURI;
 document.querySelector("base")!.href = root;
 const route = (id: Source, m: Mode) => new URL(`${paths[id]}/${m}/`, root).href;
 let navigation = 0;
+let home = false;
 let exercise: ReturnType<typeof exerciseFromURL> = null;
 
-async function navigate(id: Source, m: Mode, replace = false, nextExercise: typeof exercise = null) {
+const pending = new Map<Source, Promise<Deck>>();
+async function getCollection(id: Source): Promise<Deck> {
+  if (library[id]) return library[id];
+  const request = pending.get(id);
+  if (request) return request;
+  const task = fetch(new URL(`api/v1/collections/${id}.json?v=ids`, root)).then(async (response) => {
+    if (!response.ok) throw Error(String(response.status));
+    const data = await response.json();
+    const ids = Object.values(data as Record<string, { ids: string[] }>).flatMap((g) => g.ids);
+    const expected = currentIds(id);
+    if (ids.length !== expected.length || ids.some((uid, i) => uid !== expected[i]))
+      throw Error("Card layout mismatch");
+    library[id] = data;
+    return data;
+  });
+  pending.set(id, task);
+  try {
+    return await task;
+  } finally {
+    pending.delete(id);
+  }
+}
+
+async function preview(id: Source, number: number) {
+  const data = await getCollection(id);
+  return Object.values(data).flatMap((g) => g.words)[number];
+}
+
+function renderHome() {
+  const progress = sourceIds.map((id) => collectionProgress(id, load));
+  renderLibrary(
+    undefined,
+    null,
+    homePage({
+      progress,
+      recent: load<Source | null>("recent", null),
+      preview,
+      temporary: temporarySession,
+      start: (id, position) => navigate(id, "study", false, null, position),
+    }),
+  );
+}
+
+function showHome(replace: boolean) {
+  navigation++;
+  cancelPull();
+  leavePage();
+  exercise = null;
+  home = true;
+  if (replace) history.replaceState(null, "", root);
+  else if (location.href !== root) history.pushState(null, "", root);
+  document.title = "Home | Ravenkana";
+  $("library").hidden = false;
+  $("library").classList.remove("with-start");
+  $("library").scrollTop = 0;
+  $("go").hidden = true;
+  $("loadError").hidden = true;
+  try {
+    for (const id of sourceIds) migrate(id);
+  } catch {
+    temporarySession = true;
+  }
+  renderHome();
+  markNavigation();
+  app.classList.add("ready");
+  if (!replace) document.querySelector<HTMLElement>("#home h1")?.focus({ preventScroll: true });
+}
+
+async function navigate(
+  id: Source,
+  m: Mode,
+  replace = false,
+  nextExercise: typeof exercise = null,
+  start?: Position,
+) {
   const request = ++navigation;
   $("loadError").hidden = true;
   if (!library[id]) {
     try {
-      const response = await fetch(new URL(`api/v1/collections/${id}.json?v=ids`, root));
-      if (!response.ok) throw Error(String(response.status));
-      const data = await response.json();
-      const ids = Object.values(data as Record<string, { ids: string[] }>).flatMap((g) => g.ids);
-      const expected = currentIds(id);
-      if (ids.length !== expected.length || ids.some((uid, i) => uid !== expected[i]))
-        throw Error("Card layout mismatch");
+      await getCollection(id);
       if (request !== navigation) return;
-      library[id] = data;
     } catch {
       if (request !== navigation) return;
       if (view === "session" || exercise) return toast("Couldn’t load that collection. Try again.");
-      if (!deck) $("heading").textContent = "Ravenkana";
+      if (!deck && !home) $("heading").textContent = "Ravenkana";
       $("loadError").hidden = false;
-      $("retry").onclick = () => navigate(id, m, replace, nextExercise);
+      $("retry").onclick = () => navigate(id, m, replace, nextExercise, start);
+      if (home) $("retry").focus();
       return;
     }
   }
-  if (exercise && view === "session") {
-    closeSession();
-    show("library");
-  }
-  if (exercise) hush();
+  leavePage();
   exercise = nextExercise;
   if (replace) history.replaceState(null, "", route(id, m) + pageSuffix());
   $("library").removeAttribute("aria-busy");
   selectSource(id, m);
   app.classList.add("ready");
+  if (start && deck[start.ch]?.words[start.i]) startStudy(start.ch, start.i);
+  else if (!replace) {
+    const heading = exercise ? document.querySelector<HTMLElement>("#exercises h1") : $("heading");
+    heading?.focus({ preventScroll: true });
+  }
 }
 
 function visit(url: URL, replace = false) {
@@ -1215,9 +1261,10 @@ function visit(url: URL, replace = false) {
     .split(/[?#]/)[0]
     .replace(/index\.html$/, "");
   const parts = url.hash ? url.hash.slice(1).split("/") : path.split("/").filter(Boolean);
+  if (!parts.length && !exerciseFromURL(url)) return showHome(replace);
   const m = parts.pop() === "practice" ? "practice" : "study";
   const prefix = parts.join("/");
-  const id = (Object.keys(paths) as Source[]).find((key) => paths[key] === prefix || key === prefix);
+  const id = sourceIds.find((key) => paths[key] === prefix || key === prefix);
   navigate(id || "mnn1", m, replace, exerciseFromURL(url));
 }
 function restoreRoute() {
@@ -1225,6 +1272,9 @@ function restoreRoute() {
 }
 
 addEventListener("popstate", restoreRoute);
+addEventListener("storage", (e) => {
+  if (home && (!e.key || e.key.startsWith("kotoba."))) renderHome();
+});
 if ("serviceWorker" in navigator && document.querySelector('link[rel="manifest"]')) {
   navigator.serviceWorker.register(new URL("sw.js", root)).catch((error) => {
     console.warn("Offline access unavailable", error);

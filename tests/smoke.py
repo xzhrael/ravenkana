@@ -6,7 +6,8 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(dist)))
 threading.Thread(target=srv.serve_forever, daemon=True).start()
-url = f"http://127.0.0.1:{srv.server_port}/index.html"
+root = f"http://127.0.0.1:{srv.server_port}"
+url = root + "/kotoba/mnn-1/study/"
 
 
 def check_ring(page, action):
@@ -69,6 +70,102 @@ def choose(page, parent, value):
 
 with sync_playwright() as p:
     browser = p.chromium.launch(args=["--no-proxy-server"])
+    page = browser.new_page(viewport={"width": 320, "height": 680}, reduced_motion="reduce")
+    page.set_default_timeout(6000)
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.goto(root + "/index.html")
+    page.wait_for_selector("#homeStart")
+    page.evaluate("""() => Object.assign(localStorage, {
+        'kotoba.seen':'{"1":3}', 'kotoba.studied':'[2,4,4,99999]',
+        'kotoba.jft.studied':'[36]', 'kotoba.jft.last':'{"ch":2,"i":15}',
+        'kotoba.jft.size35.perfect':'{"1":35,"2":32}',
+        'kotoba.renshuu.bunpou.seen':'{"q":1}', 'kotoba.renshuu.bunpou.results':'{"q":true}',
+        'kotoba.fukushuu.mnn2.ids':'{"mnn2-000001":{"due":1,"step":0},"mnn2-000002":{"due":1,"step":0}}',
+        'kotoba.fukushuu.jft.ids':'{"jft-000001":{"due":1,"step":0}}'
+    })""")
+    page.reload()
+    page.wait_for_selector(".home-paper div")
+    assert page.inner_text("#home .head p") == "Cards studied: MNN 4 · JFT 1"
+    assert page.inner_text(".home-continue p") == "Set 2 · Card 1 of 35"
+    assert "1 of 1 correct" in page.inner_text('#home a[href$="renshuu=bunpou"]')
+    assert page.locator(".home-review").all_inner_texts() == ["MNN · 2 due", "JFT · 1 due"]
+    assert page.locator(".bot .tab").count() == 4
+    page.focus('.bot [data-family="MNN"]')
+    page.keyboard.press("Enter")
+    page.keyboard.press("Tab")
+    assert page.locator("#nav-MNN [data-source=mnn1]:focus").count() == 1
+    assert page.inner_text("#nav-MNN .review-link span") == "2 due"
+    page.keyboard.press("Escape")
+    assert page.locator('.bot [data-family="MNN"][aria-expanded=false]:focus').count() == 1
+    assert not page.evaluate("document.querySelector('#home').getAnimations({subtree:true}).length")
+    page.click(".home-decks .mode button:last-child")
+    assert page.inner_text('.home-decks a[href$="kotoba/jft-basic/practice/"] .deck-summary span') == "1 / 18"
+    page.click('.home-decks a[href$="kotoba/jft-basic/practice/"]')
+    page.wait_for_selector("#practiceGrid .tile")
+    assert page.url.endswith("/kotoba/jft-basic/practice/")
+    page.go_back()
+    page.click(".home-review:first-child")
+    page.wait_for_selector(".planner .main")
+    assert page.url.endswith("/kotoba/mnn-2/study/?review=today")
+    assert page.locator(".review-decks .tile").count() == 2
+    assert "JFT" not in page.inner_text(".review-decks")
+    choose(page, ".planner", "10")
+    page.click(".review-toggle input")
+    page.click(".bot .home-link")
+    assert page.inner_text(".home-review:first-child") == "MNN · Paused"
+    page.click(".home-review:last-child")
+    page.wait_for_selector(".planner .main")
+    assert page.url.endswith("/kotoba/jft-basic/study/?review=today")
+    assert "MNN" not in page.inner_text(".review-decks")
+    assert page.get_attribute(".planner .choice", "data-value") == "30"
+    page.click(".bot .home-link")
+    page.focus("#homeStart")
+    page.keyboard.press("Enter")
+    page.wait_for_selector("#card .front .word")
+    assert page.inner_text("#count") == "1 / 35"
+    page.keyboard.press("ArrowRight")
+    page.wait_for_function("document.getElementById('count').textContent==='2 / 35'")
+    page.go_back()
+    page.wait_for_selector("#homeStart")
+    assert page.inner_text("#home .head p") == "Cards studied: MNN 4 · JFT 2"
+    assert page.inner_text(".home-continue p") == "Set 2 · Card 2 of 35"
+    assert page.evaluate("JSON.parse(localStorage['kotoba.recent'])") == "jft"
+    page.click(".bot [data-family=MNN]")
+    page.click(".bot [data-family=JFT]")
+    assert page.locator(".nav-options:visible").count() == 1
+    assert page.inner_text("#nav-JFT .review-link span") == "1 due"
+    page.click("#nav-JFT .review-link")
+    page.wait_for_selector(".planner .main")
+    assert page.locator(".bot [data-family=JFT][aria-current]").count() == 1
+    page.click(".planner .main")
+    assert page.evaluate("S.total === 1 && source === 'jft'")
+    page.click("[data-act=got]")
+    page.go_back()
+    page.wait_for_selector("#homeStart")
+    assert page.inner_text(".home-review:last-child") == "JFT · 0 due"
+    assert page.evaluate("JSON.parse(localStorage['kotoba.fukushuu.mnn2.ids'])['mnn2-000001'].due") == 1
+    page.evaluate("""() => {
+        localStorage.clear();
+        Object.assign(localStorage, {
+            'kotoba.kanji.seen':'{"1":2}', 'kotoba.kanji.last':'{"ch":1,"i":0}',
+            'kotoba.fukushuu':'off', 'kotoba.round':'all'
+        });
+    }""")
+    page.reload()
+    page.wait_for_selector(".home-paper div")
+    assert page.inner_text("#home .head p") == "Cards studied: MNN 0 · JFT 2"
+    assert page.inner_text(".home-continue p") == "Set 22 · Card 10 of 10"
+    assert page.evaluate("JSON.parse(localStorage['kotoba.kanji.pdf.studied'])") == [220, 524]
+    assert page.locator(".home-review").all_inner_texts() == ["MNN · Paused", "JFT · Paused"]
+    page.click(".home-review:last-child")
+    page.click(".review-toggle input")
+    assert page.get_attribute(".planner .choice", "data-value") == "all"
+    page.click(".bot .home-link")
+    assert page.locator(".home-review").all_inner_texts() == ["MNN · Paused", "JFT · 0 due"]
+    assert not errors, errors
+    page.close()
+    print("Home: study, first-try checks, reviews, exercise history and resume ok")
     for width, height in [(1440, 900), (375, 667)]:
         page = browser.new_page(viewport={"width": width, "height": height})
         errors, audio = [], []
@@ -76,7 +173,11 @@ with sync_playwright() as p:
         preloads = []
         page.on("response", lambda r: "/audio/" in r.url and
                 (preloads if "x-ravenkana-preload" in r.request.headers else audio).append(r.status))
-        page.goto(url)
+        page.goto(root + "/")
+        page.wait_for_selector("#homeStart")
+        assert page.inner_text("#home .head p") == "Cards studied: MNN 0 · JFT 0"
+        assert page.locator(".home-link[aria-current]:visible").count() == 1
+        page.click('.home-decks a[href$="kotoba/mnn-1/study/"]')
         page.wait_for_selector("#studyGrid .tile")
         assert page.url.endswith("/kotoba/mnn-1/study/")
         assert "Ravenkana" in page.title()
@@ -111,6 +212,14 @@ with sync_playwright() as p:
         assert page.locator("#card .back .body > *").count() == 1
         assert audio == [200] and not errors, (audio, errors)
         assert preloads and all(status == 200 for status in preloads)
+        if width == 1440:
+            page.click(".side .home-link")
+            page.click("#homeStart")
+            page.wait_for_selector("#session .front .word")
+            page.click(".side .exercises-link")
+            page.wait_for_selector("#exercises .exercise-list")
+            assert page.locator(".side .exercises-link[aria-current]").count() == 1
+            assert not errors, errors
         print(width, "ok")
         page.close()
 
@@ -152,11 +261,14 @@ with sync_playwright() as p:
     page.keyboard.press("Escape")
 
     def switch(source):
+        family = "MNN" if source.startswith("mnn") else "JFT"
+        page.click(f'.bot [data-family="{family}"]')
+        assert page.locator(".bot [data-source]").count() == 2
         page.click(f'.bot [data-source="{source}"]')
         page.wait_for_function("id => source === id", arg=source)
         page.wait_for_function("""() => [...document.querySelectorAll('.bot .tab')].every(a =>
             (a.querySelector('span').offsetWidth > 0) === a.hasAttribute('aria-current'))""")
-        assert page.locator(".bot [aria-current]").get_attribute("data-source")==source
+        assert page.locator(".bot .tab[aria-current]").get_attribute("data-family")==family
 
     for source,first,last,word in [("mnn2",26,50,"みます"),("jft",1,18,"魚"),("kanji",1,76,"魚")]:
         switch(source)
@@ -461,7 +573,6 @@ with sync_playwright() as p:
     page.wait_for_selector("#studyGrid .tile")
     page.click("#hide")
     page.wait_for_function("document.getElementById('sidebar').getBoundingClientRect().width <= 1")
-    root = url.rsplit("/index.html", 1)[0]
     page.goto(root + "/kanji/jft-basic/practice/")
     page.wait_for_selector("#practiceGrid .tile")
     for width in (1100, 1366, 1440):

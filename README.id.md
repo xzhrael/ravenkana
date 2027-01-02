@@ -20,6 +20,10 @@
 
 ## Koleksi
 
+Di [Home](https://xzhrael.github.io/ravenkana/), kamu bisa melanjutkan kartu Study terakhir dan melihat riwayat Renshuu. Di bagian **Flashcards**, pilih **Study** untuk melihat jumlah kartu berbeda yang sudah kamu buka. Pilih **Practice** untuk melihat jumlah bab dan set yang mendapat centang hijau.
+
+Di HP dan tablet, ketuk **MNN** untuk memilih Minna no Nihongo I atau II, atau **JFT** untuk memilih Kotoba atau Kanji. Tiap menu juga punya pintasan ke Fukushuu untuk kelompok itu.
+
 | Koleksi | Bab atau set | Kartu |
 | --- | --- | ---: |
 | [Minna no Nihongo I](https://xzhrael.github.io/ravenkana/kotoba/mnn-1/study/) | Bab 1–25 | 1.101 |
@@ -49,7 +53,9 @@ Di pengaturan **Practice**, pilih Jepang ke Indonesia atau sebaliknya untuk MNN 
 
 ## Pengulangan kartu dan pengaturan
 
-**Review today** menghitung kartu yang jatuh tempo di semua koleksi. Pilih koleksi lalu ulangi 10, 30 (bawaan), atau semua kartu yang jatuh tempo di koleksi itu. **Fukushuu** aktif otomatis kecuali jika sebelumnya kamu menjedanya. Jawaban Practice menjadwalkan pengulangan 1, 3, 7, 14, dan 30 hari. Kartu yang salah muncul lagi besok.
+**Review today** menghitung kartu yang jatuh tempo di MNN atau JFT. Pilih satu koleksi, lalu ulangi 10, 30 (bawaan), atau semua kartu yang jatuh tempo di koleksi itu. **Fukushuu** aktif secara bawaan. Kamu bisa menjeda pengulangan dan mengatur jumlah kartu per putaran secara terpisah untuk MNN dan JFT. Keduanya mengikuti pengaturan lamamu sampai kamu mengubahnya.
+
+Jawaban Practice menjadwalkan pengulangan 1, 3, 7, 14, dan 30 hari. Kartu yang salah muncul lagi besok.
 
 Di **Settings**, pilih Light, Dark, atau System. **Export progress** mengunduh satu berkas JSON berisi progres, preferensi, bookmark, dan putaran tersimpan. **Import progress** mengganti data setelah konfirmasi dan meminta browser mengunduh salinan data sebelumnya. Simpan cadangan sendiri. Audio tetap di cache browser.
 

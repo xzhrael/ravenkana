@@ -1,11 +1,64 @@
 import legacy from "../data/legacy-layout.json";
+import kanjiNumbers from "../data/kanji_legacy.json";
 import layout from "../data/layout.json";
+import type { Source } from "./collections";
 
 type Groups = Record<string, string[]>;
 const groups = (data: Record<string, Groups>, source: string) => data[source];
 const flatten = (g: Groups) => Object.values(g).flat();
 export const currentIds = (s: string) => flatten(groups(layout, s));
 export const legacyIds = (s: string) => flatten(groups(legacy, s));
+export const progressKey = (s: Source, name: string) =>
+  s === "mnn1" ? name : s === "kanji" ? `kanji.pdf.${name}` : `${s}.${name}`;
+export const maxSetSize = (s: Source) => (s === "jft" ? 60 : s === "kanji" ? 30 : 0);
+export const setKey = (s: Source, size: number, name: string) =>
+  progressKey(s, size === 20 ? name : `size${size}.${name}`);
+
+type Load = <T>(key: string, fallback: T) => T;
+export function savedSize(s: Source, load: Load) {
+  const fallback = s === "jft" ? 35 : s === "kanji" ? 10 : 20;
+  const size = load<number>(progressKey(s, "setSize"), fallback);
+  return Number.isInteger(size) && size >= 1 && size <= maxSetSize(s) ? size : fallback;
+}
+
+export function studiedCards(s: Source, load: Load) {
+  const seen = load<Record<number, number>>(progressKey(s, "seen"), {});
+  const stored = load<number[]>(progressKey(s, "studied"), []);
+  const saved = new Set(Array.isArray(stored) ? stored : []);
+  const studied = new Set<number>();
+  let n = 0;
+  for (const [ch, ids] of Object.entries(layout[s])) {
+    const count = seen[+ch];
+    for (let i = 0; i < ids.length; i++) {
+      n++;
+      if (saved.has(n) || (Number.isInteger(count) && i < count)) studied.add(n);
+    }
+  }
+  return studied;
+}
+
+export function collectionProgress(s: Source, load: Load) {
+  const size = savedSize(s, load);
+  const raw = groups(layout, s);
+  const all = flatten(raw);
+  const display = split(raw, size);
+  const studied = studiedCards(s, load);
+  const checks = load<Record<number, number>>(setKey(s, size, "perfect"), {});
+  const last = load<{ ch: number; i: number } | null>(progressKey(s, "last"), null);
+  const resume = last && raw[last.ch]?.[last.i];
+  const next = resume || all.find((_, i) => !studied.has(i + 1)) || all[0];
+  const entries = Object.entries(display);
+  const [ch, cards] = entries.find(([, ids]) => ids.includes(next))!;
+  return {
+    source: s,
+    studied: studied.size,
+    total: all.length,
+    perfect: entries.filter(([n, ids]) => checks[+n] === ids.length).length,
+    units: entries.length,
+    resume: !!resume,
+    next: { ch: +ch, i: cards.indexOf(next), count: cards.length, number: all.indexOf(next) },
+  };
+}
 
 export function snapshot() {
   return Object.fromEntries(
@@ -37,15 +90,50 @@ function split(raw: Groups, size: number) {
   return result;
 }
 
+function migrateKanji(data: Record<string, string>, groups: Groups) {
+  const prefix = "kotoba.kanji.pdf.";
+  const get = (name: string) => JSON.parse(data["kotoba.kanji." + name] ?? "null");
+  const seen = get("seen") ?? {};
+  const scores = get("perfect") ?? {};
+  const picked = get("picked") ?? [];
+  const last = get("last");
+  const ids = legacyIds("kanji");
+  const studied = new Set<string>();
+  const passed = new Set<string>();
+  const selected = new Set<string>();
+  kanjiNumbers.forEach((n, i) => {
+    const ch = Math.floor(i / 20) + 1;
+    const id = ids[n - 1];
+    if (i % 20 < seen[ch]) studied.add(id);
+    if (scores[ch] === Math.min(20, kanjiNumbers.length - (ch - 1) * 20)) passed.add(id);
+    if (Array.isArray(picked) && picked.includes(ch)) selected.add(id);
+  });
+  const all = flatten(groups);
+  const positions = (set: Set<string>) => all.flatMap((id, i) => set.has(id) ? [i + 1] : []);
+  if (studied.size) data[prefix + "studied"] ??= JSON.stringify(positions(studied));
+  if (selected.size) data[prefix + "numbers"] ??= JSON.stringify(positions(selected).join(", "));
+  const perfect: Record<string, number> = {};
+  const resume = last && ids[kanjiNumbers[(last.ch - 1) * 20 + last.i] - 1];
+  for (const [ch, cards] of Object.entries(groups)) {
+    if (cards.every((id) => passed.has(id))) perfect[ch] = cards.length;
+    const i = cards.indexOf(resume);
+    if (i >= 0) data[prefix + "last"] ??= JSON.stringify({ ch: +ch, i });
+  }
+  if (passed.size) data[prefix + "perfect"] ??= JSON.stringify(perfect);
+  data[prefix + "migrated"] = "true";
+}
+
 // Position-based UI state is meaningful only alongside the exact layout that wrote it.
-export function migrate(source: string) {
-  const prefix = "kotoba." + (source === "mnn1" ? "" : source === "kanji" ? "kanji.pdf." : source + ".");
+export function migrate(source: Source) {
+  const prefix = "kotoba." + progressKey(source, "");
+  const next = groups(layout, source);
+  const importKanji = source === "kanji" && localStorage.getItem(prefix + "migrated") !== "true";
+  if (!importKanji && localStorage.getItem(prefix + "layout") === JSON.stringify(next)) return;
   const data = snapshot();
   const get = (key: string) => JSON.parse(data[prefix + key] ?? "null");
   const put = (key: string, value: unknown) => (data[prefix + key] = JSON.stringify(value));
-  const old: Groups = get("layout") ?? groups(legacy, source),
-    next = groups(layout, source);
-  if (data[prefix + "layout"] === JSON.stringify(next)) return;
+  const old: Groups = get("layout") ?? groups(legacy, source);
+  if (importKanji) migrateKanji(data, old);
   put("layout", next);
   if (JSON.stringify(old) !== JSON.stringify(next)) {
     const ids = flatten(old),

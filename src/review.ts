@@ -1,4 +1,7 @@
 import { currentIds, legacyIds } from "./progress";
+import { families, familyOf, type Source } from "./collections";
+
+const preference = (s: Source, key: string) => `kotoba.${familyOf(s).toLowerCase()}.${key}`;
 
 const intervals = [1, 3, 7, 14, 30];
 const prefix = "kotoba.fukushuu";
@@ -10,16 +13,16 @@ function today() {
   return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000;
 }
 
-export function enabled() {
+export function enabled(s: Source) {
   try {
-    return localStorage.getItem(prefix) !== "off";
+    return (localStorage.getItem(preference(s, "fukushuu")) ?? localStorage.getItem(prefix)) !== "off";
   } catch {
     return false;
   }
 }
 
-export function toggleReview(on: boolean) {
-  localStorage.setItem(prefix, on ? "on" : "off");
+export function toggleReview(s: Source, on: boolean) {
+  localStorage.setItem(preference(s, "fukushuu"), on ? "on" : "off");
 }
 
 function read(source: string): Schedule {
@@ -37,8 +40,8 @@ function read(source: string): Schedule {
   return schedule;
 }
 
-export function record(source: string, number: number, ok: boolean) {
-  if (!enabled()) return;
+export function record(source: Source, number: number, ok: boolean) {
+  if (!enabled(source)) return;
   const schedule = read(source);
   const id = currentIds(source)[number - 1];
   const prev = schedule[id];
@@ -49,7 +52,7 @@ export function record(source: string, number: number, ok: boolean) {
   localStorage.setItem(`${prefix}.${source}.ids`, JSON.stringify(schedule));
 }
 
-export function dueCards(source: string) {
+export function dueCards(source: Source) {
   const day = today();
   const positions = new Map(currentIds(source).map((id, i) => [id, i + 1]));
   return Object.entries(read(source))
@@ -59,7 +62,15 @@ export function dueCards(source: string) {
     .filter(Boolean);
 }
 
-export function roundSize() {
-  const value = localStorage.getItem("kotoba.round");
+export function reviewCounts(source: Source) {
+  return families[familyOf(source)].map((id) => ({ id, count: dueCards(id).length }));
+}
+
+export function roundSize(s: Source) {
+  const value = localStorage.getItem(preference(s, "round")) ?? localStorage.getItem("kotoba.round");
   return value === "all" ? Infinity : value === "10" ? 10 : 30;
+}
+
+export function saveRoundSize(s: Source, value: string) {
+  localStorage.setItem(preference(s, "round"), value);
 }

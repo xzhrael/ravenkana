@@ -1,16 +1,20 @@
 import { useEffect, useRef, useState } from "react";
-import { dueCards, enabled } from "./review";
+import { enabled, reviewCounts } from "./review";
+import { familyOf, sourceIds, type Source } from "./collections";
+import paths from "../data/routes.json";
 import { filters } from "./bank";
 import { Choice, DialogClose, useConfirm } from "./Controls";
 import { snapshot, restore, currentIds, legacyIds } from "./progress";
 
-const sources = ["mnn1", "mnn2", "jft", "kanji"];
-function status() {
+function reviewSummary(source: Source) {
   try {
-    if (!enabled()) return "Reviews paused";
-    return `Review today: ${sources.reduce((n, s) => n + dueCards(s).length, 0)}`;
+    if (!enabled(source)) return { target: source, label: "Reviews paused", short: "Paused" };
+    const due = reviewCounts(source).filter((item) => item.count);
+    const target = due.find((item) => item.id === source)?.id ?? due[0]?.id ?? source;
+    const total = due.reduce((sum, item) => sum + item.count, 0);
+    return { target, label: `Review today: ${total}`, short: `${total} due` };
   } catch {
-    return "Check review storage";
+    return { target: source, label: "Check review storage", short: "Unavailable" };
   }
 }
 
@@ -42,10 +46,11 @@ function validate(text: string) {
   for (const [key, raw] of Object.entries(data)) {
     if (typeof raw !== "string" || !/^kotoba\.[a-zA-Z0-9.]+$/.test(key)) throw Error();
     if (key === "kotoba.theme" && ["system", "light", "dark"].includes(raw)) continue;
-    if (key === "kotoba.round" && ["10", "30", "all"].includes(raw)) continue;
-    if (key === "kotoba.fukushuu" && ["on", "off"].includes(raw)) continue;
+    if (/^kotoba\.(?:(?:mnn|jft)\.)?round$/.test(key) && ["10", "30", "all"].includes(raw)) continue;
+    if (/^kotoba\.(?:(?:mnn|jft)\.)?fukushuu$/.test(key) && ["on", "off"].includes(raw)) continue;
     const v = JSON.parse(raw),
       name = key.split(".").at(-1);
+    if (key === "kotoba.recent" && sourceIds.includes(v)) continue;
     const schedule = key.match(/^kotoba\.fukushuu\.(jft|kanji|mnn1|mnn2)(\.ids)?$/);
     if (schedule) {
       const ids = new Set([...currentIds(schedule[1]), ...legacyIds(schedule[1])]);
@@ -127,20 +132,42 @@ function validate(text: string) {
   return { date, data };
 }
 
-export function ReviewLink() {
+export function ReviewLink({
+  source,
+  variant = "library",
+}: {
+  source: Source;
+  variant?: "library" | "home" | "menu";
+}) {
   const [, update] = useState(0);
   useEffect(() => {
     const sync = () => update((n) => n + 1);
     const timer = setInterval(sync, 60000);
     window.addEventListener("storage", sync);
+    document.addEventListener("visibilitychange", sync);
     return () => {
       clearInterval(timer);
       window.removeEventListener("storage", sync);
+      document.removeEventListener("visibilitychange", sync);
     };
   }, []);
+  const { target, label, short } = reviewSummary(source);
+  const family = familyOf(source);
+  const mode = location.pathname.endsWith("/practice/") ? "practice" : "study";
   return (
-    <a className="review-link" href={`${location.pathname}?review=today`}>
-      {status()}
+    <a
+      className={variant === "home" ? "btn home-review" : "review-link"}
+      href={`${paths[target]}/${mode}/?review=today`}
+      aria-label={variant === "home" ? `${family} · ${short}, Fukushuu` : `${family} Fukushuu: ${label}`}
+    >
+      {variant !== "library" && (
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2" />
+        </svg>
+      )}
+      {variant === "home" && `${family} · ${short}`}
+      {variant === "menu" && <>Fukushuu <span>{short}</span></>}
+      {variant === "library" && label}
     </a>
   );
 }

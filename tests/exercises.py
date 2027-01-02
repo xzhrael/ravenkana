@@ -285,7 +285,13 @@ with sync_playwright() as p:
     page.click(".reader .say")
     page.wait_for_function("document.querySelector('#readingTurn').currentSrc.includes('2-slow-3.mp3') && document.querySelector('#readingTurn').currentTime>0")
     page.goto(f"http://127.0.0.1:{server.server_port}/")
-    page.wait_for_selector("#studyGrid .tile")
+    page.wait_for_selector("#homeStart")
+    assert "opened" in page.inner_text('#home a[href$="renshuu=dokkai"]')
+    page.click(".home-review:first-child")
+    choose(page, ".planner", "10")
+    page.click(".review-toggle input")
+    page.click(".bot .home-link")
+    assert page.inner_text(".home-review:first-child") == "MNN · Paused"
     assert page.evaluate("document.querySelector('link[rel=manifest]').href.endsWith('/manifest.webmanifest')")
     assert not errors, errors
     page.click(".preferences > button:visible")
@@ -306,6 +312,12 @@ with sync_playwright() as p:
         other.click(".confirmation .main")
     other.wait_for_selector("html.dark .review-link")
     assert other.evaluate("key=>localStorage.getItem(key)",key)==saved[key]
+    other.click(".bot .home-link")
+    assert other.inner_text(".home-review:first-child") == "MNN · Paused"
+    assert other.evaluate("localStorage['kotoba.mnn.round']") == "10"
+    assert other.evaluate("localStorage['kotoba.recent']") == saved["kotoba.recent"]
+    assert "opened" in other.inner_text('#home a[href$="renshuu=dokkai"]')
+    other.goto(base)
     other.evaluate("""()=>{
         localStorage.clear();
         const schedule={};

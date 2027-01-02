@@ -6,7 +6,8 @@ import turns from "../data/reading-turns.json";
 import { Turtle } from "./Flashcard";
 import peaks from "../data/reading-peaks.json";
 import { ExerciseTile } from "./ExerciseTile";
-import { Brand, Icon, color, sources, type LibraryState, type Word, type Source } from "./App";
+import { Brand, Icon, color, type LibraryState } from "./App";
+import { familyOf, sources } from "./collections";
 import paths from "../data/routes.json";
 import {
   choose,
@@ -23,10 +24,10 @@ import {
   type History,
   type ResponseState,
 } from "./bank";
-import { dueCards, enabled, toggleReview, roundSize } from "./review";
+import { reviewCounts, enabled, toggleReview, roundSize, saveRoundSize } from "./review";
 import "./exercises.css";
 
-const modes = {
+export const modes = {
   menu: ["Renshuu", "練習", "Exercises"],
   fukushuu: ["Fukushuu", "復習", "Scheduled review"],
   bunpou: ["Bunpou", "文法", "Grammar"],
@@ -85,7 +86,7 @@ function shuffled<T>(list: T[]) {
   return copy;
 }
 
-const exerciseIcons = {
+export const exerciseIcons = {
   bunpou: "M4 6h24M4 14h4m5-3h-2v7h2m7-7h2v7h-2m5-4h3M4 24h16m3 0 2 2 4-5",
   choukai:
     "M4 21v-6a12 12 0 0 1 24 0v6M4 17h4a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a3 3 0 0 1-3-3zM28 17h-4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1a3 3 0 0 0 3-3z",
@@ -105,40 +106,40 @@ function Label({ item: [name, path, description], icon }: { item: readonly strin
   );
 }
 
-function Cards({ state, mode, startReview, visit }: Props) {
-  const { source, deck, chapters } = state;
-  const all = chapters.flatMap((ch) => deck[ch].words);
-  const [active, setActive] = useState(enabled);
+function Cards({ state, startReview, visit }: Props) {
+  const { source } = state;
+  const family = familyOf(source);
+  const [active, setActive] = useState(() => enabled(source));
   const [message, setMessage] = useState("");
-  function scheduled() {
-    return dueCards(source)
-      .map((n) => all[n - 1])
-      .filter(Boolean);
-  }
-  const [due, setDue] = useState<Word[]>([]);
-  useEffect(() => {
-    function sync() {
-      if (document.hidden) return;
-      try {
-        const on = enabled();
-        setActive(on);
-        setDue(on ? scheduled() : []);
-      } catch {
-        setMessage("Could not read your Fukushuu schedule. Check browser storage.");
-      }
+  const [counts, setCounts] = useState<ReturnType<typeof reviewCounts>>([]);
+  const [limit, setLimit] = useState(30);
+  function sync() {
+    if (document.hidden) return;
+    try {
+      const on = enabled(source);
+      setActive(on);
+      setCounts(on ? reviewCounts(source) : []);
+      setLimit(roundSize(source));
+      setMessage("");
+    } catch {
+      setCounts([]);
+      setMessage("Could not read your Fukushuu schedule. Check browser storage.");
     }
+  }
+  useEffect(() => {
     sync();
+    const timer = setInterval(sync, 60000);
     window.addEventListener("pageshow", sync);
     window.addEventListener("storage", sync);
     document.addEventListener("visibilitychange", sync);
     return () => {
+      clearInterval(timer);
       window.removeEventListener("pageshow", sync);
       window.removeEventListener("storage", sync);
       document.removeEventListener("visibilitychange", sync);
     };
   }, [state]);
-  const [limit, setLimit] = useState(roundSize);
-  const next = due.slice(0, limit);
+  const next = Math.min(limit, counts.find((item) => item.id === source)?.count ?? 0);
   return (
     <>
       {message && <p role="alert">{message}</p>}
@@ -152,21 +153,19 @@ function Cards({ state, mode, startReview, visit }: Props) {
               onChange={(e) => {
                 const on = e.target.checked;
                 try {
-                  toggleReview(on);
-                  setDue(on ? scheduled() : []);
-                  setActive(on);
-                  setMessage("");
+                  toggleReview(source, on);
+                  sync();
                 } catch {
                   setMessage("Allow browser storage to use Fukushuu.");
                 }
               }}
             />{" "}
-            Schedule reviews
+            Schedule {family} reviews
           </label>
           <p>
             {active
-              ? "New cards you answer in Practice are due tomorrow."
-              : "Turn this on to review cards from Practice across all collections. Your saved schedule stays here while paused."}
+              ? `New ${family} cards you answer in Practice are due tomorrow.`
+              : `Turn this on to review ${family} cards from Practice. Your schedule stays saved while paused.`}
           </p>
           <details key={String(active)} open={!active}>
             <summary>How reviews work</summary>
@@ -183,11 +182,11 @@ function Cards({ state, mode, startReview, visit }: Props) {
             </p>
           </details>
         </div>
-        {active ? (
+        {active && counts.length > 0 ? (
           <>
             <h2>Due today</h2>
             <div className="review-decks">
-              {Object.entries(sources).map(([id, s], i) => (
+              {counts.map(({ id, count }, i) => (
                 <button
                   key={id}
                   className="tile"
@@ -196,14 +195,14 @@ function Cards({ state, mode, startReview, visit }: Props) {
                   onClick={() =>
                     visit(
                       new URL(
-                        `${paths[id as Source]}/${location.pathname.endsWith("/practice/") ? "practice" : "study"}/?review=today`,
+                        `${paths[id]}/${location.pathname.endsWith("/practice/") ? "practice" : "study"}/?review=today`,
                         document.baseURI,
                       ),
                     )
                   }
                 >
-                  {s.unit === "Set" ? `JFT · ${s.kind}` : s.short}
-                  <strong>{id === source ? due.length : dueCards(id).length}</strong>
+                  {family === "JFT" ? `JFT · ${sources[id].kind}` : sources[id].short}
+                  <strong>{count}</strong>
                   {id === source && <Icon path="M5 12l4 5L20 6" />}
                 </button>
               ))}
@@ -219,14 +218,18 @@ function Cards({ state, mode, startReview, visit }: Props) {
                 ]}
                 value={isFinite(limit) ? String(limit) : "all"}
                 onChange={(value) => {
-                  localStorage.setItem("kotoba.round", value);
-                  setLimit(roundSize());
+                  try {
+                    saveRoundSize(source, value);
+                    sync();
+                  } catch {
+                    setMessage("Allow browser storage to save your round size.");
+                  }
                 }}
               />
             </label>
-            {next.length ? (
+            {next ? (
               <button className="btn main" onClick={() => startReview()}>
-                Review {next.length} {next.length === 1 ? "card" : "cards"}
+                Review {next} {next === 1 ? "card" : "cards"}
               </button>
             ) : (
               <p>
@@ -1004,12 +1007,12 @@ export function exercisesPage(
         <header className="head">
           <Brand compact />
           <div className="collection">
-            <h1>{name}</h1>
+            <h1 tabIndex={-1}>{name}</h1>
             <p>
               <b lang="ja">
                 <Ruby text={ja} known={masteredKanji()} />
               </b>{" "}
-              · {description}
+              · {mode === "fukushuu" ? `${familyOf(state.source)} reviews` : description}
             </p>
           </div>
         </header>

@@ -1,18 +1,12 @@
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
-import type { CSSProperties, ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import "./style.css";
 import { Preferences, ReviewLink } from "./Preferences";
 import { Choice, DialogClose } from "./Controls";
+import { families, sources, type Family, type Source } from "./collections";
+import paths from "../data/routes.json";
 
-export const sources = {
-  mnn1: { title: "Minna no Nihongo I", short: "MNN I", kind: "Kotoba", unit: "Chapter" },
-  mnn2: { title: "Minna no Nihongo II", short: "MNN II", kind: "Kotoba", unit: "Chapter" },
-  jft: { title: "JFT-Basic A2", short: "Kotoba", kind: "Kotoba", unit: "Set" },
-  kanji: { title: "JFT-Basic A2", short: "Kanji", kind: "Kanji", unit: "Set" },
-} as const;
-
-export type Source = keyof typeof sources;
 type Mode = "study" | "practice";
 type Progress = Record<number, number>;
 export type Word = [kana: string, kanji: string, romaji: string, meaning: string];
@@ -50,7 +44,7 @@ export function Brand({ compact = false }) {
   );
 }
 
-function CollectionIcon({ id }: { id: Source }) {
+export function CollectionIcon({ id }: { id: Source }) {
   if (id === "mnn1" || id === "mnn2")
     return (
       <Icon
@@ -78,21 +72,102 @@ function CollectionIcon({ id }: { id: Source }) {
   );
 }
 
-function Tabs({ small = false }) {
-  return (Object.keys(sources) as Source[]).map((id) => {
-    const s = sources[id];
-    return [
-      !small && (id === "mnn1" || id === "jft") && (
-        <div key={`category-${id}`} className="category">
-          {id === "mnn1" ? "Minna no Nihongo" : "JFT"}
-        </div>
-      ),
-      <a key={id} className="tab" data-source={id} aria-label={`${s.kind}: ${s.title}`}>
-        <CollectionIcon id={id} />
-        <span>{small || s.unit === "Set" ? s.short : s.title}</span>
-      </a>,
-    ];
-  });
+function HomeLink() {
+  return (
+    <a className="tab home-link" aria-label="Home" href="./">
+      <Icon path="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" />
+      <span>Home</span>
+    </a>
+  );
+}
+
+function CollectionLink({ id, mobile = false }: { id: Source; mobile?: boolean }) {
+  const s = sources[id];
+  const mode = mobile && location.pathname.endsWith("/practice/") ? "practice" : "study";
+  const href = `${paths[id]}/${mode}/`;
+  return (
+    <a
+      className={mobile ? "collection-link" : "tab"}
+      data-source={id}
+      href={href}
+      aria-current={mobile && location.href === new URL(href, document.baseURI).href ? "page" : undefined}
+      aria-label={`${s.kind}: ${s.title}`}
+    >
+      <CollectionIcon id={id} />
+      <span>{s.unit === "Set" ? s.short : s.title}</span>
+    </a>
+  );
+}
+
+function FamilyTab({ family }: { family: Family }) {
+  const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const id = `nav-${family}`;
+  const current = families[family].find((source) => location.pathname.includes(`/${paths[source]}/`));
+  useEffect(() => {
+    if (!open) return;
+    const dismiss = () => setOpen(false);
+    function outside(event: Event) {
+      if (event.target instanceof Node && !trigger.current?.parentElement?.contains(event.target))
+        dismiss();
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        dismiss();
+        trigger.current?.focus();
+      }
+    }
+    document.addEventListener("keydown", escape);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    window.addEventListener("popstate", dismiss);
+    window.addEventListener("resize", dismiss);
+    return () => {
+      document.removeEventListener("keydown", escape);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      window.removeEventListener("popstate", dismiss);
+      window.removeEventListener("resize", dismiss);
+    };
+  }, [open]);
+  return (
+    <div className="nav-family">
+      <button
+        ref={trigger}
+        className="tab"
+        data-family={family}
+        aria-expanded={open}
+        aria-controls={id}
+        aria-label={family}
+        onClick={() => setOpen(!open)}
+      >
+        {family === "MNN" ? (
+          <Icon path="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14" />
+        ) : (
+          <CollectionIcon id="jft" />
+        )}
+        <span>{family}</span>
+      </button>
+      <div
+        className="nav-options"
+        id={id}
+        hidden={!open}
+        onClick={(e) => {
+          if (e.target instanceof Element && e.target.closest("a")) setOpen(false);
+        }}
+      >
+        {open && (
+          <>
+            <strong>{family === "MNN" ? "MNN" : "JFT-Basic A2"}</strong>
+            {families[family].map((source) => (
+              <CollectionLink key={source} id={source} mobile />
+            ))}
+            <ReviewLink source={current ?? families[family][0]} variant="menu" />
+          </>
+        )}
+      </div>
+    </div>
+  );
 }
 
 function ExercisesLink() {
@@ -120,8 +195,12 @@ function Sidebar() {
               <Icon path="M15 6l-6 6 6 6" />
             </button>
           </div>
-          <nav className="tabs" aria-label="Collections">
-            <Tabs />
+          <nav className="tabs" aria-label="Main">
+            <HomeLink />
+            <div className="category">Minna no Nihongo</div>
+            {families.MNN.map((id) => <CollectionLink key={id} id={id} />)}
+            <div className="category">JFT</div>
+            {families.JFT.map((id) => <CollectionLink key={id} id={id} />)}
             <ExercisesLink />
           </nav>
           <Preferences />
@@ -321,13 +400,13 @@ function Toolbar({ state }: { state?: LibraryState }) {
   );
 }
 
-function Library({ state }: { state?: LibraryState }) {
+function Library({ state, home }: { state?: LibraryState; home?: ReactNode }) {
   const info = state && sources[state.source],
     last = state?.last;
   const count = state?.chapters.reduce((n, c) => n + state.deck[c].words.length, 0);
   return (
     <>
-      <section className="view" id="library" aria-busy={!state}>
+      <section className="view" id="library" aria-busy={!state && !home}>
         <div className="wrap">
           <div id="loadError" hidden role="alert">
             Couldn't load the cards.{" "}
@@ -335,11 +414,12 @@ function Library({ state }: { state?: LibraryState }) {
               Try again
             </button>
           </div>
-          <header className="head">
+          {home}
+          <header className="head" hidden={!!home}>
             <Brand compact />
             <Preferences />
             <div className="collection">
-              <h1 id="heading">{info?.title ?? "Loading cards…"}</h1>
+              <h1 id="heading" tabIndex={-1}>{info?.title ?? "Loading cards…"}</h1>
               <p id="summary">
                 {info && (
                   <>
@@ -352,7 +432,7 @@ function Library({ state }: { state?: LibraryState }) {
                 )}
               </p>
             </div>
-            {state && <ReviewLink />}
+            {state && <ReviewLink source={state.source} />}
             <div className="mode" role="group" aria-label="Learning mode">
               <button data-go="study">
                 <Icon path="M12 6c-2-1.6-5-2-9-1.5v14c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5v-14c-4-.5-7 0-9 1.5zM12 6v14" />
@@ -375,7 +455,7 @@ function Library({ state }: { state?: LibraryState }) {
               )}
             </button>
           </header>
-          <div className="panels">
+          <div className="panels" hidden={!!home}>
             <div id="studyPanel">
               <div id="studyGrid">{state && <Grid state={state} mode="study" />}</div>
             </div>
@@ -453,19 +533,21 @@ const sidebar = <Sidebar />;
 const bottom = (
   <nav className="bot" aria-label="Main">
     <div className="tabs">
-      <Tabs small />
+      <HomeLink />
+      <FamilyTab family="MNN" />
+      <FamilyTab family="JFT" />
       <ExercisesLink />
     </div>
   </nav>
 );
 
-export function renderLibrary(state?: LibraryState, exercises?: ReactNode) {
+export function renderLibrary(state?: LibraryState, exercises?: ReactNode, home?: ReactNode) {
   flushSync(() =>
     root.render(
       <>
         {sidebar}
         <main>
-          <Library state={state} />
+          <Library state={state} home={home} />
           <div id="pullRefresh" role="status">
             <Icon path="M20 10a8 8 0 1 0-.8 6M20 4v6h-6" />
           </div>

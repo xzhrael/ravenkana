@@ -20,6 +20,10 @@
 
 ## Collections
 
+[Home](https://xzhrael.github.io/ravenkana/) shows your last Study card and your Renshuu history. Under **Flashcards**, choose **Study** to see how many different cards you’ve opened or **Practice** to see how many chapters and sets have a green check.
+
+On phones and tablets, tap **MNN** for Minna no Nihongo I or II, or **JFT** for Kotoba or Kanji. Each menu also opens Fukushuu for that group.
+
 | Collection | Chapters or sets | Cards |
 | --- | --- | ---: |
 | [Minna no Nihongo I](https://xzhrael.github.io/ravenkana/kotoba/mnn-1/study/) | Chapters 1–25 | 1,101 |
@@ -49,7 +53,9 @@ In **Practice** settings, choose Japanese to Indonesian or the reverse for MNN I
 
 ## Flashcard reviews and settings
 
-**Review today** counts due cards across collections. Open it to choose a collection and review 10, 30 (default), or all due cards in that collection. **Fukushuu** starts automatically unless you previously paused it. Practice answers schedule reviews at 1, 3, 7, 14 and 30 days. Missed cards return tomorrow.
+**Review today** counts cards due in MNN or JFT. Choose one collection, then review 10, 30 (default), or all due cards in that collection. You can pause **Fukushuu** and set the round size separately for MNN and JFT. Reviews are on by default. If you already use Ravenkana, both groups keep your previous settings until you change them.
+
+Practice answers schedule reviews at 1, 3, 7, 14 and 30 days. Missed cards return tomorrow.
 
 In **Settings**, choose Light, Dark or System. **Export progress** downloads one JSON file with progress, settings, bookmarks and saved rounds. **Import progress** replaces the browser's saved data after confirmation and requests a download of your previous data. Keep an independent copy. Audio stays in the browser cache.
 
